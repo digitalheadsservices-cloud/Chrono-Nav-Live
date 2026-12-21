@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Futuristic HUD Pomodoro timer with live location, local time, sunrise/sunset and compass.">
+<meta name="theme-color" content="#04060b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chrono·Nav">
 <title>Chrono·Nav Pomodoro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,6 +257,16 @@
     .tabs button{ padding:8px 9px; font-size:.68rem; }
   }
 
+  .install{ border-color:var(--accent); color:var(--accent); background:rgba(var(--rgb),.1); }
+  .install-help{ font-size:.76rem; line-height:1.55; color:var(--text); border:1px dashed var(--line-2); padding:10px 12px; background:rgba(0,0,0,.3); }
+  .install-help b{ color:var(--accent); font-weight:600; }
+  @media (display-mode: standalone){
+    body{ padding-top:max(24px, env(safe-area-inset-top)); padding-bottom:max(24px, env(safe-area-inset-bottom)); }
+  }
+  @media (display-mode: standalone) and (max-width:640px){
+    body{ padding-top:max(10px, env(safe-area-inset-top)); padding-bottom:max(10px, env(safe-area-inset-bottom)); }
+  }
+
   /* ---------- Video render mode ---------- */
   body.render{ padding:0; display:block; min-height:0; overflow:hidden; }
   body.render .app{ width:100vw; height:100vh; grid-template-columns:1fr; clip-path:none; border:none; box-shadow:none; background:transparent; }
@@ -396,6 +416,11 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
         <span id="locateTxt">Go live · location + compass</span>
       </button>
+      <button class="btn-ghost install" id="install" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>
+        <span>Install app</span>
+      </button>
+      <p class="install-help" id="installHelp" hidden></p>
       <div class="stats">
         <div class="stat"><b id="statCount">0</b><small>Sessions today</small></div>
         <div class="stat"><b id="statMin">0</b><small>Focus min</small></div>
@@ -755,6 +780,32 @@
     else if (e.key === 's' || e.key === 'S') $('skip').click();
     else if (e.key === 'm' || e.key === 'M') $('sound').click();
   });
+
+  /* ---------- Install as an app (PWA) ---------- */
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua);
+  let installEvt = null;
+  const help = html => { $('installHelp').innerHTML = html; $('installHelp').hidden = false; };
+  if (!standalone){
+    if (isIOS || isMacSafari) $('install').hidden = false;
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('install').hidden = false; });
+  }
+  $('install').addEventListener('click', async () => {
+    if (installEvt){
+      installEvt.prompt();
+      const { outcome } = await installEvt.userChoice;
+      installEvt = null;
+      if (outcome === 'accepted') $('install').hidden = true;
+    } else if (isIOS){
+      help('On iPhone / iPad: tap <b>Share</b> <span aria-hidden="true">⬆︎</span> in the browser bar, then <b>Add to Home Screen</b>.');
+    } else if (isMacSafari){
+      help('In Safari on Mac: choose <b>File → Add to Dock</b>.');
+    }
+  });
+  addEventListener('appinstalled', () => { $('install').hidden = true; help('<b>Installed.</b> Open Chrono·Nav from your home screen or app list.'); });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   paintGeo(); renderStats(); renderSound(); setMode('focus');
   requestAnimationFrame(loop);
