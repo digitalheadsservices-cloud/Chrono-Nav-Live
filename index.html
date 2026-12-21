@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrono·Nav Pomodoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#04060b;
+    --panel:rgba(8,16,26,.72);
+    --line:rgba(120,220,255,.16);
+    --line-2:rgba(120,220,255,.28);
+    --text:#e6f6ff;
+    --muted:#6f8796;
+    --accent:#3ef2ff;
+    --rgb:62,242,255;
+    --ink:#02151a;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--bg); }
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    background:
+      radial-gradient(900px 600px at 50% 35%, rgba(var(--rgb),.10), transparent 65%),
+      linear-gradient(rgba(120,220,255,.035) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(120,220,255,.035) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    transition:background .5s;
+  }
+  body::after{ /* scanlines + vignette */
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65));
+  }
+  .mono{ font-family:'Share Tech Mono', monospace; }
+
+  .app{
+    width:min(1180px, 96vw);
+    display:grid; grid-template-columns:1fr 320px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(var(--rgb),.03), transparent 40%) , rgba(4,9,15,.85);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 40px 90px -30px rgba(0,0,0,.9), 0 0 60px -20px rgba(var(--rgb),.25);
+    position:relative;
+    clip-path:polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  }
+
+  /* ---------- HUD ---------- */
+  .hud{
+    position:relative;
+    padding:26px 30px 24px;
+    display:grid;
+    grid-template-columns:170px 1fr 170px;
+    grid-template-areas:
+      "top  top  top"
+      "left dial right"
+      "tabs tabs tabs"
+      "ctrl ctrl ctrl"
+      "foot foot foot";
+    gap:20px 22px;
+    align-items:center;
+  }
+  .corner{ position:absolute; width:22px; height:22px; border:2px solid var(--accent); opacity:.7; }
+  .corner.tl{ top:12px; left:12px; border-right:none; border-bottom:none; }
+  .corner.tr{ top:12px; right:12px; border-left:none; border-bottom:none; }
+  .corner.bl{ bottom:12px; left:12px; border-right:none; border-top:none; }
+  .corner.br{ bottom:12px; right:12px; border-left:none; border-top:none; }
+
+  .topbar{
+    grid-area:top;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'Share Tech Mono', monospace; font-size:.78em; letter-spacing:.18em;
+    color:var(--muted); text-transform:uppercase;
+    border-bottom:1px solid var(--line); padding-bottom:12px;
+  }
+  .brand{ font-family:'Orbitron', sans-serif; font-weight:800; letter-spacing:.24em; color:var(--text); font-size:1.1em; }
+  .brand i{ color:var(--accent); font-style:normal; }
+  #protocol{ color:var(--accent); }
+  .live{ display:flex; align-items:center; gap:8px; }
+  .live b{ width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+
+  .col{ display:flex; flex-direction:column; gap:12px; }
+  .col.left{ grid-area:left; }
+  .col.right{ grid-area:right; }
+  .ro{
+    position:relative;
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:.62em .75em .7em;
+    clip-path:polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .ro::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--accent); opacity:.8; }
+  .ro .k{ font-family:'Share Tech Mono', monospace; font-size:.66em; letter-spacing:.22em; color:var(--muted); text-transform:uppercase; }
+  .ro .v{ font-family:'Share Tech Mono', monospace; font-size:1.06em; color:var(--accent); margin-top:4px; letter-spacing:.04em; white-space:nowrap; text-shadow:0 0 12px rgba(var(--rgb),.45); }
+  .bar{ height:3px; background:rgba(255,255,255,.06); margin-top:8px; }
+  .bar i{ display:block; height:100%; width:0; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .cyc{ display:flex; gap:6px; margin-top:8px; }
+  .cyc span{ width:1em; height:.38em; background:rgba(255,255,255,.08); }
+  .tag{ float:right; font-size:.86em; letter-spacing:.12em; padding:0 .35em; border:1px solid var(--line-2); color:var(--muted); }
+  .tag.on{ color:var(--accent); border-color:var(--accent); box-shadow:0 0 8px -2px var(--accent); }
+  .ro .v.small{ font-size:.86em; }
+  .ro .s{ font-family:'Share Tech Mono', monospace; font-size:.66em; color:var(--muted); letter-spacing:.1em; margin-top:3px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cyc span.done{ background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .sig{ display:flex; gap:.25em; align-items:flex-end; height:1.15em; margin-top:.4em; }
+  .sig span{ width:.38em; background:rgba(255,255,255,.08); }
+  .sig span.on{ background:var(--accent); }
+
+  .dial-wrap{ grid-area:dial; position:relative; width:100%; max-width:470px; justify-self:center; container-type:inline-size; }
+  svg.dial{ width:100%; height:auto; display:block; overflow:visible; }
+  .dial .tick{ stroke:rgba(150,220,255,.22); stroke-width:1; }
+  .dial .tick.major{ stroke:rgba(150,220,255,.6); stroke-width:2; }
+  .dial .seg{ fill:none; stroke:rgba(150,220,255,.07); stroke-width:11; }
+  .dial .seg.on{ stroke:var(--accent); }
+  .dial .thin{ fill:none; stroke:rgba(150,220,255,.18); stroke-width:.8; }
+  .dial .ctick{ stroke:rgba(150,220,255,.35); stroke-width:.8; }
+  .dial .clabel{ fill:rgba(170,225,255,.55); font:7px 'Share Tech Mono', monospace; letter-spacing:.06em; }
+  .dial .clabel.card{ fill:var(--accent); font-size:9px; }
+  .dial .dash{ fill:none; stroke:rgba(var(--rgb),.5); stroke-width:1.4; stroke-dasharray:1.2 5; }
+  .dial .scan{ fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; opacity:.55; }
+  .dial .sweep{ fill:var(--accent); }
+  .dial .globe{ fill:none; stroke:rgba(var(--rgb),.16); stroke-width:.7; }
+  .dial .globe-edge{ fill:rgba(var(--rgb),.03); stroke:rgba(var(--rgb),.35); stroke-width:1; }
+  .dial .cross{ stroke:var(--accent); stroke-width:1.2; opacity:.7; }
+  .dial .ping{ fill:var(--accent); }
+  .dial .ping-ring{ fill:none; stroke:var(--accent); stroke-width:1; }
+
+  .dial-center{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6cqw;
+    pointer-events:none;
+  }
+  .phase{ font-family:'Share Tech Mono', monospace; font-size:3.2cqw; letter-spacing:.42em; color:var(--accent); text-transform:uppercase; padding-left:.42em; }
+  .time{
+    font-family:'Orbitron', sans-serif; font-weight:700;
+    font-size:15.5cqw; line-height:1; display:flex;
+    text-shadow:0 0 18px rgba(var(--rgb),.55), 0 0 2px rgba(255,255,255,.6);
+  }
+  .time .d{ display:inline-block; width:.74em; text-align:center; }
+  .time .c{ display:inline-block; width:.34em; text-align:center; transform:translateY(-.04em); }
+  .sub{ font-family:'Share Tech Mono', monospace; font-size:2.7cqw; letter-spacing:.36em; color:var(--muted); text-transform:uppercase; padding-left:.36em; }
+
+  .tabs{ grid-area:tabs; justify-self:center; display:flex; gap:4px; border:1px solid var(--line); padding:4px; background:var(--panel); }
+  .tabs button{
+    background:transparent; border:none; color:var(--muted);
+    font-family:'Share Tech Mono', monospace; font-size:.76rem; letter-spacing:.16em; text-transform:uppercase;
+    padding:8px 14px;
+  }
+  .tabs button:hover{ color:var(--text); }
+  .tabs button.active{ background:rgba(var(--rgb),.14); color:var(--accent); box-shadow:inset 0 -2px 0 var(--accent); }
+
+  .controls{ grid-area:ctrl; justify-self:center; display:flex; gap:14px; align-items:center; }
+  button{ font-family:inherit; cursor:pointer; color:var(--text); transition:transform .12s, background .2s, border-color .2s, color .2s, box-shadow .2s; }
+  button:active{ transform:scale(.97); }
+  button:focus-visible, input:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .btn-primary{
+    background:var(--accent); color:var(--ink); border:none;
+    padding:15px 34px; min-width:150px;
+    font-family:'Orbitron', sans-serif; font-size:.9rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+    clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    box-shadow:0 0 30px -4px rgba(var(--rgb),.7);
+  }
+  .btn-primary:hover{ filter:brightness(1.08); }
+  .icon-btn{
+    width:48px; height:48px;
+    background:var(--panel); border:1px solid var(--line-2);
+    display:flex; align-items:center; justify-content:center; color:var(--muted);
+    clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .icon-btn:hover{ color:var(--accent); border-color:var(--accent); }
+  .icon-btn svg .line{ opacity:0; }
+  .icon-btn.off svg .wave{ opacity:.25; }
+  .icon-btn.off svg .line{ opacity:1; }
+
+  .footer{
+    grid-area:foot; position:relative; overflow:hidden;
+    display:flex; justify-content:space-between; gap:16px;
+    font-family:'Share Tech Mono', monospace; font-size:.7em; letter-spacing:.2em; color:var(--muted); text-transform:uppercase;
+    border-top:1px solid var(--line); padding-top:12px;
+  }
+  .footer .scanbar{ position:absolute; top:-1px; left:0; width:22%; height:1px; background:linear-gradient(90deg, transparent, var(--accent), transparent); }
+
+  /* ---------- Settings ---------- */
+  .settings{
+    padding:30px 26px;
+    border-left:1px solid var(--line);
+    background:rgba(6,12,20,.85);
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .settings h2{ font-family:'Share Tech Mono', monospace; font-size:.74rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field .label{ display:flex; align-items:center; gap:9px; font-size:.84rem; font-weight:500; }
+  .swatch{ width:8px; height:8px; transform:rotate(45deg); }
+  .stepper{ display:flex; align-items:center; border:1px solid var(--line-2); background:rgba(0,0,0,.35); }
+  .stepper button{ width:40px; height:38px; background:transparent; border:none; color:var(--muted); font-size:1.1rem; }
+  .stepper button:hover{ color:var(--accent); background:rgba(var(--rgb),.08); }
+  .stepper input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--text);
+    text-align:center; font-family:'Share Tech Mono', monospace; font-size:1rem; width:100%;
+    -moz-appearance:textfield;
+  }
+  .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .toggle{ display:flex; align-items:center; justify-content:space-between; font-size:.84rem; font-weight:500; cursor:pointer; }
+  .toggle input{ appearance:none; width:38px; height:20px; background:rgba(0,0,0,.4); border:1px solid var(--line-2); position:relative; cursor:pointer; }
+  .toggle input::after{ content:""; position:absolute; top:3px; left:3px; width:12px; height:12px; background:var(--muted); transition:transform .2s, background .2s; }
+  .toggle input:checked{ border-color:var(--accent); }
+  .toggle input:checked::after{ transform:translateX(18px); background:var(--accent); box-shadow:0 0 8px var(--accent); }
+  .btn-ghost{
+    background:rgba(var(--rgb),.06); border:1px solid var(--line-2); color:var(--text);
+    font-family:'Share Tech Mono', monospace; letter-spacing:.14em; text-transform:uppercase; font-size:.74rem;
+    padding:11px 12px; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+  .stats{ display:flex; gap:10px; }
+  .stat{ flex:1; border:1px solid var(--line); background:rgba(0,0,0,.3); padding:12px; }
+  .stat b{ display:block; font-family:'Share Tech Mono', monospace; font-size:1.5rem; color:var(--accent); }
+  .stat small{ color:var(--muted); font-family:'Share Tech Mono', monospace; font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; }
+  .hintfoot{ margin-top:auto; font-size:.72rem; color:var(--muted); line-height:1.7; }
+  kbd{ font-family:'Share Tech Mono', monospace; border:1px solid var(--line-2); padding:1px 5px; font-size:.7rem; color:var(--text); }
+
+  @media (max-width:980px){
+    .app{ grid-template-columns:1fr; }
+    .settings{ border-left:none; border-top:1px solid var(--line); }
+  }
+  .hud > *, .col, .ro{ min-width:0; }
+  .ro .v{ overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:640px){
+    body{ padding:10px; }
+    .app{ width:100%; }
+    .hud{ font-size:14px; gap:16px 12px; }
+    .ro .v{ font-size:1em; }
+    .controls{ gap:10px; }
+    .btn-primary{ min-width:0; padding:14px 22px; }
+    .icon-btn{ width:44px; height:44px; }
+    .hud{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      grid-template-areas: "top top" "dial dial" "left right" "tabs tabs" "ctrl ctrl" "foot foot";
+      padding:22px 16px;
+    }
+    .topbar .mid, .footer .r{ display:none; }
+    .tabs button{ padding:8px 9px; font-size:.68rem; }
+  }
+
+  /* ---------- Video render mode ---------- */
+  body.render{ padding:0; display:block; min-height:0; overflow:hidden; }
+  body.render .app{ width:100vw; height:100vh; grid-template-columns:1fr; clip-path:none; border:none; box-shadow:none; background:transparent; }
+  body.render .settings, body.render .controls, body.render .tabs, body.render .live-only, body.render .tag{ display:none; }
+  body.render .hud{ height:100vh; align-content:stretch; }
+  body.render .dial-wrap{ max-width:none; }
+  body.render .corner{ width:46px; height:46px; border-width:3px; }
+
+  body.render.portrait{ font-size:34px; }
+  body.render.portrait .hud{
+    padding:110px 70px 90px;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto 1fr auto auto auto;
+    grid-template-areas: "top top" "dial dial" "left right" "foot foot";
+    gap:46px 34px;
+  }
+  body.render.portrait .dial-wrap{ width:940px; }
+  body.render.portrait .topbar{ font-size:20px; }
+  body.render.portrait .footer{ font-size:17px; }
+  body.render.portrait .corner.tl, body.render.portrait .corner.tr{ top:50px; }
+  body.render.portrait .corner.bl, body.render.portrait .corner.br{ bottom:40px; }
+  body.render.portrait .corner.tl, body.render.portrait .corner.bl{ left:34px; }
+  body.render.portrait .corner.tr, body.render.portrait .corner.br{ right:34px; }
+
+  body.render.landscape{ font-size:25px; }
+  body.render.landscape .hud{
+    padding:56px 90px 48px;
+    grid-template-columns:1fr 840px 1fr;
+    grid-template-rows:auto 1fr auto;
+    grid-template-areas: "top top top" "left dial right" "foot foot foot";
+    gap:22px 70px;
+  }
+  body.render.landscape .dial-wrap{ width:800px; }
+  body.render.landscape .corner{ top:auto; left:auto; right:auto; bottom:auto; }
+  body.render.landscape .corner.tl{ top:22px; left:30px; }
+  body.render.landscape .corner.tr{ top:22px; right:30px; }
+  body.render.landscape .corner.bl{ bottom:22px; left:30px; }
+  body.render.landscape .corner.br{ bottom:22px; right:30px; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <section class="hud">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+
+      <div class="topbar">
+        <span class="brand">CHRONO<i>·</i>NAV</span>
+        <span class="mid" id="protocol">Standby</span>
+        <span class="live"><b id="liveDot"></b><span id="liveTxt">Link stable</span></span>
+      </div>
+
+      <div class="col left">
+        <div class="ro"><div class="k">Latitude <span class="tag" id="tagGeo">Ref</span></div><div class="v" id="roLat">51.4779° N</div></div>
+        <div class="ro"><div class="k">Longitude</div><div class="v" id="roLon">000.0015° W</div></div>
+        <div class="ro"><div class="k">Altitude</div><div class="v" id="roAlt">47 M ASL</div><div class="s live-only" id="roAcc">Reference point</div></div>
+        <div class="ro"><div class="k">Heading <span class="tag" id="tagHdg">Sim</span></div><div class="v" id="roHdg">000°</div></div>
+        <div class="ro live-only"><div class="k">Sun <span class="tag" id="tagSun">Ref</span></div><div class="v small" id="roSun">↑ --:-- ↓ --:--</div><div class="s" id="roDay">Daylight --h --m</div></div>
+      </div>
+
+      <div class="dial-wrap">
+        <svg class="dial" id="dial" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="disc" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"  stop-color="rgba(var(--rgb),.10)"/>
+              <stop offset="70%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="globeClip"><circle cx="200" cy="200" r="118"/></clipPath>
+          </defs>
+          <circle cx="200" cy="200" r="198" fill="url(#disc)"/>
+          <g id="ticks"></g>
+          <g id="segs" filter="url(#glow)"></g>
+          <g id="rot1"><circle class="dash" cx="200" cy="200" r="155"/><path class="scan" id="scanA"/><path class="scan" id="scanB"/></g>
+          <g id="sweep"><polygon class="sweep" points="200,53 195.5,44 204.5,44" filter="url(#glow)"/></g>
+          <g id="compass"></g>
+          <circle class="globe-edge" cx="200" cy="200" r="118"/>
+          <g id="globe" clip-path="url(#globeClip)"></g>
+          <g id="cross"></g>
+          <g id="pingG"><circle class="ping-ring" id="pingRing" r="4"/><circle class="ping" id="ping" r="2.4"/></g>
+        </svg>
+        <div class="dial-center">
+          <div class="phase" id="segment">Focus</div>
+          <div class="time" id="time"></div>
+          <div class="sub" id="hint">Ready</div>
+        </div>
+      </div>
+
+      <div class="col right">
+        <div class="ro live-only"><div class="k">Local time <span class="tag on">Live</span></div><div class="v" id="roClock">--:--:--</div><div class="s" id="roTz">—</div></div>
+        <div class="ro"><div class="k">Mission time</div><div class="v" id="roMet">00:00:00</div></div>
+        <div class="ro"><div class="k">Remaining</div><div class="v" id="roProg">100.0%</div><div class="bar"><i id="progBar"></i></div></div>
+        <div class="ro"><div class="k">Cycle</div><div class="v" id="roCycle">01 / 04</div><div class="cyc" id="dots"></div></div>
+        <div class="ro"><div class="k">Signal <span class="tag" id="tagSig">Sim</span></div><div class="v small live-only" id="roSig">Online</div><div class="sig" id="sig"><span style="height:30%"></span><span style="height:48%"></span><span style="height:66%"></span><span style="height:84%"></span><span style="height:100%"></span></div></div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button data-mode="focus" class="active" role="tab">Focus</button>
+        <button data-mode="short" role="tab">Short break</button>
+        <button data-mode="long" role="tab">Long break</button>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn" id="reset" title="Reset (R)" aria-label="Reset">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button class="btn-primary" id="toggle">Start</button>
+        <button class="icon-btn" id="skip" title="Skip (S)" aria-label="Skip to next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></svg>
+        </button>
+        <button class="icon-btn" id="sound" title="Sound (M)" aria-label="Toggle sound">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M19 5a10 10 0 0 1 0 14"/><path class="line" d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer">
+        <i class="scanbar" id="scanbar"></i>
+        <span id="gridRef">N 51°28′40″ · W 000°00′05″ · Prime meridian</span>
+        <span class="r" id="fix">Ref · Greenwich</span>
+      </div>
+    </section>
+
+    <aside class="settings">
+      <h2>// Durations (min)</h2>
+      <div class="field">
+        <div class="label"><span class="swatch" style="background:#3ef2ff"></span>Focus</div>
+        <div class="stepper" data-key="focus"><button data-step="-1" aria-label="Decrease">−</button><input type="number" min="1" max="120" aria-label="Focus minutes"><button data-step="1" aria-label="Increase">+</button></div>
+      </div>
+      <div class="field">
+        <div class="label"><span class="swatch" style="background:#7dffa8"></span>Short break</div>
+        <div class="stepper" data-key="short"><button data-step="-1" aria-label="Decrease">−</button><input type="number" min="1" max="60" aria-label="Short break minutes"><button data-step="1" aria-label="Increase">+</button></div>
+      </div>
+      <div class="field">
+        <div class="label"><span class="swatch" style="background:#ffb547"></span>Long break</div>
+        <div class="stepper" data-key="long"><button data-step="-1" aria-label="Decrease">−</button><input type="number" min="1" max="90" aria-label="Long break minutes"><button data-step="1" aria-label="Increase">+</button></div>
+      </div>
+      <div class="field">
+        <div class="label">Sessions before long break</div>
+        <div class="stepper" data-key="rounds"><button data-step="-1" aria-label="Decrease">−</button><input type="number" min="2" max="8" aria-label="Sessions before long break"><button data-step="1" aria-label="Increase">+</button></div>
+      </div>
+      <label class="toggle">Auto-start next session <input type="checkbox" id="auto"></label>
+      <button class="btn-ghost" id="locate">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>
+        <span id="locateTxt">Go live · location + compass</span>
+      </button>
+      <div class="stats">
+        <div class="stat"><b id="statCount">0</b><small>Sessions today</small></div>
+        <div class="stat"><b id="statMin">0</b><small>Focus min</small></div>
+      </div>
+      <p class="hintfoot"><kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip · <kbd>M</kbd> mute</p>
+    </aside>
+  </div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const MODES = {
+    focus: { label:'Focus',       color:'#3ef2ff', rgb:'62,242,255',  ink:'#02151a' },
+    short: { label:'Short break', color:'#7dffa8', rgb:'125,255,168', ink:'#03180b' },
+    long:  { label:'Long break',  color:'#ffb547', rgb:'255,181,71',  ink:'#1c1002' },
+  };
+  const params = new URLSearchParams(location.search);
+  const RENDER = params.get('render'); // 'portrait' | 'landscape' | null
+
+  /* ---------- Dial construction ---------- */
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+  const pol = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
+  const arc = (r, a1, a2) => { const [x1,y1] = pol(r,a1), [x2,y2] = pol(r,a2); return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+
+  for (let i = 0; i < 60; i++){
+    const major = i % 5 === 0, [x1,y1] = pol(major ? 180 : 186, i*6), [x2,y2] = pol(194, i*6);
+    el('line', { x1, y1, x2, y2, class: major ? 'tick major' : 'tick' }, $('ticks'));
+  }
+  const SEG = 100, segs = [];
+  for (let i = 0; i < SEG; i++){ const a = i*3.6 + .6; segs.push(el('path', { d: arc(169, a, a + 2.4), class:'seg' }, $('segs'))); }
+  $('scanA').setAttribute('d', arc(161, 0, 46));
+  $('scanB').setAttribute('d', arc(161, 180, 226));
+
+  const comp = $('compass');
+  el('circle', { cx:200, cy:200, r:143, class:'thin' }, comp);
+  for (let d = 0; d < 360; d += 10){ const [x1,y1] = pol(d % 30 ? 140 : 137, d), [x2,y2] = pol(143, d); el('line', { x1, y1, x2, y2, class:'ctick' }, comp); }
+  for (let d = 0; d < 360; d += 30){
+    const [x,y] = pol(129, d), card = { 0:'N', 90:'E', 180:'S', 270:'W' }[d];
+    const t = el('text', { x, y, class: card ? 'clabel card' : 'clabel', 'text-anchor':'middle', 'dominant-baseline':'central', transform:`rotate(${d} ${x} ${y})` }, comp);
+    t.textContent = card || String(d).padStart(3, '0');
+  }
+  const R = 118, globe = $('globe'), merids = [];
+  for (const lat of [-60,-30,0,30,60]){ const y = 200 - R*Math.sin(lat*Math.PI/180), h = R*Math.cos(lat*Math.PI/180); el('line', { x1:200-h, y1:y, x2:200+h, y2:y, class:'globe' }, globe); }
+  for (let k = 0; k < 12; k++) merids.push(el('ellipse', { cx:200, cy:200, rx:1, ry:R, class:'globe' }, globe));
+  for (const d of [0,90,180,270]){ const [x1,y1] = pol(112, d), [x2,y2] = pol(124, d); el('line', { x1, y1, x2, y2, class:'cross' }, $('cross')); }
+
+  /* ---------- Painting ---------- */
+  let geo = { lat:51.4779, lon:-0.0015, alt:47, ref:'Ref · Greenwich' };
+  const pad = n => String(n).padStart(2, '0');
+  const hms = s => `${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(Math.floor(s)%60)}`;
+  const dms = (v, pos, neg, w) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a-d)*60), s = Math.round(((a-d)*60-m)*60) % 60; return `${v>=0?pos:neg} ${String(d).padStart(w,'0')}°${pad(m)}′${pad(s)}″`; };
+  function paintGeo(){
+    $('roLat').textContent = `${Math.abs(geo.lat).toFixed(4)}° ${geo.lat >= 0 ? 'N' : 'S'}`;
+    $('roLon').textContent = `${Math.abs(geo.lon).toFixed(4).padStart(8,'0')}° ${geo.lon >= 0 ? 'E' : 'W'}`;
+    $('roAlt').textContent = geo.alt == null ? '— M ASL' : `${Math.round(geo.alt)} M ASL`;
+    $('gridRef').textContent = `${dms(geo.lat,'N','S',2)} · ${dms(geo.lon,'E','W',3)} · ${geo.live ? 'Live fix' : 'Prime meridian'}`;
+    $('fix').textContent = geo.live ? `GPS · ±${Math.round(geo.acc)} m` : geo.ref;
+    $('roAcc').textContent = geo.live ? `Fix ±${Math.round(geo.acc)} m · ${new Date(geo.at).toLocaleTimeString([], {hour12:false})}` : 'Reference point';
+    $('tagGeo').textContent = geo.live ? 'GPS' : 'Ref'; $('tagGeo').classList.toggle('on', !!geo.live);
+    if (window.onGeo) window.onGeo();
+  }
+
+  let lastTime = '', lastLit = -1, lastCycle = '';
+  function setTime(sec){
+    const str = `${pad(Math.floor(sec/60))}:${pad(sec%60)}`;
+    if (str === lastTime) return; lastTime = str;
+    $('time').innerHTML = [...str].map(c => c === ':' ? '<span class="c">:</span>' : `<span class="d">${c}</span>`).join('');
+  }
+
+  function paint(st){
+    const t = st.t, frac = st.total ? Math.min(1, Math.max(0, st.remaining / st.total)) : 0;
+    $('rot1').setAttribute('transform', `rotate(${(t*5) % 360} 200 200)`);
+    const hdg = st.hdg != null ? st.hdg : (t*1.5) % 360;
+    $('compass').setAttribute('transform', `rotate(${-hdg} 200 200)`);
+    const elapsed = st.total - st.remaining;
+    $('sweep').setAttribute('transform', `rotate(${(elapsed % 60) * 6} 200 200)`);
+
+    const lit = Math.ceil(frac * SEG - 1e-9);
+    if (lit !== lastLit){ segs.forEach((s,i) => s.setAttribute('class', i < lit ? 'seg on' : 'seg')); lastLit = lit; }
+    segs.forEach(s => s.style.opacity = '');
+    if (lit > 0 && st.running !== false) segs[lit-1].style.opacity = (.45 + .55*Math.abs(Math.cos(t*3))).toFixed(2);
+
+    const ph = t * .22;
+    merids.forEach((m,k) => m.setAttribute('rx', Math.abs(R*Math.sin(k*Math.PI/12 + ph)).toFixed(2)));
+    const lr = geo.lat*Math.PI/180, lo = geo.lon*Math.PI/180 + ph;
+    const vis = Math.cos(lo) > 0;
+    const px = 200 + R*Math.cos(lr)*Math.sin(lo), py = 200 - R*Math.sin(lr);
+    $('pingG').style.opacity = vis ? 1 : .15;
+    $('ping').setAttribute('cx', px.toFixed(2)); $('ping').setAttribute('cy', py.toFixed(2));
+    const pr = (t*1.2) % 1;
+    $('pingRing').setAttribute('cx', px.toFixed(2)); $('pingRing').setAttribute('cy', py.toFixed(2));
+    $('pingRing').setAttribute('r', (3 + pr*14).toFixed(2)); $('pingRing').style.opacity = (1-pr).toFixed(2);
+
+    setTime(Math.max(0, Math.ceil(st.remaining - 1e-9)));
+    $('segment').textContent = MODES[st.mode].label;
+    $('hint').textContent = st.hint;
+    const blink = st.finished ? (Math.floor(t*2) % 2 ? .25 : 1) : 1;
+    $('time').style.opacity = blink;
+
+    $('roHdg').textContent = `${String(Math.floor(hdg)).padStart(3,'0')}° ${['N','NE','E','SE','S','SW','W','NW'][Math.round(hdg/45) % 8]}`;
+    $('roMet').textContent = hms(elapsed);
+    $('roProg').textContent = `${(frac*100).toFixed(1)}%`;
+    $('progBar').style.width = `${frac*100}%`;
+    const cyc = `${st.done}/${st.rounds}`;
+    if (cyc !== lastCycle){
+      lastCycle = cyc;
+      $('roCycle').textContent = `${pad(Math.min(st.done + 1, st.rounds))} / ${pad(st.rounds)}`;
+      $('dots').innerHTML = Array.from({length:st.rounds}, (_,i) => `<span class="${i < st.done ? 'done' : ''}"></span>`).join('');
+    }
+    const sig = st.sig != null ? st.sig : 3 + Math.round((Math.sin(t*.7) + Math.sin(t*1.9 + 1)) / 2 + .6);
+    [...$('sig').children].forEach((b,i) => b.classList.toggle('on', i < Math.min(5, sig)));
+    $('liveDot').style.opacity = Math.floor(t*1.25) % 2 ? .25 : 1;
+    $('protocol').textContent = st.protocol;
+    $('scanbar').style.transform = `translateX(${(((t*.18) % 1.3) - .25) * 100 / .22}%)`;
+  }
+
+  function applyTheme(m){
+    const th = MODES[m], root = document.documentElement.style;
+    root.setProperty('--accent', th.color); root.setProperty('--rgb', th.rgb); root.setProperty('--ink', th.ink);
+  }
+
+  /* ---------- Video render mode ---------- */
+  if (RENDER){
+    document.body.classList.add('render', RENDER);
+    const mode = MODES[params.get('mode')] ? params.get('mode') : 'focus';
+    const total = Number(params.get('dur')) || 1500;
+    const done = Number(params.get('done')) || 0, rounds = Number(params.get('rounds')) || 4;
+    applyTheme(mode); paintGeo();
+    window.renderAt = sec => {
+      const remaining = Math.max(0, total - sec), finished = remaining <= 0;
+      paint({ t:sec, remaining, total, mode, done, rounds, running:!finished, finished,
+              hint: finished ? 'Session complete' : 'T-minus',
+              protocol: finished ? `${MODES[mode].label} · Complete` : `${MODES[mode].label} protocol · Active` });
+    };
+    window.renderAt(0);
+    window.__ready = document.fonts.ready.then(() => true);
+    return;
+  }
+
+  /* ---------- Live sensors (app only) ---------- */
+  const live = (() => {
+    const L = { hdg:null, sig:null };
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+    let lastClock = '', lastSunKey = '', watchId = null, rawHdg = null, lastNet = '';
+
+    // Sunrise / sunset from latitude + longitude (sunrise equation, ~1 min accuracy)
+    function sunTimes(date, lat, lon){
+      const rad = Math.PI/180, noon = new Date(date); noon.setHours(12, 0, 0, 0);
+      const jd = noon.getTime()/86400000 + 2440587.5;
+      const n = Math.round(jd - 2451545 - .0009 + lon/360);   // east-positive longitude
+      const Jstar = 2451545 + .0009 - lon/360 + n;
+      const M = ((357.5291 + .98560028 * (Jstar - 2451545)) % 360 + 360) % 360;
+      const C = 1.9148*Math.sin(M*rad) + .02*Math.sin(2*M*rad) + .0003*Math.sin(3*M*rad);
+      const lam = (M + C + 180 + 102.9372) % 360;
+      const Jt = Jstar + .0053*Math.sin(M*rad) - .0069*Math.sin(2*lam*rad);
+      const dec = Math.asin(Math.sin(lam*rad) * Math.sin(23.4397*rad));
+      const cosW = (Math.sin(-.833*rad) - Math.sin(lat*rad)*Math.sin(dec)) / (Math.cos(lat*rad)*Math.cos(dec));
+      if (cosW > 1) return { polar:'night' };
+      if (cosW < -1) return { polar:'day' };
+      const w = Math.acos(cosW) / rad / 360, toDate = J => new Date((J - 2440587.5) * 86400000);
+      return { rise: toDate(Jt - w), set: toDate(Jt + w), len: w * 2 * 24 };
+    }
+    const hm = d => d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12:false });
+
+    function paintSun(force){
+      const now = new Date(), key = `${now.toDateString()}|${geo.lat.toFixed(2)}|${geo.lon.toFixed(2)}`;
+      if (key === lastSunKey && !force) return; lastSunKey = key;
+      const st = sunTimes(now, geo.lat, geo.lon);
+      if (st.polar){ $('roSun').textContent = st.polar === 'day' ? 'Midnight sun' : 'Polar night'; $('roDay').textContent = st.polar === 'day' ? 'Daylight 24h' : 'Daylight 0h'; }
+      else {
+        $('roSun').textContent = `↑ ${hm(st.rise)}  ↓ ${hm(st.set)}`;
+        const up = now >= st.rise && now < st.set;
+        $('roDay').textContent = `Daylight ${Math.floor(st.len)}h ${pad(Math.round((st.len % 1) * 60) % 60)}m · ${up ? 'Sun up' : 'Sun down'}`;
+      }
+      $('tagSun').textContent = geo.live ? 'Live' : 'Ref'; $('tagSun').classList.toggle('on', !!geo.live);
+    }
+    window.onGeo = () => paintSun(true);
+
+    function paintClock(){
+      const now = new Date(), str = now.toLocaleTimeString([], { hour12:false });
+      if (str === lastClock) return; lastClock = str;
+      $('roClock').textContent = str;
+      const abbr = (now.toLocaleTimeString('en-US', { timeZoneName:'short' }).split(' ').pop()) || '';
+      $('roTz').textContent = `${now.toLocaleDateString([], { weekday:'short', day:'2-digit', month:'short' })} · ${tz.split('/').pop().replace(/_/g,' ')} ${abbr}`;
+      if (now.getSeconds() === 0) paintSun(false);
+    }
+
+    function paintNet(){
+      const c = navigator.connection, on = navigator.onLine;
+      let bars, txt, real = true;
+      if (!on){ bars = 0; txt = 'Offline'; }
+      else if (c && c.effectiveType){
+        bars = { 'slow-2g':1, '2g':2, '3g':3, '4g':4 }[c.effectiveType] || 3;
+        if (bars === 4 && c.downlink >= 10) bars = 5;
+        txt = `${c.effectiveType.toUpperCase()}${c.downlink ? ` · ${c.downlink} Mbps` : ''}${c.rtt ? ` · ${c.rtt} ms` : ''}`;
+      } else { bars = 5; txt = 'Online'; real = false; }
+      const key = `${bars}|${txt}`; if (key === lastNet) return; lastNet = key;
+      L.sig = bars; $('roSig').textContent = txt;
+      $('liveTxt').textContent = on ? 'Link stable' : 'Link lost';
+      $('tagSig').textContent = real ? 'Live' : 'Net'; $('tagSig').classList.add('on');
+    }
+    addEventListener('online', paintNet); addEventListener('offline', paintNet);
+    if (navigator.connection) navigator.connection.addEventListener('change', paintNet);
+
+    L.startGeo = (fromClick) => {
+      if (!navigator.geolocation){ $('locateTxt').textContent = 'Location not supported'; return; }
+      if (watchId != null){ if (fromClick) $('locateTxt').textContent = 'Live · tracking'; return; }
+      $('locateTxt').textContent = 'Acquiring fix…';
+      watchId = navigator.geolocation.watchPosition(p => {
+        const c = p.coords;
+        geo = { lat:c.latitude, lon:c.longitude, alt:c.altitude, acc:c.accuracy, at:p.timestamp, live:true, ref:'Live fix' };
+        paintGeo(); $('locateTxt').textContent = 'Live · tracking';
+        if (!s.live){ s.live = true; save(); }
+      }, err => {
+        watchId != null && navigator.geolocation.clearWatch(watchId); watchId = null;
+        $('locateTxt').textContent = err.code === 1 ? 'Location blocked · tap to retry' : 'No fix · tap to retry';
+        if (err.code === 1 && s.live){ s.live = false; save(); }
+      }, { enableHighAccuracy:true, maximumAge:15000, timeout:20000 });
+    };
+
+    function onOrient(e){
+      let h = null;
+      if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+      else if (e.absolute && e.alpha != null) h = 360 - e.alpha;
+      if (h == null) return;
+      const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      rawHdg = ((h + ang) % 360 + 360) % 360;
+    }
+    let compassOn = false;
+    L.startCompass = (fromClick) => {
+      const DOE = window.DeviceOrientationEvent;
+      if (!DOE) return;
+      if (!compassOn){                                             // harmless if no sensor / no permission yet
+        compassOn = true;
+        addEventListener('deviceorientationabsolute', onOrient);
+        addEventListener('deviceorientation', onOrient);
+      }
+      if (fromClick && typeof DOE.requestPermission === 'function') // iOS Safari (and some browsers) need a tap
+        DOE.requestPermission().catch(() => {});
+    };
+
+    L.tick = () => {
+      paintClock(); paintNet();
+      if (rawHdg != null){
+        if (L.hdg == null) L.hdg = rawHdg;
+        else { const d = ((rawHdg - L.hdg + 540) % 360) - 180; L.hdg = (L.hdg + d * .15 + 360) % 360; }
+        $('tagHdg').textContent = 'Live'; $('tagHdg').classList.add('on');
+      }
+    };
+    paintSun(true);
+    return L;
+  })();
+
+  /* ---------- Interactive app ---------- */
+  const LIMITS = { focus:[1,120], short:[1,60], long:[1,90], rounds:[2,8] };
+  const STORE = 'pomodoro.v1', today = new Date().toDateString();
+  const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+  const s = Object.assign({ focus:25, short:5, long:15, rounds:4, auto:false, sound:true }, saved.settings);
+  let stats = (saved.stats && saved.stats.day === today) ? saved.stats : { day:today, count:0, minutes:0 };
+  let mode = 'focus', done = 0, running = false, total = s.focus*60, remaining = total, endAt = 0;
+  const save = () => localStorage.setItem(STORE, JSON.stringify({ settings:s, stats }));
+
+  function setMode(m, autostart = false){
+    pause(); mode = m; applyTheme(m);
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    total = s[m]*60; remaining = total;
+    if (autostart) start();
+  }
+  function start(){ if (running) return; unlockAudio(); running = true; endAt = performance.now() + remaining*1000; }
+  function pause(){ if (!running) return; running = false; remaining = Math.max(0, (endAt - performance.now())/1000); }
+  function finish(natural){
+    running = false;
+    if (natural){ chime(); notify(); }
+    if (mode === 'focus'){
+      if (natural){ stats.count++; stats.minutes += s.focus; save(); renderStats(); }
+      done++; setMode(done >= s.rounds ? 'long' : 'short', s.auto && natural);
+    } else {
+      if (mode === 'long') done = 0;
+      setMode('focus', s.auto && natural);
+    }
+  }
+
+  let lastTitle = '';
+  function loop(now){
+    if (running){ remaining = (endAt - now)/1000; if (remaining <= 0){ remaining = 0; finish(true); } }
+    const sec = Math.max(0, Math.ceil(remaining - 1e-9)), started = remaining < total;
+    $('toggle').textContent = running ? 'Pause' : (started ? 'Resume' : 'Start');
+    live.tick();
+    paint({ t: now/1000, remaining, total, mode, done: Math.min(done, s.rounds), rounds: s.rounds, running, finished:false,
+            hdg: live.hdg, sig: live.sig,
+            hint: running ? 'T-minus' : (started ? 'Paused' : 'Ready'),
+            protocol: running ? `${MODES[mode].label} protocol · Active` : (started ? 'Hold' : 'Standby') });
+    const title = running || started ? `${pad(Math.floor(sec/60))}:${pad(sec%60)} · ${MODES[mode].label}` : 'Chrono·Nav Pomodoro';
+    if (title !== lastTitle){ document.title = title; lastTitle = title; }
+    requestAnimationFrame(loop);
+  }
+
+  let ctx = null;
+  function unlockAudio(){
+    if (!ctx) try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+  function chime(){
+    if (!s.sound || !ctx) return;
+    const now = ctx.currentTime;
+    [660, 880, 1320].forEach((f,i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, now + i*.16);
+      g.gain.linearRampToValueAtTime(.18, now + i*.16 + .02);
+      g.gain.exponentialRampToValueAtTime(.001, now + i*.16 + .7);
+      o.connect(g).connect(ctx.destination); o.start(now + i*.16); o.stop(now + i*.16 + .75);
+    });
+  }
+  function notify(){
+    if ('Notification' in window && Notification.permission === 'granted' && document.hidden)
+      new Notification(mode === 'focus' ? 'Focus complete. Take a break.' : 'Break over. Back to focus.');
+  }
+  const renderStats = () => { $('statCount').textContent = stats.count; $('statMin').textContent = stats.minutes; };
+  const renderSound = () => $('sound').classList.toggle('off', !s.sound);
+
+  document.querySelectorAll('.stepper').forEach(st => {
+    const key = st.dataset.key, input = st.querySelector('input'), [min,max] = LIMITS[key];
+    input.value = s[key];
+    const apply = v => {
+      v = Math.min(max, Math.max(min, Math.round(Number(v) || s[key])));
+      s[key] = v; input.value = v; save();
+      if (key === 'rounds') done = Math.min(done, v);
+      else if (key === mode && !running && remaining === total){ total = remaining = v*60; }
+    };
+    st.querySelectorAll('button').forEach(b => b.addEventListener('click', () => apply(s[key] + Number(b.dataset.step))));
+    input.addEventListener('change', () => apply(input.value));
+  });
+  $('auto').checked = s.auto;
+  $('auto').addEventListener('change', e => { s.auto = e.target.checked; save(); });
+
+  $('locate').addEventListener('click', () => { live.startGeo(true); live.startCompass(true); });
+  if (s.live) live.startGeo(false);
+  else if (navigator.permissions) navigator.permissions.query({ name:'geolocation' }).then(r => { if (r.state === 'granted') live.startGeo(false); }).catch(() => {});
+  live.startCompass(false);
+
+  $('toggle').addEventListener('click', () => {
+    if (running) pause(); else {
+      start();
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+    }
+  });
+  $('reset').addEventListener('click', () => { pause(); remaining = total; });
+  $('skip').addEventListener('click', () => finish(false));
+  $('sound').addEventListener('click', () => { s.sound = !s.sound; save(); renderSound(); });
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Space'){ e.preventDefault(); $('toggle').click(); }
+    else if (e.key === 'r' || e.key === 'R') $('reset').click();
+    else if (e.key === 's' || e.key === 'S') $('skip').click();
+    else if (e.key === 'm' || e.key === 'M') $('sound').click();
+  });
+
+  paintGeo(); renderStats(); renderSound(); setMode('focus');
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
