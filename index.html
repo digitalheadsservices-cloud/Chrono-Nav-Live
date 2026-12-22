@@ -267,6 +267,92 @@
     body{ padding-top:max(10px, env(safe-area-inset-top)); padding-bottom:max(10px, env(safe-area-inset-bottom)); }
   }
 
+  /* ---------- Time tracker ---------- */
+  .tracker{ grid-column:1 / -1; border-top:1px solid var(--line); padding:26px 30px 28px; background:linear-gradient(180deg, rgba(var(--rgb),.035), transparent 60%); }
+  .tk-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; }
+  .tk-head h2{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+  .tk-head h2 b{ color:var(--accent); font-weight:400; }
+  .tk-status{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .tk-status i{ width:8px; height:8px; border-radius:50%; background:var(--muted); }
+  .tk-status.rec{ color:#ff5d6c; }
+  .tk-status.rec i{ background:#ff5d6c; box-shadow:0 0 10px #ff5d6c; animation:tkblink 1s steps(2) infinite; }
+  @keyframes tkblink{ 50%{ opacity:.2; } }
+  .tk-grid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1fr); gap:22px; }
+  .tk-col{ border:1px solid var(--line); background:var(--panel); padding:16px 16px 18px; min-width:0; }
+  .tk-colhead{ display:flex; justify-content:space-between; align-items:baseline; font-family:'Share Tech Mono', monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:9px; margin-bottom:12px; }
+  .tk-colhead b{ font-size:1.05rem; color:var(--accent); font-weight:400; letter-spacing:.06em; }
+  .tk-fields{ display:flex; flex-direction:column; gap:12px; }
+  .tk-field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .tk-field span{ font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .tk-field input, .tk-sel{
+    width:100%; background:rgba(0,0,0,.35); border:1px solid var(--line-2); color:var(--text);
+    font-family:'Share Tech Mono', monospace; font-size:.92rem; padding:9px 11px; outline:none;
+  }
+  .tk-field input:focus, .tk-sel:focus{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .tk-field input::placeholder{ color:#4c6270; }
+  .tk-row{ display:grid; grid-template-columns:1fr auto; gap:14px; align-items:end; }
+  .tk-row .toggle{ gap:12px; padding-bottom:8px; font-size:.8rem; }
+  .tk-clock{ margin-top:16px; border-top:1px dashed var(--line-2); padding-top:16px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .tk-time{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:3.1rem; line-height:1; display:flex; text-shadow:0 0 16px rgba(var(--rgb),.45); }
+  .tk-time .d{ display:inline-block; width:.74em; text-align:center; }
+  .tk-time .c{ display:inline-block; width:.34em; text-align:center; }
+  .tracker.rec .tk-time{ color:var(--accent); }
+  .tk-meta{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-align:center; min-height:1.2em; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tk-btn{ margin-top:6px; min-width:220px; }
+  .tracker.rec .tk-btn{ background:#ff5d6c; color:#1a0306; box-shadow:0 0 30px -4px rgba(255,93,108,.7); }
+  .tk-list{ list-style:none; display:flex; flex-direction:column; gap:8px; max-height:330px; overflow:auto; padding-right:4px; }
+  .tk-list::-webkit-scrollbar{ width:6px; } .tk-list::-webkit-scrollbar-thumb{ background:var(--line-2); }
+  .tk-item{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; border:1px solid var(--line); background:rgba(0,0,0,.25); padding:9px 10px; position:relative; }
+  .tk-item::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--pc, var(--accent)); }
+  .tk-item.live{ border-color:rgba(255,93,108,.5); }
+  .tk-item.live::before{ background:#ff5d6c; }
+  .tk-item .t{ font-size:.86rem; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tk-item .p{ font-family:'Share Tech Mono', monospace; font-size:.7rem; letter-spacing:.08em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+  .tk-item .p .bill{ color:var(--accent); }
+  .tk-item .r{ text-align:right; font-family:'Share Tech Mono', monospace; }
+  .tk-item .dur{ font-size:.98rem; color:var(--text); }
+  .tk-item.live .dur{ color:#ff5d6c; }
+  .tk-item .span{ font-size:.68rem; color:var(--muted); }
+  .tk-item .acts{ display:flex; gap:4px; justify-content:flex-end; margin-top:4px; }
+  .tk-item .acts button{ background:transparent; border:1px solid var(--line-2); color:var(--muted); font-size:.7rem; padding:2px 7px; font-family:'Share Tech Mono', monospace; }
+  .tk-item .acts button:hover{ color:var(--accent); border-color:var(--accent); }
+  .tk-empty{ font-family:'Share Tech Mono', monospace; font-size:.76rem; color:var(--muted); letter-spacing:.08em; padding:18px 4px; text-align:center; border:1px dashed var(--line); }
+  .tk-week{ display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; align-items:end; height:92px; margin-bottom:6px; }
+  .tk-day{ display:flex; flex-direction:column; align-items:center; gap:5px; height:100%; justify-content:flex-end; }
+  .tk-day i{ display:block; width:100%; max-width:26px; background:rgba(var(--rgb),.55); min-height:2px; box-shadow:0 0 10px -3px var(--accent); }
+  .tk-day.today i{ background:var(--accent); }
+  .tk-day span{ font-family:'Share Tech Mono', monospace; font-size:.62rem; color:var(--muted); letter-spacing:.06em; }
+  .tk-day.today span{ color:var(--accent); }
+  .tk-day small{ font-family:'Share Tech Mono', monospace; font-size:.58rem; color:var(--muted); min-height:1em; }
+  .tk-kpis{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+  .tk-kpis div{ border:1px solid var(--line); background:rgba(0,0,0,.3); padding:9px 10px; min-width:0; }
+  .tk-kpis small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .tk-kpis b{ display:block; font-family:'Share Tech Mono', monospace; font-size:1.1rem; color:var(--accent); font-weight:400; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tk-proj{ display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+  .tk-proj .row{ font-family:'Share Tech Mono', monospace; font-size:.72rem; }
+  .tk-proj .row div{ display:flex; justify-content:space-between; gap:8px; color:var(--text); }
+  .tk-proj .row div span:first-child{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tk-proj .row div span:last-child{ color:var(--muted); white-space:nowrap; }
+  .tk-proj .row em{ display:block; height:3px; background:rgba(255,255,255,.06); margin-top:4px; }
+  .tk-proj .row em i{ display:block; height:100%; background:var(--pc, var(--accent)); }
+  .tk-actions{ display:grid; grid-template-columns:1fr auto; gap:8px; }
+  .tk-sel{ padding:8px 9px; font-size:.78rem; width:auto; }
+  .tk-settings{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .tk-settings label{ display:flex; flex-direction:column; gap:5px; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .tk-settings .tk-sel{ width:100%; }
+  .tk-note{ grid-column:1 / -1; font-size:.7rem; color:var(--muted); line-height:1.45; min-height:1em; }
+  .tk-link{ grid-column:1 / -1; justify-self:start; background:none; border:none; color:#ff7b87; font-family:'Share Tech Mono', monospace; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; padding:2px 0; }
+  .tk-link:hover{ text-decoration:underline; }
+  .tk-modal{ position:fixed; inset:0; background:rgba(2,4,8,.72); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px; }
+  .tk-modal[hidden]{ display:none; }
+  .tk-dialog{ width:min(440px, 100%); border:1px solid var(--accent); background:#06101a; padding:22px; box-shadow:0 0 50px -10px rgba(var(--rgb),.6); }
+  .tk-dialog h3{ font-family:'Orbitron', sans-serif; font-size:1rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .tk-dialog p{ font-size:.9rem; line-height:1.55; margin-bottom:16px; }
+  .tk-dialog .btns{ display:flex; flex-direction:column; gap:8px; }
+  @media (max-width:1100px){ .tk-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .tk-sum{ grid-column:1 / -1; } }
+  @media (max-width:700px){ .tracker{ padding:20px 14px; } .tk-grid{ grid-template-columns:minmax(0,1fr); } .tk-time{ font-size:2.5rem; } .tk-btn{ min-width:0; width:100%; } }
+  body.render .tracker, body.render .tk-modal{ display:none; }
+
   /* ---------- Video render mode ---------- */
   body.render{ padding:0; display:block; min-height:0; overflow:hidden; }
   body.render .app{ width:100vw; height:100vh; grid-template-columns:1fr; clip-path:none; border:none; box-shadow:none; background:transparent; }
@@ -425,8 +511,77 @@
         <div class="stat"><b id="statCount">0</b><small>Sessions today</small></div>
         <div class="stat"><b id="statMin">0</b><small>Focus min</small></div>
       </div>
-      <p class="hintfoot"><kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip · <kbd>M</kbd> mute</p>
+      <p class="hintfoot"><kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip · <kbd>M</kbd> mute · <kbd>T</kbd> time tracker</p>
     </aside>
+
+    <section class="tracker" id="tracker" aria-label="Time tracker">
+      <div class="tk-head">
+        <h2>// Time tracker <b>· Work log</b></h2>
+        <span class="tk-status" id="tkStatus"><i></i><span id="tkStatusTxt">Ready</span></span>
+      </div>
+      <div class="tk-grid">
+        <div class="tk-col tk-now">
+          <div class="tk-fields">
+            <label class="tk-field"><span>Client / project</span><input id="tkProject" list="tkProjectList" placeholder="e.g. Acme Corp · Website" maxlength="80" autocomplete="off"><datalist id="tkProjectList"></datalist></label>
+            <label class="tk-field"><span>Task</span><input id="tkTask" placeholder="What are you working on?" maxlength="140" autocomplete="off"></label>
+            <div class="tk-row">
+              <label class="tk-field"><span>Rate per hour</span><input id="tkRate" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label>
+              <label class="toggle">Billable <input type="checkbox" id="tkBillable" checked></label>
+            </div>
+          </div>
+          <div class="tk-clock">
+            <div class="tk-time" id="tkTime"></div>
+            <div class="tk-meta" id="tkMeta">Not tracking</div>
+            <button class="btn-primary tk-btn" id="tkToggle">Start tracking</button>
+          </div>
+        </div>
+        <div class="tk-col tk-log">
+          <div class="tk-colhead"><span>Today</span><b id="tkToday">0:00:00</b></div>
+          <ul class="tk-list" id="tkList"></ul>
+        </div>
+        <div class="tk-col tk-sum">
+          <div class="tk-colhead"><span>This week</span><b id="tkWeekTotal">0:00:00</b></div>
+          <div class="tk-week" id="tkWeek"></div>
+          <div class="tk-kpis">
+            <div><small>Billable hours</small><b id="tkBillH">0.00 h</b></div>
+            <div><small>Earned</small><b id="tkAmount">—</b></div>
+          </div>
+          <div class="tk-proj" id="tkProj"></div>
+          <div class="tk-actions">
+            <button class="btn-ghost" id="tkExport">⤓ Export timesheet (CSV)</button>
+            <select class="tk-sel" id="tkRange" aria-label="Export range">
+              <option value="week">This week</option><option value="lastweek">Last week</option><option value="month">This month</option><option value="all">All time</option>
+            </select>
+          </div>
+          <div class="tk-settings">
+            <label>Currency
+              <select class="tk-sel" id="tkCurrency">
+                <option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>PKR</option><option>AED</option><option>SAR</option><option>CAD</option><option>AUD</option><option>SGD</option><option>JPY</option>
+              </select>
+            </label>
+            <label>Idle detection
+              <select class="tk-sel" id="tkIdle">
+                <option value="0">Off</option><option value="5">After 5 min</option><option value="10">After 10 min</option><option value="15">After 15 min</option><option value="30">After 30 min</option>
+              </select>
+            </label>
+            <p class="tk-note" id="tkNote"></p>
+            <button class="tk-link" id="tkClear">Clear all tracked time</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tk-modal" id="tkIdleModal" hidden role="dialog" aria-modal="true" aria-labelledby="tkIdleTitle">
+    <div class="tk-dialog">
+      <h3 id="tkIdleTitle">You were away</h3>
+      <p id="tkIdleMsg"></p>
+      <div class="btns">
+        <button class="btn-ghost" id="tkIdleDiscard">Discard idle time, keep tracking</button>
+        <button class="btn-ghost" id="tkIdleStop">Discard idle time and stop</button>
+        <button class="btn-ghost" id="tkIdleKeep">Keep the idle time</button>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -714,7 +869,10 @@
             hdg: live.hdg, sig: live.sig,
             hint: running ? 'T-minus' : (started ? 'Paused' : 'Ready'),
             protocol: running ? `${MODES[mode].label} protocol · Active` : (started ? 'Hold' : 'Standby') });
-    const title = running || started ? `${pad(Math.floor(sec/60))}:${pad(sec%60)} · ${MODES[mode].label}` : 'Chrono·Nav Pomodoro';
+    let title = running || started ? `${pad(Math.floor(sec/60))}:${pad(sec%60)} · ${MODES[mode].label}` : 'Chrono·Nav Pomodoro';
+    tracker.tick();
+    const tTitle = tracker.title(running || started);
+    if (tTitle) title = tTitle;
     if (title !== lastTitle){ document.title = title; lastTitle = title; }
     requestAnimationFrame(loop);
   }
@@ -774,12 +932,224 @@
   $('sound').addEventListener('click', () => { s.sound = !s.sound; save(); renderSound(); });
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT') return;
+    if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || !$('tkIdleModal').hidden) return;
+    if (e.key === 't' || e.key === 'T'){ tracker.toggle(); return; }
     if (e.code === 'Space'){ e.preventDefault(); $('toggle').click(); }
     else if (e.key === 'r' || e.key === 'R') $('reset').click();
     else if (e.key === 's' || e.key === 'S') $('skip').click();
     else if (e.key === 'm' || e.key === 'M') $('sound').click();
   });
+
+  /* ---------- Time tracker ---------- */
+  const tracker = (() => {
+    const KEY = 'chrononav.tracker.v1';
+    const T = Object.assign({ running:null, entries:[], projects:{}, currency:'USD', idle:0 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+    const persist = () => localStorage.setItem(KEY, JSON.stringify(T));
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const HUES = ['#3ef2ff','#7dffa8','#ffb547','#b48cff','#ff7bd5','#5fa8ff','#ffe45c','#ff8a5c'];
+    const colorOf = name => { let h = 0; for (const c of name) h = (h*31 + c.charCodeAt(0)) >>> 0; return HUES[h % HUES.length]; };
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const dur = ms => { const s = Math.max(0, Math.floor(ms/1000)); return `${Math.floor(s/3600)}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`; };
+    const hhmm = ts => new Date(ts).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12:false });
+    const dayKey = ts => { const d = new Date(ts); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+    const startOfDay = ts => { const d = new Date(ts); d.setHours(0,0,0,0); return d.getTime(); };
+    const startOfWeek = ts => { const d = new Date(startOfDay(ts)); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+    const money = v => { try { return new Intl.NumberFormat(undefined, { style:'currency', currency:T.currency }).format(v); } catch(e){ return `${v.toFixed(2)} ${T.currency}`; } };
+    const len = e => (e.end || Date.now()) - e.start;
+    const all = () => T.running ? T.entries.concat([T.running]) : T.entries;
+    const inRange = (a, b) => all().filter(e => e.start >= a && e.start < b);
+    const sum = list => list.reduce((t, e) => t + len(e), 0);
+
+    // ----- form -----
+    const f = { project:$('tkProject'), task:$('tkTask'), rate:$('tkRate'), bill:$('tkBillable') };
+    const readForm = () => ({
+      project: f.project.value.trim() || 'No project',
+      task: f.task.value.trim() || '(no description)',
+      billable: f.bill.checked,
+      rate: Math.max(0, parseFloat(f.rate.value) || 0),
+    });
+    const fillForm = e => { f.project.value = e.project === 'No project' ? '' : e.project; f.task.value = e.task === '(no description)' ? '' : e.task; f.bill.checked = !!e.billable; f.rate.value = e.rate ? e.rate : ''; };
+    f.project.addEventListener('change', () => {
+      const p = T.projects[f.project.value.trim()];
+      if (p){ if (p.rate) f.rate.value = p.rate; f.bill.checked = p.billable !== false; }
+      liveEdit();
+    });
+    [f.task, f.rate, f.bill].forEach(el => el.addEventListener('change', liveEdit));
+    function liveEdit(){                       // rename / re-rate the running entry while it runs
+      if (!T.running) return;
+      Object.assign(T.running, readForm()); remember(T.running); persist(); dirty = true;
+    }
+    function remember(e){
+      if (e.project === 'No project') return;
+      T.projects[e.project] = { rate:e.rate, billable:e.billable };
+      $('tkProjectList').innerHTML = Object.keys(T.projects).sort().map(n => `<option value="${esc(n)}"></option>`).join('');
+    }
+
+    // ----- start / stop -----
+    function start(from){
+      if (T.running) stop();
+      if (from) fillForm(from);
+      T.running = Object.assign({ id:uid(), start:Date.now() }, readForm());
+      remember(T.running); persist(); dirty = true;
+    }
+    function stop(at){
+      if (!T.running) return;
+      const e = Object.assign({}, T.running, { end: Math.max(T.running.start, at || Date.now()) });
+      if (e.end - e.start >= 1000) T.entries.push(e);
+      T.running = null; persist(); dirty = true;
+    }
+    const toggle = () => T.running ? stop() : start();
+    $('tkToggle').addEventListener('click', toggle);
+
+    // ----- log list -----
+    let dirty = true, lastSec = -1;
+    $('tkList').addEventListener('click', e => {
+      const b = e.target.closest('button[data-act]'); if (!b) return;
+      const entry = T.entries.find(x => x.id === b.dataset.id); if (!entry) return;
+      if (b.dataset.act === 'go') start(entry);
+      if (b.dataset.act === 'del' && confirm(`Delete "${entry.task}" (${dur(len(entry))})?`)){ T.entries = T.entries.filter(x => x !== entry); persist(); dirty = true; }
+    });
+    function renderList(){
+      const t0 = startOfDay(Date.now());
+      const today = T.entries.filter(e => e.start >= t0).sort((a, b) => b.start - a.start);
+      const row = (e, live) => `
+        <li class="tk-item${live ? ' live' : ''}" style="--pc:${colorOf(e.project)}">
+          <div><div class="t">${esc(e.task)}</div><div class="p">${esc(e.project)}${e.billable ? ` · <span class="bill">${e.rate ? money(e.rate) + '/h' : 'billable'}</span>` : ' · non-billable'}</div></div>
+          <div class="r"><div class="dur"${live ? ' id="tkLiveDur"' : ''}>${dur(len(e))}</div>
+            <div class="span">${hhmm(e.start)}–${live ? 'now' : hhmm(e.end)}</div>
+            ${live ? '' : `<div class="acts"><button data-act="go" data-id="${e.id}" title="Continue this task">▶ Continue</button><button data-act="del" data-id="${e.id}" title="Delete entry">✕</button></div>`}
+          </div>
+        </li>`;
+      $('tkList').innerHTML = (T.running ? row(T.running, true) : '') + today.map(e => row(e, false)).join('')
+        || '<li class="tk-empty">No time tracked today. Name a task and press Start tracking, or press T.</li>';
+    }
+
+    // ----- weekly summary -----
+    function renderSummary(){
+      const now = Date.now(), w0 = startOfWeek(now), days = [];
+      for (let i = 0; i < 7; i++){ const a = w0 + i*864e5; const d = new Date(a); d.setDate(d.getDate()+1); days.push(sum(inRange(a, d.getTime()))); }
+      const max = Math.max(3600e3, ...days), todayIdx = (new Date().getDay() + 6) % 7;
+      $('tkWeek').innerHTML = days.map((ms, i) => `<div class="tk-day${i === todayIdx ? ' today' : ''}"><small>${ms >= 60e3 ? (ms/3600e3).toFixed(1) : ''}</small><i style="height:${Math.max(2, ms/max*62)}px"></i><span>${'MTWTFSS'[i]}</span></div>`).join('');
+      const week = inRange(w0, w0 + 7*864e5);
+      $('tkWeekTotal').textContent = dur(sum(week));
+      const bill = week.filter(e => e.billable);
+      $('tkBillH').textContent = `${(sum(bill)/3600e3).toFixed(2)} h`;
+      const earned = bill.reduce((t, e) => t + len(e)/3600e3 * (e.rate || 0), 0);
+      $('tkAmount').textContent = bill.some(e => e.rate) ? money(earned) : '—';
+      const by = {}; week.forEach(e => { by[e.project] = (by[e.project] || 0) + len(e); });
+      const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5), pmax = top.length ? top[0][1] : 1;
+      $('tkProj').innerHTML = top.map(([n, ms]) => `<div class="row" style="--pc:${colorOf(n)}"><div><span>${esc(n)}</span><span>${dur(ms)}</span></div><em><i style="width:${ms/pmax*100}%"></i></em></div>`).join('');
+    }
+
+    // ----- every frame (cheap) / every second (summary) -----
+    let lastTime = '';
+    function tick(){
+      const now = Date.now(), sec = Math.floor(now/1000);
+      const str = T.running ? dur(now - T.running.start) : '0:00:00';
+      if (str !== lastTime){
+        lastTime = str;
+        $('tkTime').innerHTML = [...str].map(c => c === ':' ? '<span class="c">:</span>' : `<span class="d">${c}</span>`).join('');
+        const live = $('tkLiveDur'); if (live) live.textContent = str;
+      }
+      if (dirty){
+        renderList(); dirty = false;
+        const on = !!T.running;
+        $('tracker').classList.toggle('rec', on);
+        $('tkStatus').classList.toggle('rec', on);
+        $('tkStatusTxt').textContent = on ? `Recording · since ${hhmm(T.running.start)}` : 'Ready';
+        $('tkToggle').textContent = on ? 'Stop tracking' : 'Start tracking';
+        $('tkMeta').textContent = on ? `${T.running.project} · ${T.running.task}` : 'Not tracking';
+        lastSec = -1;
+      }
+      if (sec !== lastSec){
+        if (lastSec !== -1 && dayKey(lastSec*1000) !== dayKey(now)) renderList();   // midnight rollover
+        lastSec = sec; renderSummary();
+        $('tkToday').textContent = dur(sum(inRange(startOfDay(now), now + 1)));
+      }
+    }
+    const title = pomodoroActive => (T.running && !pomodoroActive) ? `⏱ ${dur(Date.now() - T.running.start)} · ${T.running.project}` : null;
+
+    // ----- CSV timesheet -----
+    $('tkExport').addEventListener('click', () => {
+      const now = Date.now(), r = $('tkRange').value, w0 = startOfWeek(now);
+      const d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+      const [a, b] = { week:[w0, w0 + 7*864e5], lastweek:[w0 - 7*864e5, w0], month:[m0, new Date(d.getFullYear(), d.getMonth()+1, 1).getTime()], all:[0, Infinity] }[r];
+      const rows = inRange(a, b).sort((x, y) => x.start - y.start);
+      if (!rows.length){ $('tkNote').textContent = 'Nothing tracked in that range yet.'; return; }
+      const q = v => `"${String(v).replace(/"/g, '""')}"`;
+      const lines = [['Date','Start','End','Duration','Hours','Client / project','Task','Billable','Rate','Amount','Currency'].map(q).join(',')];
+      rows.forEach(e => {
+        const h = len(e)/3600e3, amt = e.billable ? h * (e.rate || 0) : 0;
+        lines.push([dayKey(e.start), hhmm(e.start), e.end ? hhmm(e.end) : 'running', dur(len(e)), h.toFixed(2), e.project, e.task, e.billable ? 'Yes' : 'No', (e.rate || 0).toFixed(2), amt.toFixed(2), T.currency].map(q).join(','));
+      });
+      const total = sum(rows), billAmt = rows.filter(e => e.billable).reduce((t, e) => t + len(e)/3600e3*(e.rate || 0), 0);
+      lines.push(['TOTAL','','',dur(total),(total/3600e3).toFixed(2),'','','','',billAmt.toFixed(2),T.currency].map(q).join(','));
+      const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
+      const a2 = document.createElement('a');
+      a2.href = URL.createObjectURL(blob); a2.download = `chrono-nav-timesheet-${r}-${dayKey(now)}.csv`;
+      document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(a2.href), 5000);
+      $('tkNote').textContent = `Exported ${rows.length} entries (${dur(total)}).`;
+    });
+
+    // ----- settings -----
+    $('tkCurrency').value = T.currency;
+    $('tkCurrency').addEventListener('change', e => { T.currency = e.target.value; persist(); dirty = true; });
+    $('tkClear').addEventListener('click', () => {
+      if (!confirm('Delete ALL tracked time, projects and rates on this device? This cannot be undone. Export a CSV first if you need it.')) return;
+      T.running = null; T.entries = []; T.projects = {}; persist(); remember({ project:'No project' }); $('tkProjectList').innerHTML = ''; dirty = true;
+      $('tkNote').textContent = 'All tracked time deleted.';
+    });
+
+    // ----- idle detection (system-wide, Chrome / Edge) -----
+    let detector = null, abort = null, idleSince = null;
+    const idleSel = $('tkIdle');
+    const idleSupported = 'IdleDetector' in window;
+    idleSel.value = String(T.idle);
+    if (!idleSupported){ idleSel.value = '0'; idleSel.disabled = true; idleSel.title = 'Needs Chrome or Edge on desktop'; }
+    async function startIdle(ask){
+      if (abort){ abort.abort(); abort = null; }
+      if (!T.idle || !idleSupported) return;
+      try {
+        let state = 'prompt';
+        try { state = (await navigator.permissions.query({ name:'idle-detection' })).state; } catch(e){}
+        if (state !== 'granted'){ if (!ask || await IdleDetector.requestPermission() !== 'granted') throw new Error('denied'); }
+        abort = new AbortController();
+        detector = new IdleDetector();
+        detector.addEventListener('change', () => {
+          const away = detector.userState === 'idle' || detector.screenState === 'locked';
+          if (away && T.running && !idleSince) idleSince = Math.max(T.running.start, Date.now() - T.idle*60e3);
+          if (!away && idleSince) askIdle();
+        });
+        await detector.start({ threshold: Math.max(60e3, T.idle*60e3), signal: abort.signal });
+        $('tkNote').textContent = `Idle detection on: you'll be asked what to do after ${T.idle} min away from the computer.`;
+      } catch (err){
+        T.idle = 0; idleSel.value = '0'; persist();
+        $('tkNote').textContent = 'Idle detection needs permission. Allow it when the browser asks, then choose a time again.';
+      }
+    }
+    idleSel.addEventListener('change', () => { T.idle = Number(idleSel.value); persist(); if (T.idle) startIdle(true); else { abort && abort.abort(); $('tkNote').textContent = 'Idle detection off.'; } });
+    if (T.idle && idleSupported && navigator.permissions)
+      navigator.permissions.query({ name:'idle-detection' }).then(p => { if (p.state === 'granted') startIdle(false); else { T.idle = 0; idleSel.value = '0'; persist(); } }).catch(() => {});
+    function askIdle(){
+      if (!T.running){ idleSince = null; return; }
+      const away = Date.now() - idleSince;
+      $('tkIdleMsg').innerHTML = `You've been away since <b>${hhmm(idleSince)}</b> (${dur(away)}) while tracking <b>${esc(T.running.task)}</b> for ${esc(T.running.project)}.`;
+      $('tkIdleModal').hidden = false; $('tkIdleDiscard').focus();
+    }
+    const closeIdle = () => { $('tkIdleModal').hidden = true; idleSince = null; };
+    $('tkIdleKeep').addEventListener('click', closeIdle);
+    $('tkIdleStop').addEventListener('click', () => { stop(idleSince); closeIdle(); });
+    $('tkIdleDiscard').addEventListener('click', () => {
+      if (T.running){ const cont = Object.assign({}, T.running); stop(idleSince); T.running = Object.assign(cont, { id:uid(), start:Date.now() }); persist(); dirty = true; }
+      closeIdle();
+    });
+
+    // restore form from the running entry (or the last one) after a reload
+    if (T.running) fillForm(T.running); else if (T.entries.length) fillForm(T.entries[T.entries.length - 1]);
+    Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n])));
+    addEventListener('storage', e => { if (e.key === KEY){ Object.assign(T, JSON.parse(e.newValue || '{}')); dirty = true; } });   // stay in sync across tabs
+    return { tick, toggle, title, _state:T, _askIdle:askIdle, _setIdleSince:v => idleSince = v };
+  })();
 
   /* ---------- Install as an app (PWA) ---------- */
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

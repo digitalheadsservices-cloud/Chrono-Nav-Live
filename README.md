@@ -11,6 +11,18 @@ A futuristic HUD-style Pomodoro timer that works live where you are.
 
 Everything runs in the browser. Location never leaves the device.
 
+## Time tracker for work and clients
+
+Below the clock is a work-time tracker for desktops and laptops (it also works on phones):
+
+- A live **H:MM:SS counter that ticks every second** while you work. Press **Start tracking** or the **T** key.
+- Client/project, task, hourly rate and billable toggle. Rates are remembered per project.
+- Today's log with **Continue** and delete for each entry, plus totals for the day.
+- Weekly chart, billable hours, earnings in your currency, and time per project.
+- **Export a CSV timesheet** (this week, last week, this month or all time) that opens in Excel or Google Sheets.
+- Optional **idle detection** (Chrome/Edge): when you come back from being away, it asks whether to keep or discard that time.
+- Keeps running across reloads and stays in sync across tabs. It counts only the time you start and stop. It doesn't watch or record the screen, and all data stays in the browser on that device.
+
 ## Install it as an app
 
 Live: https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/
