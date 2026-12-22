@@ -760,7 +760,8 @@
       if (str === lastClock) return; lastClock = str;
       $('roClock').textContent = str;
       const abbr = (now.toLocaleTimeString('en-US', { timeZoneName:'short' }).split(' ').pop()) || '';
-      $('roTz').textContent = `${now.toLocaleDateString([], { weekday:'short', day:'2-digit', month:'short' })} · ${tz.split('/').pop().replace(/_/g,' ')} ${abbr}`;
+      const city = tz.split('/').pop().replace(/_/g,' ');
+      $('roTz').textContent = `${now.toLocaleDateString([], { weekday:'short', day:'2-digit', month:'short' })} · ${city}${abbr && abbr !== city ? ' ' + abbr : ''}`;
       if (now.getSeconds() === 0) paintSun(false);
     }
 
@@ -833,11 +834,15 @@
   /* ---------- Interactive app ---------- */
   const LIMITS = { focus:[1,120], short:[1,60], long:[1,90], rounds:[2,8] };
   const STORE = 'pomodoro.v1', today = new Date().toDateString();
-  const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+  // storage that never throws: corrupt data or blocked storage (private mode) falls back to defaults
+  const mem = {};
+  const load = k => { let raw = null; try { raw = localStorage.getItem(k); } catch(e){} try { const v = JSON.parse(raw || mem[k] || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch(e){ return {}; } };
+  const store = (k, v) => { const j = JSON.stringify(v); mem[k] = j; try { localStorage.setItem(k, j); } catch(e){} };
+  const saved = load(STORE);
   const s = Object.assign({ focus:25, short:5, long:15, rounds:4, auto:false, sound:true }, saved.settings);
   let stats = (saved.stats && saved.stats.day === today) ? saved.stats : { day:today, count:0, minutes:0 };
   let mode = 'focus', done = 0, running = false, total = s.focus*60, remaining = total, endAt = 0;
-  const save = () => localStorage.setItem(STORE, JSON.stringify({ settings:s, stats }));
+  const save = () => store(STORE, { settings:s, stats });
 
   function setMode(m, autostart = false){
     pause(); mode = m; applyTheme(m);
@@ -943,11 +948,19 @@
   /* ---------- Time tracker ---------- */
   const tracker = (() => {
     const KEY = 'chrononav.tracker.v1';
-    const T = Object.assign({ running:null, entries:[], projects:{}, currency:'USD', idle:0 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
-    const persist = () => localStorage.setItem(KEY, JSON.stringify(T));
+    const T = Object.assign({ running:null, entries:[], projects:{}, currency:'USD', idle:0 }, load(KEY));
+    if (!Array.isArray(T.entries)) T.entries = [];
+    const clean = e => ({ id: String(e.id || Math.random().toString(36).slice(2)), project: String(e.project || 'No project').slice(0, 80), task: String(e.task || '(no description)').slice(0, 140),
+                          billable: !!e.billable, rate: Math.max(0, Number(e.rate) || 0), start: Number(e.start), end: e.end == null ? undefined : Number(e.end) });
+    T.entries = T.entries.filter(e => e && typeof e === 'object' && isFinite(e.start) && isFinite(e.end) && +e.end >= +e.start).map(clean);
+    T.running = T.running && typeof T.running === 'object' && isFinite(T.running.start) && T.running.start !== null ? clean(T.running) : null;
+    if (!['USD','EUR','GBP','INR','PKR','AED','SAR','CAD','AUD','SGD','JPY'].includes(T.currency)) T.currency = 'USD';
+    T.idle = [0,5,10,15,30].includes(+T.idle) ? +T.idle : 0;
+    if (!T.projects || typeof T.projects !== 'object') T.projects = {};
+    const persist = () => store(KEY, T);
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const HUES = ['#3ef2ff','#7dffa8','#ffb547','#b48cff','#ff7bd5','#5fa8ff','#ffe45c','#ff8a5c'];
-    const colorOf = name => { let h = 0; for (const c of name) h = (h*31 + c.charCodeAt(0)) >>> 0; return HUES[h % HUES.length]; };
+    const colorOf = name => { let h = 0; for (const c of String(name)) h = (h*31 + c.charCodeAt(0)) >>> 0; return HUES[h % HUES.length]; };
     const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const dur = ms => { const s = Math.max(0, Math.floor(ms/1000)); return `${Math.floor(s/3600)}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`; };
     const hhmm = ts => new Date(ts).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit', hour12:false });
@@ -974,6 +987,7 @@
       if (p){ if (p.rate) f.rate.value = p.rate; f.bill.checked = p.billable !== false; }
       liveEdit();
     });
+    f.rate.addEventListener('change', () => { const v = parseFloat(f.rate.value); f.rate.value = isFinite(v) && v > 0 ? Math.round(v*100)/100 : ''; });
     [f.task, f.rate, f.bill].forEach(el => el.addEventListener('change', liveEdit));
     function liveEdit(){                       // rename / re-rate the running entry while it runs
       if (!T.running) return;
@@ -1147,7 +1161,7 @@
     // restore form from the running entry (or the last one) after a reload
     if (T.running) fillForm(T.running); else if (T.entries.length) fillForm(T.entries[T.entries.length - 1]);
     Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n])));
-    addEventListener('storage', e => { if (e.key === KEY){ Object.assign(T, JSON.parse(e.newValue || '{}')); dirty = true; } });   // stay in sync across tabs
+    addEventListener('storage', e => { if (e.key === KEY){ Object.assign(T, load(KEY)); dirty = true; } });   // stay in sync across tabs
     return { tick, toggle, title, _state:T, _askIdle:askIdle, _setIdleSince:v => idleSince = v };
   })();
 
