@@ -1,0 +1,53 @@
+{
+  "name": "chrono-nav",
+  "version": "1.0.0",
+  "description": "Chrono·Nav: focus timer, live location clock and time tracker",
+  "main": "main.js",
+  "keywords": [],
+  "author": {
+    "name": "Chrono-Nav"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@electron/packager": "^18.4.4",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "productName": "Chrono Nav",
+  "homepage": "https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/",
+  "build": {
+    "appId": "io.github.chrononav.app",
+    "productName": "Chrono Nav",
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icons",
+      "synopsis": "Focus timer, live location clock and time tracker",
+      "artifactName": "Chrono-Nav-linux-${arch}.${ext}",
+      "executableName": "chrono-nav",
+      "maintainer": "Chrono-Nav <chrono-nav@users.noreply.github.com>",
+      "vendor": "Chrono-Nav"
+    },
+    "deb": {
+      "artifactName": "Chrono-Nav-linux-amd64.deb"
+    },
+    "appImage": {
+      "artifactName": "Chrono-Nav-linux-x86_64.AppImage"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}
