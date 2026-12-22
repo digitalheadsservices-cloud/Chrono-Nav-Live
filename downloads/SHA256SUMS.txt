@@ -1,0 +1,4 @@
+1b360ffec7b64c26e808c54dc5ab046d1160f3971bc0e0bb24244706284012ca  Chrono-Nav-mac-apple-silicon.zip
+154388ba4997a7ea46c10a32286d4e5f8239f2e0353c93efc30a17f9b0972394  Chrono-Nav-mac-intel.zip
+21e9ea82aed9420ec82c7d95ec69c1954fea40ada7f98f10a668b4a157bd87dd  Chrono-Nav-linux-x86_64.AppImage
+3d8fd02ab2c872aec1adcdaee57aa6757924f5be0f7ad52ace6bf7930901a430  Chrono-Nav-linux-amd64.deb

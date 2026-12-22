@@ -33,6 +33,22 @@ Open **https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/#download**.
 
 The app is free, works offline after the first launch, and updates itself.
 
+### Mac and Linux software
+
+Prefer a program you download and keep? Get it from the same section, or directly:
+
+| Computer | Download |
+|---|---|
+| Mac with Apple silicon (M1–M4) | [Chrono-Nav-mac-apple-silicon.zip](downloads/Chrono-Nav-mac-apple-silicon.zip) |
+| Mac with Intel | [Chrono-Nav-mac-intel.zip](downloads/Chrono-Nav-mac-intel.zip) |
+| Linux, any distribution (x86-64) | [Chrono-Nav-linux-x86_64.AppImage](downloads/Chrono-Nav-linux-x86_64.AppImage) |
+| Ubuntu, Debian, Mint (x86-64) | [Chrono-Nav-linux-amd64.deb](downloads/Chrono-Nav-linux-amd64.deb) |
+
+- **Mac, first launch:** unzip, drag **Chrono Nav** to Applications, right-click it and choose **Open**. If macOS still blocks it: **System Settings → Privacy & Security → Open Anyway**. Needed once, because the app isn't from the App Store. macOS 11 or later.
+- **Linux:** make the AppImage executable (`chmod +x`) and run it, or install the .deb with `sudo apt install ./Chrono-Nav-linux-amd64.deb`.
+- The software loads the latest Chrono·Nav when online and its built-in copy when offline, with the same settings and time log either way. Live GPS may not work in the Linux version; the browser install supports it.
+- Checksums: [SHA256SUMS.txt](downloads/SHA256SUMS.txt).
+
 ## Install it as an app
 
 Live: https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/

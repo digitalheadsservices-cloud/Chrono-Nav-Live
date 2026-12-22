@@ -1,5 +1,5 @@
 // Chrono·Nav service worker: works offline after the first visit.
-const CACHE = 'chrono-nav-v4';
+const CACHE = 'chrono-nav-v5';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
@@ -22,12 +22,17 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // Software downloads go straight to the network and are never stored.
+  if (url.pathname.includes('/downloads/')) return;
 
   // The page itself: try the network first so updates arrive, fall back to the cached copy offline.
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
+        .then(res => {
+          if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
+          return res;
+        })
         .catch(() => caches.match('./index.html'))
     );
     return;
