@@ -69,7 +69,7 @@ Prefer a program you download and keep? Get it from the same section, or directl
 - **Mac, first launch:** unzip, drag **Chrono Nav** to Applications, right-click it and choose **Open**. If macOS still blocks it: **System Settings → Privacy & Security → Open Anyway**. Needed once, because the app isn't from the App Store. macOS 11 or later.
 - **Linux:** make the AppImage executable (`chmod +x`) and run it, or install the .deb with `sudo apt install ./Chrono-Nav-linux-amd64.deb`.
 - The software loads the latest Chrono·Nav when online and its built-in copy when offline, with the same settings and time log either way. Live GPS may not work in the Linux version; the browser install supports it.
-- Version 1.2 has the one-screen tabs (Live Nav, Salah, Tracker, Download) and the Salah prayer times with the Adhan in the built-in copy, so everything works offline too. The Adhan plays at prayer times without a click. If you have an older version, download it again and replace it.
+- Version 1.3 has the new app icon, plus the one-screen tabs (Live Nav, Salah, Tracker, Download) and the Salah prayer times with the Adhan in the built-in copy, so everything works offline too. The Adhan plays at prayer times without a click. If you have an older version, download it again and replace it.
 - Checksums: [SHA256SUMS.txt](downloads/SHA256SUMS.txt).
 
 ## Install it as an app
