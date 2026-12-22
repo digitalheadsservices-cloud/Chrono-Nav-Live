@@ -11,6 +11,14 @@ A futuristic HUD-style Pomodoro timer that works live where you are.
 
 Everything runs in the browser. Location never leaves the device.
 
+## One screen, four tabs
+
+The app is split into horizontal tabs across the top: **Live Nav** (the clock, timer and live readouts), **Salah**, **Tracker** and **Download**. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+
+- Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
+- Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
+- Every tab has its own address (for example `#salah` or `#tracker`) for bookmarks and links.
+
 ## Time tracker for work and clients
 
 Below the clock is a work-time tracker for desktops and laptops (it also works on phones):

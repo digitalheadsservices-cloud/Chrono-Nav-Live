@@ -62,6 +62,62 @@
     clip-path:polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
   }
 
+  /* ---------- Section tabs (horizontal) ---------- */
+  .views{ grid-column:1 / -1; display:flex; position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line);
+    background:rgba(3,7,12,.92); backdrop-filter:blur(8px); overflow-x:auto; scrollbar-width:none; }
+  .vtab:first-child{ padding-left:34px; }
+  .views::-webkit-scrollbar{ display:none; }
+  .vtab{ flex:1 1 0; min-width:150px; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px;
+    padding:12px 18px 11px; background:transparent; border:none; border-right:1px solid var(--line); color:var(--muted);
+    cursor:pointer; text-align:left; transition:background .2s, color .2s; }
+  .vtab:hover{ background:rgba(var(--rgb),.04); color:var(--text); }
+  .vtab b{ display:flex; align-items:center; gap:9px; font-family:'Orbitron', sans-serif; font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:inherit; white-space:nowrap; }
+  .vtab b svg{ width:16px; height:16px; flex:none; }
+  .vtab small{ font-family:'Share Tech Mono', monospace; font-size:.74rem; letter-spacing:.06em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; display:flex; align-items:center; gap:6px; }
+  .vtab kbd{ position:absolute; top:9px; right:10px; font-size:.6rem; opacity:.55; padding:0 4px; }
+  .vtab[aria-selected="true"]{ color:var(--text); background:linear-gradient(180deg, rgba(var(--rgb),.12), rgba(var(--rgb),.03)); }
+  .vtab[aria-selected="true"] b{ color:var(--accent); }
+  .vtab[aria-selected="true"]::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent); box-shadow:0 0 12px var(--accent); }
+  .vtab[data-view="salah"][aria-selected="true"] b{ color:#7dffa8; }
+  .vtab[data-view="salah"][aria-selected="true"]::after{ background:#7dffa8; box-shadow:0 0 12px #7dffa8; }
+  .vtab.rec small::before{ content:""; width:7px; height:7px; border-radius:50%; background:#ff5d6c; box-shadow:0 0 8px #ff5d6c; animation:blink 1.2s infinite; }
+  .vtab:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  @keyframes vin-r{ from{ opacity:0; transform:translateX(40px); } to{ opacity:1; transform:none; } }
+  @keyframes vin-l{ from{ opacity:0; transform:translateX(-40px); } to{ opacity:1; transform:none; } }
+  .vin-r{ animation:vin-r .32s cubic-bezier(.2,.7,.2,1); } .vin-l{ animation:vin-l .32s cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce){ .vin-r, .vin-l{ animation:none; } }
+  /* Desktop: the frame is exactly one screen; the Live Nav dial scales with the screen height so it never scrolls. */
+  @media (min-width:981px){
+    body{ align-items:flex-start; }
+    .app{ min-height:calc(100vh - 48px); grid-template-rows:auto 1fr; align-content:start; }
+    .app .hud{ align-content:center; }
+    .app .dial-wrap{ max-width:clamp(240px, calc(100vh - 430px), 470px); }
+    .app .settings{ height:0; min-height:100%; overflow-y:auto; scrollbar-width:thin; }
+  }
+  /* Short laptop screens (768 px and less): tighter spacing so Live Nav still fits on one screen */
+  @media (min-width:981px) and (max-height:820px){
+    body{ padding:12px; }
+    .app{ min-height:calc(100vh - 24px); }
+    .app .hud{ padding:16px 26px 14px; gap:12px 22px; }
+    .app .vtab{ padding-top:9px; padding-bottom:8px; }
+    .app .dial-wrap{ max-width:clamp(220px, calc(100vh - 372px), 470px); }
+  }
+  @media (min-width:981px) and (max-height:760px){
+    .app .hud{ font-size:14.5px; gap:10px 20px; }
+    .app .col{ gap:8px; }
+    .app .ro{ padding:.5em .72em .55em; }
+    .app .topbar{ padding-bottom:9px; }
+  }
+  @media (max-width:640px){
+    .vtab, .vtab:first-child{ min-width:0; padding:10px 4px 9px; align-items:center; text-align:center; }
+    .vtab b{ font-size:.6rem; letter-spacing:.06em; }
+    .vtab b svg{ display:none; }
+    .vtab small{ font-size:.6rem; letter-spacing:0; display:block; }
+    .vtab kbd{ display:none; }
+  }
+  @media (hover:none){ .vtab kbd{ display:none; } }
+  body.render .views{ display:none; }
+
   /* ---------- HUD ---------- */
   .hud{
     position:relative;
@@ -491,7 +547,13 @@
 </head>
 <body>
   <div class="app">
-    <section class="hud">
+    <nav class="views" role="tablist" aria-label="Chrono·Nav sections" id="views">
+      <button class="vtab" role="tab" id="vt-live" data-view="live" aria-controls="v-live" aria-selected="true"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2"/></svg>Live Nav</b><small id="vb-live">—</small><kbd>1</kbd></button>
+      <button class="vtab" role="tab" id="vt-salah" data-view="salah" aria-controls="salah" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 0 12 7 7 0 0 1 0-12z"/><path d="M4 21h16M6 21v-5M18 21v-5M9 21v-3h6v3"/></svg>Salah</b><small id="vb-salah">—</small><kbd>2</kbd></button>
+      <button class="vtab" role="tab" id="vt-tracker" data-view="tracker" aria-controls="tracker" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Tracker</b><small id="vb-tracker">Ready</small><kbd>3</kbd></button>
+      <button class="vtab" role="tab" id="vt-download" data-view="download" aria-controls="download" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</b><small>Mac · Windows · Linux</small><kbd>4</kbd></button>
+    </nav>
+    <section class="hud" id="v-live" role="tabpanel" aria-labelledby="vt-live">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 
       <div class="topbar">
@@ -575,7 +637,7 @@
       </div>
     </section>
 
-    <aside class="settings">
+    <aside class="settings" data-view-of="live">
       <h2>// Durations (min)</h2>
       <div class="field">
         <div class="label"><span class="swatch" style="background:#3ef2ff"></span>Focus</div>
@@ -607,10 +669,10 @@
         <div class="stat"><b id="statCount">0</b><small>Sessions today</small></div>
         <div class="stat"><b id="statMin">0</b><small>Focus min</small></div>
       </div>
-      <p class="hintfoot"><kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip · <kbd>M</kbd> mute · <kbd>T</kbd> time tracker</p>
+      <p class="hintfoot"><kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip · <kbd>M</kbd> mute · <kbd>T</kbd> time tracker · <kbd>1</kbd>–<kbd>4</kbd> tabs</p>
     </aside>
 
-    <section class="salah" id="salah" aria-labelledby="slTitle">
+    <section class="salah" id="salah" role="tabpanel" aria-labelledby="vt-salah" hidden>
       <div class="tk-head">
         <h2 id="slTitle">// Salah <b style="color:#7dffa8">· Prayer times</b></h2>
         <span class="tk-status"><i style="background:#7dffa8;box-shadow:0 0 10px #7dffa8"></i><span id="slHijri">—</span></span>
@@ -649,7 +711,7 @@
       </div>
     </section>
 
-    <section class="tracker" id="tracker" aria-label="Time tracker">
+    <section class="tracker" id="tracker" role="tabpanel" aria-labelledby="vt-tracker" hidden>
       <div class="tk-head">
         <h2>// Time tracker <b>· Work log</b></h2>
         <span class="tk-status" id="tkStatus"><i></i><span id="tkStatusTxt">Ready</span></span>
@@ -706,7 +768,7 @@
       </div>
     </section>
 
-    <section class="dl" id="download" aria-labelledby="dlTitle">
+    <section class="dl" id="download" role="tabpanel" aria-labelledby="vt-download" hidden>
       <div class="tk-head">
         <h2 id="dlTitle">// Desktop app <b>· Download</b></h2>
         <span class="tk-status"><i style="background:var(--accent);box-shadow:0 0 10px var(--accent)"></i>Free · Windows · Mac · Linux</span>
@@ -1073,6 +1135,7 @@
     const tTitle = tracker.title(running || started);
     if (tTitle) title = tTitle;
     if (title !== lastTitle){ document.title = title; lastTitle = title; }
+    viewBadge('live', running || started ? `${pad(Math.floor(sec/60))}:${pad(sec%60)} · ${MODES[mode].label}${running ? '' : ' (paused)'}` : $('roClock').textContent);
     requestAnimationFrame(loop);
   }
 
@@ -1130,8 +1193,63 @@
   $('skip').addEventListener('click', () => finish(false));
   $('sound').addEventListener('click', () => { s.sound = !s.sound; save(); renderSound(); });
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  // Small live status line under each tab label
+  const badgeCache = {};
+  function viewBadge(k, text, rec){
+    const key = text + (rec ? '•' : '');
+    if (badgeCache[k] === key) return; badgeCache[k] = key;
+    const el = document.getElementById('vb-' + k); if (!el) return;
+    el.textContent = text; if (rec !== undefined) el.parentElement.classList.toggle('rec', !!rec);
+  }
+
+  /* ---------- Section tabs: one screen each, switched horizontally ---------- */
+  const views = (() => {
+    const ORDER = ['live', 'salah', 'tracker', 'download'];
+    const panes = { live:[document.querySelector('.hud'), document.querySelector('.settings')], salah:[$('salah')], tracker:[$('tracker')], download:[$('download')] };
+    const tabs = [...document.querySelectorAll('.vtab')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let cur = null;
+    function show(v, opt = {}){
+      if (!ORDER.includes(v)) v = 'live';
+      if (document.body.classList.contains('render')) v = 'live';
+      const dir = cur && ORDER.indexOf(v) < ORDER.indexOf(cur) ? 'vin-l' : 'vin-r', changed = cur !== v;
+      cur = v;
+      tabs.forEach(t => { const on = t.dataset.view === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      for (const [k, els] of Object.entries(panes)) els.forEach(el => {
+        el.hidden = k !== v; el.classList.remove('vin-l', 'vin-r');
+        if (k === v && changed && opt.animate !== false && !calm.matches){ void el.offsetWidth; el.classList.add(dir); }
+      });
+      if (opt.hash !== false){ const url = v === 'live' ? location.pathname + location.search : '#' + v; if (location.hash !== (v === 'live' ? '' : '#' + v)) history.replaceState(null, '', url); }
+      if (changed && opt.scroll !== false) scrollTo({ top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto' });
+      const t = tabs.find(t => t.dataset.view === v); if (opt.focus) t.focus();
+      t.scrollIntoView({ block:'nearest', inline:'nearest' });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)));
+    $('views').addEventListener('keydown', e => {
+      const i = ORDER.indexOf(cur), n = { ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:ORDER.length - 1 }[e.key];
+      if (n === undefined) return; e.preventDefault(); show(ORDER[(n + ORDER.length) % ORDER.length], { focus:true });
+    });
+    // swipe left / right between tabs on touch screens
+    let sx = null, sy = 0, st = 0;
+    const app = document.querySelector('.app');
+    app.addEventListener('touchstart', e => {
+      const t = e.target;
+      sx = e.touches.length === 1 && !t.closest('input, select, textarea, .views, .tk-chart, [contenteditable]') ? e.touches[0].clientX : null;
+      sy = e.touches[0].clientY; st = Date.now();
+    }, { passive:true });
+    app.addEventListener('touchend', e => {
+      if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - st > 700) return;
+      const i = ORDER.indexOf(cur) + (dx < 0 ? 1 : -1); if (i >= 0 && i < ORDER.length) show(ORDER[i]);
+    }, { passive:true });
+    addEventListener('hashchange', () => show(location.hash.slice(1), { hash:false }));
+    show(location.hash.slice(1), { hash:false, animate:false, scroll:false });
+    return { show, order:ORDER, get current(){ return cur; } };
+  })();
+
   document.addEventListener('keydown', e => {
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || !$('tkIdleModal').hidden) return;
+    if (/^[1-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){ views.show(views.order[+e.key - 1]); return; }
     if (e.key === 't' || e.key === 'T'){ tracker.toggle(); return; }
     if (e.code === 'Space'){ e.preventDefault(); $('toggle').click(); }
     else if (e.key === 'r' || e.key === 'R') $('reset').click();
@@ -1330,6 +1448,7 @@
         today = tomorrow = null;
         $('slNextName').textContent = 'Set location'; $('slCount').textContent = ''; $('slNextAt').textContent = '';
         $('slWarn').hidden = false; $('slWarn').innerHTML = '<b>Location needed.</b> Press <b>Go live</b> to use your location, or choose your city under Location.';
+        viewBadge('salah', 'Set location');
         $('slList').innerHTML = ''; $('slPlace').textContent = '—'; $('slMethodTxt').textContent = ''; $('slQiblaTxt').textContent = 'QIBLA —';
         return;
       }
@@ -1371,6 +1490,7 @@
       $('slNextName').innerHTML = `${nm.en.toUpperCase()}<small lang="ar">${nm.ar}</small>`;
       const left = Math.max(0, Math.floor((next.at - now) / 1000));
       const str = `${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`;
+      viewBadge('salah', `${nm.en} in ${str}`);
       if (str !== lastCount){ lastCount = str; $('slCount').innerHTML = [...str].map(c => c === ':' ? '<span class="c">:</span>' : `<span class="d">${c}</span>`).join(''); }
       $('slNextAt').textContent = `at ${fmt(next.at, w.tz)}${next.tomorrow ? ' tomorrow' : ''} · in ${left >= 3600 ? Math.floor(left / 3600) + ' h ' : ''}${Math.floor(left / 60) % 60} min`;
       // a prayer time has just arrived (allow 3 minutes, e.g. if the computer was waking up)
@@ -1506,6 +1626,7 @@
         lastTime = str;
         $('tkTime').innerHTML = [...str].map(c => c === ':' ? '<span class="c">:</span>' : `<span class="d">${c}</span>`).join('');
         const live = $('tkLiveDur'); if (live) live.textContent = str;
+        viewBadge('tracker', T.running ? `${str} · ${T.running.project || 'Tracking'}` : 'Ready', !!T.running);
       }
       if (dirty){
         renderList(); dirty = false;
@@ -1706,11 +1827,10 @@
     return {
       ready(){ $('dlMsg').hidden = true; },
       installed(){ done(); $('dlDone').querySelector('span').textContent = 'Installed. Open Chrono·Nav from your apps, Start menu or Dock.'; },
-      show(fromSettings){ $('download').scrollIntoView({ behavior:'smooth', block:'start' }); if (fromSettings) guide(); },
+      show(fromSettings){ views.show('download'); if (fromSettings) guide(); },
     };
   })();
   addEventListener('appinstalled', () => { $('install').hidden = true; dl.installed(); help('<b>Installed.</b> Open Chrono·Nav from your apps, Start menu or Dock.'); });
-  if (location.hash === '#download') setTimeout(() => dl.show(false), 300);
   if (!desktopApp && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   paintGeo(); renderStats(); renderSound(); setMode('focus');
