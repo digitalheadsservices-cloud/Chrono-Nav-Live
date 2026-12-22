@@ -9,7 +9,8 @@ const SITE = new URL(REMOTE);
 const ALLOWED_PERMISSIONS = new Set(['geolocation', 'notifications', 'idle-detection', 'clipboard-sanitized-write', 'fullscreen']);
 const isOurPage = url => url.startsWith(REMOTE);
 
-app.setName('Chrono·Nav');
+// Plain-letter name: Electron puts it in every request's User-Agent header, where a '·' is invalid and breaks loading.
+app.setName('Chrono Nav');
 // keep all app data in its own folder (e.g. ~/.config/Chrono-Nav, ~/Library/Application Support/Chrono-Nav)
 app.setPath('userData', path.join(app.getPath('appData'), 'Chrono-Nav'));
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -22,7 +23,7 @@ function createWindow(){
     icon: path.join(__dirname, 'app', 'icons', 'icon-512.png'),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
   });
-  win.webContents.setUserAgent(win.webContents.getUserAgent() + ' ChronoNavDesktop/' + app.getVersion());
+  win.webContents.setUserAgent(win.webContents.getUserAgent().replace(/[^\x20-\x7e]/g, '') + ' ChronoNavDesktop/' + app.getVersion());
   win.once('ready-to-show', () => win.show());
   setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) win.show(); }, 1200);   // never leave the window hidden on a slow network
 
@@ -54,8 +55,12 @@ app.whenReady().then(() => {
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.normalize(path.join(APP_DIR, rel));
     if (!file.startsWith(APP_DIR + path.sep)) return new Response('Not found', { status: 404 });
-    try { return await net.fetch(pathToFileURL(file).toString()); }
-    catch (e) { return rel.includes('.') ? new Response('Not found', { status: 404 }) : net.fetch(pathToFileURL(path.join(APP_DIR, 'index.html')).toString()); }
+    // Re-wrap the file so the page sees a normal response from its own address (not a file: URL),
+    // which scripts and media players need.
+    const local = async f => { const r = await net.fetch(pathToFileURL(f).toString());
+      return new Response(await r.arrayBuffer(), { status: 200, headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'cache-control': 'no-cache' } }); };
+    try { return await local(file); }
+    catch (e) { return rel.includes('.') ? new Response('Not found', { status: 404 }) : local(path.join(APP_DIR, 'index.html')); }
   });
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) => cb(ALLOWED_PERMISSIONS.has(permission) && isOurPage(wc.getURL())));
   session.defaultSession.setPermissionCheckHandler((wc, permission) => ALLOWED_PERMISSIONS.has(permission));

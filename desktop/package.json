@@ -1,7 +1,7 @@
 {
   "name": "chrono-nav",
-  "version": "1.0.0",
-  "description": "Chrono·Nav: focus timer, live location clock and time tracker",
+  "version": "1.1.0",
+  "description": "Chrono\u00b7Nav: focus timer, live location clock and time tracker",
   "main": "main.js",
   "keywords": [],
   "author": {
@@ -48,6 +48,8 @@
     },
     "electronLanguages": [
       "en-US"
-    ]
+    ],
+    "compression": "maximum",
+    "publish": null
   }
 }
