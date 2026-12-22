@@ -23,6 +23,16 @@ Below the clock is a work-time tracker for desktops and laptops (it also works o
 - Optional **idle detection** (Chrome/Edge): when you come back from being away, it asks whether to keep or discard that time.
 - Keeps running across reloads and stays in sync across tabs. It counts only the time you start and stop. It doesn't watch or record the screen, and all data stays in the browser on that device.
 
+## Download the desktop app
+
+Open **https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/#download**. The page detects Windows, Mac, Linux or Chromebook and shows the right steps:
+
+- **Chrome or Edge (Windows, Mac, Linux, Chromebook):** click **Download for …**, then **Install**. Chrono·Nav gets its own window and an icon in the Start menu, taskbar, Dock or launcher.
+- **Safari on Mac:** **File → Add to Dock**.
+- **Firefox:** it can't install apps yet; use **Copy link** and open the page in Chrome or Edge.
+
+The app is free, works offline after the first launch, and updates itself.
+
 ## Install it as an app
 
 Live: https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/
