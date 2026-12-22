@@ -23,6 +23,20 @@ Below the clock is a work-time tracker for desktops and laptops (it also works o
 - Optional **idle detection** (Chrome/Edge): when you come back from being away, it asks whether to keep or discard that time.
 - Keeps running across reloads and stays in sync across tabs. It counts only the time you start and stop. It doesn't watch or record the screen, and all data stays in the browser on that device.
 
+## Salah: the five daily prayer times and the Adhan
+
+The **Salah** section shows the five obligatory prayers (Fajr, Dhuhr, Asr, Maghrib and Isha) plus sunrise:
+
+- Times are calculated live for your exact location when **Go live** is on. Otherwise they use a city you choose, or your time zone's main city.
+- The next prayer has a countdown to the second. The current prayer is marked **Now**, and Dhuhr is shown as Jumu'ah on Fridays.
+- **Qibla direction** in degrees, with a compass that turns with the phone when it reports a heading. The Islamic (Hijri) date is shown too.
+- **The Adhan plays at each prayer time**: turn on *Play Adhan at prayer times*, and use the bell on each prayer to switch it on or off. There are also optional desktop notifications.
+- Choose the voice: a recording by Aaqib Azeez, a soft chime, silent, or **your own Adhan file** (for example a recording from your local mosque), which stays only on your device.
+- 12 calculation methods (Muslim World League, Umm al-Qura, ISNA, Egyptian, Karachi, Dubai, Qatar, Kuwait, Moonsighting Committee, Singapore, Turkey and Tehran), each picked automatically for your region. Asr can be standard (Shafi'i, Maliki, Hanbali) or Hanafi. Far-north locations get a high-latitude rule automatically.
+- Browsers play sound only while the page is open, so keep a tab, the installed app or the desktop app open, and click the page once after opening it. Please confirm times with your local mosque.
+
+Credits: prayer times are calculated with [adhan-js](https://github.com/batoulapps/adhan-js) (MIT License, Batoul Apps). The Adhan recording by Aaqib Azeez is in the public domain (CC0), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3).
+
 ## Download the desktop app
 
 Open **https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/#download**. The page detects Windows, Mac, Linux or Chromebook and shows the right steps:

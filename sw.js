@@ -1,9 +1,10 @@
 // Chrono·Nav service worker: works offline after the first visit.
-const CACHE = 'chrono-nav-v5';
+const CACHE = 'chrono-nav-v6';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
+  './audio/adhan-aaqib-azeez.mp3',
 ];
 
 self.addEventListener('install', e => {
@@ -53,8 +54,10 @@ self.addEventListener('fetch', e => {
   // Everything else from this site: cache first.
   if (url.origin === self.location.origin) {
     e.respondWith(
-      caches.match(req).then(hit => hit || fetch(req).then(res => {
-        const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
+      caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
+        // Only whole, successful responses are stored (audio players ask for partial ranges).
+        if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); }
+        return res;
       }))
     );
   }
