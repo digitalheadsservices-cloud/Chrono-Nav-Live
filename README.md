@@ -84,16 +84,16 @@ Prefer a program you download and keep? Get it from the same section, or directl
 
 | Computer | Download |
 |---|---|
-| Mac with Apple silicon (M1–M4) | [Chrono-Nav-mac-apple-silicon.zip](downloads/Chrono-Nav-mac-apple-silicon.zip) |
-| Mac with Intel | [Chrono-Nav-mac-intel.zip](downloads/Chrono-Nav-mac-intel.zip) |
-| Linux, any distribution (x86-64) | [Chrono-Nav-linux-x86_64.AppImage](downloads/Chrono-Nav-linux-x86_64.AppImage) |
-| Ubuntu, Debian, Mint (x86-64) | [Chrono-Nav-linux-amd64.deb](downloads/Chrono-Nav-linux-amd64.deb) |
+| Mac with Apple silicon (M1–M4) | [Chrono-Nav-mac-apple-silicon.zip](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-mac-apple-silicon.zip) |
+| Mac with Intel | [Chrono-Nav-mac-intel.zip](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-mac-intel.zip) |
+| Linux, any distribution (x86-64) | [Chrono-Nav-linux-x86_64.AppImage](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-linux-x86_64.AppImage) |
+| Ubuntu, Debian, Mint (x86-64) | [Chrono-Nav-linux-amd64.deb](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-linux-amd64.deb) |
 
 - **Mac, first launch:** unzip, drag **Chrono Nav** to Applications, right-click it and choose **Open**. If macOS still blocks it: **System Settings → Privacy & Security → Open Anyway**. Needed once, because the app isn't from the App Store. macOS 11 or later.
 - **Linux:** make the AppImage executable (`chmod +x`) and run it, or install the .deb with `sudo apt install ./Chrono-Nav-linux-amd64.deb`.
 - The software loads the latest Chrono·Nav when online and its built-in copy when offline, with the same settings and time log either way. Live GPS may not work in the Linux version; the browser install supports it.
 - Version 1.3 has the new app icon, plus the one-screen tabs (Live Nav, Salah, Tracker, Download) and the Salah prayer times with the Adhan in the built-in copy, so everything works offline too. The Adhan plays at prayer times without a click. If you have an older version, download it again and replace it.
-- Checksums: [SHA256SUMS.txt](downloads/SHA256SUMS.txt).
+- Checksums: [SHA256SUMS.txt](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/SHA256SUMS.txt).
 
 ## Install it as an app
 
