@@ -1,7 +1,7 @@
 {
   "name": "chrono-nav",
   "version": "1.3.0",
-  "description": "Chrono\u00b7Nav: focus timer, live location clock and time tracker",
+  "description": "Chrono·Nav: focus timer, live location clock and time tracker",
   "main": "main.js",
   "keywords": [],
   "author": {
@@ -11,7 +11,9 @@
   "devDependencies": {
     "@electron/packager": "^18.4.4",
     "electron": "^33.4.11",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "pe-library": "^1.0.1",
+    "resedit": "^2.0.3"
   },
   "productName": "Chrono Nav",
   "homepage": "https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/",
