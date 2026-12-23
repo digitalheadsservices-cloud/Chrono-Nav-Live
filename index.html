@@ -1054,6 +1054,8 @@
           <div class="dl-soft" id="dlSoft">
             <h4>Or download the software</h4>
             <div class="dl-files">
+              <a class="dl-file" data-os="win" href="https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-windows-x64-Setup.exe" download><b>Windows · Installer</b><span>Windows 10 / 11 · 64-bit · .exe</span></a>
+              <a class="dl-file" data-os="win" href="https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-windows-x64-portable.zip" download><b>Windows · Portable</b><span>No install needed · .zip</span></a>
               <a class="dl-file" data-os="mac" href="https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-mac-apple-silicon.zip" download><b>Mac · Apple silicon</b><span>M1, M2, M3, M4 · .zip</span></a>
               <a class="dl-file" data-os="mac" href="https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-mac-intel.zip" download><b>Mac · Intel</b><span>Older Macs · .zip</span></a>
               <a class="dl-file" data-os="linux" href="https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-linux-x86_64.AppImage" download><b>Linux · AppImage</b><span>Any distribution · x86-64</span></a>
@@ -2459,9 +2461,10 @@
       ],
     };
     const SOFT = {
+      win: '<b>Windows installer:</b> run <b>Chrono-Nav-windows-x64-Setup.exe</b>. If Windows SmartScreen says it protected your PC, click <b>More info → Run anyway</b> (needed once, because the app isn\'t signed yet). No admin rights needed. <b>Portable:</b> unzip and double-click <b>Chrono Nav.exe</b>.',
       mac: '<b>Mac first launch:</b> unzip, drag <b>Chrono Nav</b> to Applications, then right-click it and choose <b>Open</b>. If macOS still blocks it, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. This is needed once, because the app isn\'t from the App Store.',
       linux: '<b>AppImage:</b> right-click → Properties → allow running as a program (or <kbd>chmod +x</kbd>), then double-click. <b>.deb:</b> open it with Software Install, or run <kbd>sudo apt install ./Chrono-Nav-linux-amd64.deb</kbd>. Live GPS may not be available in the Linux software; the browser install above supports it.',
-      other: 'The Mac and Linux software works like the browser install, as a standalone program you can download and keep. The browser install above is the quickest option on every computer.',
+      other: 'The Windows, Mac and Linux software works like the browser install, as a standalone program you can download and keep. The browser install above is the quickest option on every computer.',
     };
     let tab = os;
     const tabs = [...document.querySelectorAll('.dl-tabs [data-os]')];

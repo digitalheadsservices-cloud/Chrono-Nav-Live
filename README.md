@@ -84,6 +84,8 @@ Prefer a program you download and keep? Get it from the same section, or directl
 
 | Computer | Download |
 |---|---|
+| Windows 10 / 11 (64-bit), installer | [Chrono-Nav-windows-x64-Setup.exe](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-windows-x64-Setup.exe) |
+| Windows, portable (no install) | [Chrono-Nav-windows-x64-portable.zip](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-windows-x64-portable.zip) |
 | Mac with Apple silicon (M1–M4) | [Chrono-Nav-mac-apple-silicon.zip](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-mac-apple-silicon.zip) |
 | Mac with Intel | [Chrono-Nav-mac-intel.zip](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-mac-intel.zip) |
 | Linux, any distribution (x86-64) | [Chrono-Nav-linux-x86_64.AppImage](https://github.com/digitalheadsservices-cloud/Chrono-Nav-Live/releases/latest/download/Chrono-Nav-linux-x86_64.AppImage) |

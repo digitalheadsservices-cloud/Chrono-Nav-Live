@@ -1,0 +1,18 @@
+import fs from 'fs';
+const ResEdit = await import(process.cwd()+'/node_modules/resedit/dist/index.js');
+const PE = await import(process.cwd()+'/node_modules/pe-library/dist/index.js');
+const [exePath, icoPath, ver] = process.argv.slice(2);
+const exe = PE.NtExecutable.from(fs.readFileSync(exePath), { ignoreCert: true });
+const res = PE.NtExecutableResource.from(exe);
+const ico = ResEdit.Data.IconFile.from(fs.readFileSync(icoPath));
+const groups = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
+const gid = groups.length ? groups[0].id : 1, lang = groups.length ? groups[0].lang : 1033;
+ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, gid, lang, ico.icons.map(i => i.data));
+const vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0];
+const [a,b,c] = ver.split('.').map(Number);
+vi.setFileVersion(a,b,c,0,1033); vi.setProductVersion(a,b,c,0,1033);
+vi.setStringValues({lang:1033,codepage:1200},{CompanyName:'Chrono-Nav',FileDescription:'Chrono Nav',ProductName:'Chrono Nav',InternalName:'Chrono Nav',OriginalFilename:'Chrono Nav.exe',LegalCopyright:'Chrono-Nav',FileVersion:ver,ProductVersion:ver});
+vi.outputToResourceEntries(res.entries);
+res.outputResource(exe);
+fs.writeFileSync(exePath, Buffer.from(exe.generate()));
+console.log('patched', exePath, 'icon group', gid);
