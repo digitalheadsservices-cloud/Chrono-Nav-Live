@@ -543,6 +543,78 @@
   body.render.landscape .corner.tr{ top:22px; right:30px; }
   body.render.landscape .corner.bl{ bottom:22px; left:30px; }
   body.render.landscape .corner.br{ bottom:22px; right:30px; }
+  /* ---------- Sports timer ---------- */
+  .sports{ --sp:#ffb547; --sp-rgb:255,181,71; grid-column:1 / -1; border-top:1px solid var(--line); padding:26px 30px 28px; background:linear-gradient(180deg, rgba(var(--sp-rgb),.04), transparent 60%); }
+  .vtab[data-view="sports"][aria-selected="true"] b{ color:#ffb547; }
+  .vtab[data-view="sports"][aria-selected="true"]::after{ background:#ffb547; box-shadow:0 0 12px #ffb547; }
+  .sp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; }
+  .sp-head h2{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+  .sp-head h2 b{ color:var(--sp); font-weight:400; }
+  .sp-modes{ display:flex; border:1px solid var(--line-2); margin-bottom:16px; overflow-x:auto; scrollbar-width:none; }
+  .sp-modes button{ flex:1; min-width:100px; background:transparent; border:none; border-right:1px solid var(--line); color:var(--muted); padding:11px 10px; font-family:'Share Tech Mono', monospace; font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; cursor:pointer; }
+  .sp-modes button:last-child{ border-right:none; }
+  .sp-modes button[aria-selected="true"]{ color:var(--ink); background:var(--sp); font-weight:700; }
+  .sp-grid{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:22px; }
+  .sp-card{ border:1px solid var(--line); background:var(--panel); padding:18px; min-width:0; }
+  .sp-clock{ display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; position:relative; }
+  .sp-phase{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:1rem; letter-spacing:.3em; text-transform:uppercase; color:var(--sp); min-height:1.3em; }
+  .sp-phase.work{ color:#ff5d6c; text-shadow:0 0 14px rgba(255,93,108,.6); }
+  .sp-phase.rest{ color:#7dffa8; text-shadow:0 0 14px rgba(125,255,168,.6); }
+  .sp-phase.prep{ color:#ffb547; }
+  .sp-phase.done{ color:var(--accent); }
+  .sp-ring{ position:relative; width:min(340px, 76vw); aspect-ratio:1; }
+  .sp-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .sp-ring .trk{ fill:none; stroke:rgba(255,255,255,.07); stroke-width:6; }
+  .sp-ring .bar{ fill:none; stroke:var(--sp); stroke-width:6; stroke-linecap:butt; transition:stroke .3s; filter:drop-shadow(0 0 6px rgba(var(--sp-rgb),.7)); }
+  .sp-ring.work .bar{ stroke:#ff5d6c; filter:drop-shadow(0 0 6px rgba(255,93,108,.7)); }
+  .sp-ring.rest .bar{ stroke:#7dffa8; filter:drop-shadow(0 0 6px rgba(125,255,168,.7)); }
+  .sp-in{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+  .sp-time{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:clamp(2.4rem, 7vw, 4.2rem); line-height:1; font-variant-numeric:tabular-nums; text-shadow:0 0 18px rgba(var(--sp-rgb),.45); }
+  .sp-time small{ font-size:.42em; opacity:.75; }
+  .sp-sub{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .sp-ctrl{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; width:100%; }
+  .sp-ctrl .btn-primary{ background:var(--sp); box-shadow:0 0 30px -4px rgba(var(--sp-rgb),.7); min-width:170px; }
+  .sp-ctrl .btn-ghost{ min-width:110px; }
+  .sp-ctrl .btn-ghost:disabled{ opacity:.35; pointer-events:none; }
+  .sp-side h3{ font-family:'Share Tech Mono', monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:400; border-bottom:1px solid var(--line); padding-bottom:9px; margin-bottom:12px; display:flex; justify-content:space-between; }
+  .sp-side h3 b{ color:var(--sp); font-weight:400; }
+  .sp-pane[hidden]{ display:none; }
+  .sp-presets{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .sp-chip{ background:rgba(var(--sp-rgb),.06); border:1px solid var(--line-2); color:var(--text); padding:8px 11px; font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.08em; cursor:pointer; }
+  .sp-chip:hover, .sp-chip.on{ border-color:var(--sp); color:var(--sp); }
+  .sp-fields{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .sp-fields label{ display:flex; flex-direction:column; gap:6px; font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .sp-fields input, .sp-fields select{ background:rgba(0,0,0,.35); border:1px solid var(--line-2); color:var(--text); padding:10px; font-family:'Share Tech Mono', monospace; font-size:.95rem; width:100%; min-width:0; }
+  .sp-fields input:focus, .sp-fields select:focus{ outline:none; border-color:var(--sp); }
+  .sp-fields .full{ grid-column:1 / -1; }
+  .sp-total{ margin-top:12px; font-family:'Share Tech Mono', monospace; font-size:.76rem; color:var(--muted); letter-spacing:.08em; }
+  .sp-total b{ color:var(--sp); font-weight:400; }
+  .sp-laps{ list-style:none; max-height:330px; overflow-y:auto; font-family:'Share Tech Mono', monospace; font-size:.86rem; scrollbar-width:thin; }
+  .sp-laps li{ display:grid; grid-template-columns:3.2em 1fr 1fr; gap:8px; padding:8px 4px; border-bottom:1px dashed var(--line); }
+  .sp-laps li span:nth-child(2), .sp-laps li span:nth-child(3){ text-align:right; }
+  .sp-laps li.best span:nth-child(2){ color:#7dffa8; }
+  .sp-laps li.worst span:nth-child(2){ color:#ff5d6c; }
+  .sp-laps .hd{ color:var(--muted); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; }
+  .sp-empty{ color:var(--muted); font-size:.82rem; padding:10px 0; }
+  .sp-score{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  .sp-team{ border:1px solid var(--line-2); background:rgba(0,0,0,.3); padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .sp-team input{ width:100%; background:transparent; border:none; border-bottom:1px solid var(--line); color:var(--text); text-align:center; font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; padding:4px; }
+  .sp-team input:focus{ outline:none; border-color:var(--sp); }
+  .sp-team b{ font-family:'Orbitron', sans-serif; font-size:3rem; line-height:1; color:var(--sp); text-shadow:0 0 14px rgba(var(--sp-rgb),.5); font-variant-numeric:tabular-nums; }
+  .sp-team div{ display:flex; gap:8px; }
+  .sp-team button{ width:44px; height:38px; background:rgba(var(--sp-rgb),.08); border:1px solid var(--line-2); color:var(--text); font-size:1.1rem; cursor:pointer; }
+  .sp-team button:hover{ border-color:var(--sp); color:var(--sp); }
+  .sp-opts{ display:flex; flex-direction:column; gap:10px; margin-top:16px; border-top:1px solid var(--line); padding-top:14px; }
+  .sp-opts .toggle input:checked{ border-color:var(--sp); }
+  .sp-opts .toggle input:checked::after{ background:var(--sp); box-shadow:0 0 8px var(--sp); }
+  .sp-keys{ font-size:.72rem; color:var(--muted); line-height:1.7; }
+  .sports.flash .sp-clock{ animation:spflash .5s 2; }
+  @keyframes spflash{ 50%{ background:rgba(var(--sp-rgb),.18); } }
+  @media (max-width:980px){ .sp-grid{ grid-template-columns:minmax(0,1fr); } }
+  .sports{ min-width:0; }
+  .sp-laps li.sp-empty{ display:block; border:none; }
+  @media (max-width:700px){ .sp-modes button{ min-width:0; padding:11px 4px; font-size:.64rem; letter-spacing:.08em; } .sp-head h2{ font-size:.7rem; letter-spacing:.16em; } }
+  @media (max-width:700px){ .sports{ padding:20px 14px; } .sp-ctrl .btn-primary{ min-width:0; flex:1 1 100%; } .sp-ctrl .btn-ghost{ flex:1; min-width:0; } }
 </style>
 </head>
 <body>
@@ -551,7 +623,8 @@
       <button class="vtab" role="tab" id="vt-live" data-view="live" aria-controls="v-live" aria-selected="true"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2"/></svg>Live Nav</b><small id="vb-live">—</small><kbd>1</kbd></button>
       <button class="vtab" role="tab" id="vt-salah" data-view="salah" aria-controls="salah" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 0 12 7 7 0 0 1 0-12z"/><path d="M4 21h16M6 21v-5M18 21v-5M9 21v-3h6v3"/></svg>Salah</b><small id="vb-salah">—</small><kbd>2</kbd></button>
       <button class="vtab" role="tab" id="vt-tracker" data-view="tracker" aria-controls="tracker" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Tracker</b><small id="vb-tracker">Ready</small><kbd>3</kbd></button>
-      <button class="vtab" role="tab" id="vt-download" data-view="download" aria-controls="download" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</b><small>Mac · Windows · Linux</small><kbd>4</kbd></button>
+      <button class="vtab" role="tab" id="vt-sports" data-view="sports" aria-controls="sports" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9M3.5 9h17M3.5 15h17"/></svg>Sports</b><small id="vb-sports">Stopwatch · HIIT · Match</small><kbd>4</kbd></button>
+      <button class="vtab" role="tab" id="vt-download" data-view="download" aria-controls="download" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</b><small>Mac · Windows · Linux</small><kbd>5</kbd></button>
     </nav>
     <section class="hud" id="v-live" role="tabpanel" aria-labelledby="vt-live">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
@@ -763,6 +836,80 @@
             </label>
             <p class="tk-note" id="tkNote"></p>
             <button class="tk-link" id="tkClear">Clear all tracked time</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sports" id="sports" role="tabpanel" aria-labelledby="vt-sports" hidden>
+      <div class="sp-head">
+        <h2>// Sports timer <b>· Training &amp; match</b></h2>
+        <span class="tk-status" id="spStatus"><i></i><span id="spStatusTxt">Ready</span></span>
+      </div>
+      <div class="sp-modes" role="tablist" aria-label="Sports timer mode">
+        <button role="tab" data-sp="stopwatch" aria-selected="true">Stopwatch</button>
+        <button role="tab" data-sp="interval" aria-selected="false">Intervals</button>
+        <button role="tab" data-sp="countdown" aria-selected="false">Countdown</button>
+        <button role="tab" data-sp="match" aria-selected="false">Match</button>
+      </div>
+      <div class="sp-grid">
+        <div class="sp-card sp-clock">
+          <div class="sp-phase" id="spPhase"></div>
+          <div class="sp-ring" id="spRing">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="92"/><circle class="bar" id="spBar" cx="100" cy="100" r="92" stroke-dasharray="578.05" stroke-dashoffset="0"/></svg>
+            <div class="sp-in">
+              <div class="sp-time" id="spTime" aria-live="off">00:00<small>.00</small></div>
+              <div class="sp-sub" id="spSub"></div>
+            </div>
+          </div>
+          <div class="sp-ctrl">
+            <button class="btn-primary" id="spGo">Start</button>
+            <button class="btn-ghost" id="spAlt">Lap</button>
+            <button class="btn-ghost" id="spReset">Reset</button>
+          </div>
+        </div>
+        <div class="sp-card sp-side">
+          <div class="sp-pane" data-pane="stopwatch">
+            <h3><span>Laps</span><b id="spLapCount">0</b></h3>
+            <ul class="sp-laps" id="spLaps"></ul>
+          </div>
+          <div class="sp-pane" data-pane="interval" hidden>
+            <h3><span>Workout</span><b id="spIvName">Tabata</b></h3>
+            <div class="sp-presets" id="spIvPresets"></div>
+            <div class="sp-fields">
+              <label>Work (sec)<input type="number" id="spWork" min="1" max="3600" inputmode="numeric"></label>
+              <label>Rest (sec)<input type="number" id="spRest" min="0" max="3600" inputmode="numeric"></label>
+              <label>Rounds<input type="number" id="spRounds" min="1" max="99" inputmode="numeric"></label>
+              <label>Get ready (sec)<input type="number" id="spPrep" min="0" max="60" inputmode="numeric"></label>
+            </div>
+            <p class="sp-total">Total workout: <b id="spIvTotal">4:10</b></p>
+          </div>
+          <div class="sp-pane" data-pane="countdown" hidden>
+            <h3><span>Countdown</span><b id="spCdSet">5:00</b></h3>
+            <div class="sp-presets" id="spCdPresets"></div>
+            <div class="sp-fields">
+              <label>Minutes<input type="number" id="spCdMin" min="0" max="599" inputmode="numeric"></label>
+              <label>Seconds<input type="number" id="spCdSec" min="0" max="59" inputmode="numeric"></label>
+            </div>
+          </div>
+          <div class="sp-pane" data-pane="match" hidden>
+            <h3><span>Scoreboard</span><b id="spPeriodTxt">Period 1 of 2</b></h3>
+            <div class="sp-score">
+              <div class="sp-team"><input id="spHomeName" maxlength="16" aria-label="Home team name"><b id="spHome">0</b><div><button data-team="home" data-d="-1" aria-label="Home minus one">−</button><button data-team="home" data-d="1" aria-label="Home plus one">+</button></div></div>
+              <div class="sp-team"><input id="spAwayName" maxlength="16" aria-label="Away team name"><b id="spAway">0</b><div><button data-team="away" data-d="-1" aria-label="Away minus one">−</button><button data-team="away" data-d="1" aria-label="Away plus one">+</button></div></div>
+            </div>
+            <div class="sp-presets" id="spMatchPresets"></div>
+            <div class="sp-fields">
+              <label>Period (min)<input type="number" id="spPerMin" min="1" max="120" inputmode="numeric"></label>
+              <label>Periods<input type="number" id="spPeriods" min="1" max="9" inputmode="numeric"></label>
+              <label class="full">Clock direction<select id="spDir"><option value="down">Count down</option><option value="up">Count up</option></select></label>
+            </div>
+          </div>
+          <div class="sp-opts">
+            <label class="toggle">Beeps &amp; buzzer <input type="checkbox" id="spSound" checked></label>
+            <label class="toggle">Vibrate (phones) <input type="checkbox" id="spVibe" checked></label>
+            <label class="toggle">Keep screen awake while running <input type="checkbox" id="spWake" checked></label>
+            <p class="sp-keys"><kbd>Space</kbd> start / pause · <kbd>L</kbd> lap / next · <kbd>R</kbd> reset</p>
           </div>
         </div>
       </div>
@@ -1203,9 +1350,10 @@
   }
 
   /* ---------- Section tabs: one screen each, switched horizontally ---------- */
+  let onView = null;
   const views = (() => {
-    const ORDER = ['live', 'salah', 'tracker', 'download'];
-    const panes = { live:[document.querySelector('.hud'), document.querySelector('.settings')], salah:[$('salah')], tracker:[$('tracker')], download:[$('download')] };
+    const ORDER = ['live', 'salah', 'tracker', 'sports', 'download'];
+    const panes = { live:[document.querySelector('.hud'), document.querySelector('.settings')], salah:[$('salah')], tracker:[$('tracker')], sports:[$('sports')], download:[$('download')] };
     const tabs = [...document.querySelectorAll('.vtab')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let cur = null;
@@ -1221,6 +1369,7 @@
       });
       if (opt.hash !== false){ const url = v === 'live' ? location.pathname + location.search : '#' + v; if (location.hash !== (v === 'live' ? '' : '#' + v)) history.replaceState(null, '', url); }
       if (changed && opt.scroll !== false) scrollTo({ top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto' });
+      if (changed && typeof onView === 'function') onView(v);
       const t = tabs.find(t => t.dataset.view === v); if (opt.focus) t.focus();
       t.scrollIntoView({ block:'nearest', inline:'nearest' });
     }
@@ -1249,13 +1398,279 @@
 
   document.addEventListener('keydown', e => {
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || !$('tkIdleModal').hidden) return;
-    if (/^[1-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){ views.show(views.order[+e.key - 1]); return; }
+    if (/^[1-5]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){ views.show(views.order[+e.key - 1]); return; }
+    if (views.current === 'sports'){
+      if (e.code === 'Space'){ e.preventDefault(); sports.toggle(); }
+      else if (e.key === 'l' || e.key === 'L') sports.alt();
+      else if (e.key === 'r' || e.key === 'R') sports.reset();
+      return;
+    }
     if (e.key === 't' || e.key === 'T'){ tracker.toggle(); return; }
     if (e.code === 'Space'){ e.preventDefault(); $('toggle').click(); }
     else if (e.key === 'r' || e.key === 'R') $('reset').click();
     else if (e.key === 's' || e.key === 'S') $('skip').click();
     else if (e.key === 'm' || e.key === 'M') $('sound').click();
   });
+
+  /* ---------- Sports timer: stopwatch, intervals, countdown, match clock ---------- */
+  const sports = (() => {
+    const KEY = 'chrononav.sports.v1';
+    const num = (v, d, lo, hi) => { v = Math.round(+v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+    const R0 = () => ({ start:null, acc:0 });
+    const L = load(KEY);
+    const S = {
+      mode:['stopwatch','interval','countdown','match'].includes(L.mode) ? L.mode : 'stopwatch',
+      sound:L.sound !== false, vibe:L.vibe !== false, wake:L.wake !== false,
+      iv:Object.assign({ work:20, rest:10, rounds:8, prep:10, preset:'tabata' }, L.iv),
+      cd:Object.assign({ min:5, sec:0 }, L.cd),
+      m:Object.assign({ perMin:45, periods:2, dir:'up', home:0, away:0, homeName:'Home', awayName:'Away', preset:'football', period:1 }, L.m),
+      sw:Object.assign(R0(), { laps:[] }, L.sw), ivr:Object.assign(R0(), L.ivr), cdr:Object.assign(R0(), L.cdr), mr:Object.assign(R0(), L.mr),
+    };
+    // sanitise stored values
+    S.iv.work = num(S.iv.work, 20, 1, 3600); S.iv.rest = num(S.iv.rest, 10, 0, 3600); S.iv.rounds = num(S.iv.rounds, 8, 1, 99); S.iv.prep = num(S.iv.prep, 10, 0, 60);
+    S.cd.min = num(S.cd.min, 5, 0, 599); S.cd.sec = num(S.cd.sec, 0, 0, 59);
+    S.m.perMin = num(S.m.perMin, 45, 1, 120); S.m.periods = num(S.m.periods, 2, 1, 9); S.m.period = num(S.m.period, 1, 1, 9);
+    S.m.home = num(S.m.home, 0, 0, 999); S.m.away = num(S.m.away, 0, 0, 999); if (S.m.dir !== 'down') S.m.dir = 'up';
+    ['homeName','awayName'].forEach(k => { S.m[k] = String(S.m[k] || '').slice(0, 16) || (k === 'homeName' ? 'Home' : 'Away'); });
+    ['sw','ivr','cdr','mr'].forEach(k => { const r = S[k]; r.acc = Math.max(0, +r.acc || 0); r.start = Number.isFinite(+r.start) && r.start ? +r.start : null; });
+    S.cdr.add = Math.max(0, +S.cdr.add || 0);
+    S.sw.laps = Array.isArray(S.sw.laps) ? S.sw.laps.filter(Number.isFinite).slice(-200) : [];
+    const persist = () => store(KEY, S);
+
+    const IV_PRESETS = { tabata:['Tabata', 20, 10, 8], hiit:['HIIT 40/20', 40, 20, 10], emom:['EMOM 10', 60, 0, 10], boxing:['Boxing', 180, 60, 12], run:['Run / walk', 60, 90, 8] };
+    const CD_PRESETS = [[0,30],[1,0],[2,0],[3,0],[5,0],[10,0],[15,0],[20,0]];
+    const M_PRESETS = { football:['Football', 45, 2, 'up'], basketball:['Basketball', 10, 4, 'down'], hockey:['Hockey', 20, 3, 'down'], futsal:['Futsal', 20, 2, 'down'], cricket:['T20 innings', 90, 2, 'up'], kabaddi:['Kabaddi', 20, 2, 'down'] };
+
+    const now = () => Date.now();
+    const el = r => r.acc + (r.start ? now() - r.start : 0);
+    const run = () => ({ stopwatch:S.sw, interval:S.ivr, countdown:S.cdr, match:S.mr })[S.mode];
+    const anyRunning = () => [S.sw, S.ivr, S.cdr, S.mr].some(r => r.start);
+
+    /* ----- sound, vibration, screen wake ----- */
+    let ctx = null;
+    const audio = () => { if (!ctx) try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} if (ctx && ctx.state === 'suspended') ctx.resume(); return ctx; };
+    function tone(f, dur = .12, vol = .22, type = 'square', delay = 0){
+      if (!S.sound || !audio()) return;
+      const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01);
+      g.gain.setValueAtTime(vol, t + dur - .03); g.gain.linearRampToValueAtTime(0, t + dur);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .02);
+    }
+    const vib = p => { if (S.vibe && navigator.vibrate) try { navigator.vibrate(p); } catch(e){} };
+    const pip = () => { tone(880, .1, .18); vib(60); };
+    const go = high => { tone(high ? 1320 : 660, .45, .24); vib(high ? [200] : [120, 80, 120]); flash(); };
+    const buzzer = () => { tone(440, .9, .25, 'sawtooth'); tone(330, .9, .2, 'sawtooth'); vib([500, 150, 500]); flash(); };
+    const flash = () => { const s = $('sports'); s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash'); };
+    let lock = null;
+    async function wake(){
+      const want = S.wake && anyRunning() && !document.hidden;
+      try {
+        if (want && !lock && navigator.wakeLock){ lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+        else if (!want && lock){ await lock.release(); lock = null; }
+      } catch(e){ lock = null; }
+    }
+    document.addEventListener('visibilitychange', wake);
+
+    /* ----- formatting ----- */
+    const p2 = n => String(n).padStart(2, '0');
+    function fmt(ms, cs = true){
+      ms = Math.max(0, ms); const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60;
+      const main = h ? `${h}:${p2(m)}:${p2(s)}` : `${p2(m)}:${p2(s)}`;
+      return cs ? main + `<small>.${p2(Math.floor(ms % 1000 / 10))}</small>` : main;
+    }
+    const fmtS = sec => `${Math.floor(sec / 60)}:${p2(sec % 60)}`;
+
+    /* ----- interval schedule ----- */
+    const ivTotal = () => S.iv.prep + S.iv.rounds * S.iv.work + (S.iv.rounds - 1) * S.iv.rest;
+    function ivAt(sec){ // where are we in the workout after `sec` seconds
+      const { prep, work, rest, rounds } = S.iv;
+      if (sec < prep) return { ph:'prep', left:prep - sec, len:prep, round:0 };
+      let t = sec - prep;
+      for (let r = 1; r <= rounds; r++){
+        if (t < work) return { ph:'work', left:work - t, len:work, round:r };
+        t -= work;
+        if (r < rounds && rest > 0){ if (t < rest) return { ph:'rest', left:rest - t, len:rest, round:r }; t -= rest; }
+      }
+      return { ph:'done', left:0, len:1, round:rounds };
+    }
+
+    /* ----- controls ----- */
+    function toggle(){
+      audio(); const r = run();
+      if (r.start){ r.acc = el(r); r.start = null; }
+      else {
+        if (S.mode === 'interval' && ivAt(el(r) / 1000).ph === 'done') r.acc = 0;
+        if (S.mode === 'countdown' && el(r) >= cdLen()){ r.acc = 0; r.add = 0; }
+        if (S.mode === 'match' && matchEnded()) return next();
+        r.start = now(); if (S.mode !== 'stopwatch') lastKey = '';
+      }
+      persist(); wake(); render();
+    }
+    function reset(){
+      const r = run(); r.start = null; r.acc = 0;
+      if (S.mode === 'stopwatch') S.sw.laps = [];
+      if (S.mode === 'match'){ S.m.period = 1; }
+      if (S.mode === 'countdown') S.cdr.add = 0;
+      lastKey = ''; persist(); wake(); render();
+    }
+    function alt(){ // Lap (stopwatch) · Skip (intervals) · +1 min (countdown) · Next period (match)
+      audio();
+      if (S.mode === 'stopwatch'){ const t = el(S.sw); if (!S.sw.start || !t) return; S.sw.laps.push(t); pip(); }
+      else if (S.mode === 'interval'){
+        const r = S.ivr, a = ivAt(el(r) / 1000); if (a.ph === 'done' || !el(r) && !r.start) return;
+        r.acc = el(r) + a.left * 1000 + 1; if (r.start) r.start = now();
+      }
+      else if (S.mode === 'countdown'){ S.cdr.add = (S.cdr.add || 0) + 60000; }
+      else if (S.mode === 'match') return next();
+      persist(); render();
+    }
+    function next(){
+      if (S.m.period >= S.m.periods && matchEnded()){ return; }
+      if (S.m.period < S.m.periods){ S.m.period++; S.mr.start = null; S.mr.acc = 0; lastKey = ''; }
+      persist(); wake(); render();
+    }
+    const cdLen = () => (S.cd.min * 60 + S.cd.sec) * 1000 + (S.cdr.add || 0);
+    const perLen = () => S.m.perMin * 60000;
+    const matchEnded = () => el(S.mr) >= perLen();
+
+    /* ----- alerts (checked even when the tab is in the background) ----- */
+    let lastKey = '';
+    function alerts(){
+      if (S.ivr.start){
+        const sec = el(S.ivr) / 1000, a = ivAt(sec), key = 'iv' + a.ph + a.round + ':' + Math.ceil(a.left);
+        if (key !== lastKey){
+          const prev = lastKey; lastKey = key;
+          if (a.ph === 'done'){ S.ivr.acc = ivTotal() * 1000; S.ivr.start = null; buzzer(); persist(); wake(); }
+          else if (prev && !prev.startsWith('iv' + a.ph + a.round + ':')) go(a.ph === 'work');
+          else if (a.ph !== 'done' && Math.ceil(a.left) <= 3 && prev) pip();
+        }
+      }
+      if (S.cdr.start){
+        const left = cdLen() - el(S.cdr), key = 'cd' + Math.ceil(left / 1000);
+        if (left <= 0){ S.cdr.acc = cdLen(); S.cdr.start = null; buzzer(); persist(); wake(); lastKey = ''; }
+        else if (key !== lastKey){ const had = lastKey; lastKey = key; if (had && Math.ceil(left / 1000) <= 3) pip(); }
+      }
+      if (S.mr.start && matchEnded()){ S.mr.acc = perLen(); S.mr.start = null; buzzer(); persist(); wake(); }
+    }
+
+    /* ----- drawing ----- */
+    const CIRC = 578.05;
+    function render(){
+      if (views.current !== 'sports' && !document.body.classList.contains('render')) { badge(); return; }
+      const r = run(), t = el(r); let time = '', sub = '', phase = '', cls = '', frac = 0;
+      let altTxt = 'Lap', altOn = true;
+      if (S.mode === 'stopwatch'){
+        time = fmt(t); frac = (t % 60000) / 60000; sub = S.sw.laps.length ? `Lap ${S.sw.laps.length + 1} · ${fmt(t - (S.sw.laps.at(-1) || 0), false)}` : 'Stopwatch';
+        altOn = !!r.start; phase = r.start ? 'Running' : t ? 'Paused' : '';
+      } else if (S.mode === 'interval'){
+        const a = ivAt(t / 1000), left = a.ph === 'done' ? 0 : a.left * 1000;
+        time = a.ph === 'done' ? 'DONE' : fmt(Math.ceil(left / 1000) * 1000, false);
+        phase = { prep:'Get ready', work:'Work', rest:'Rest', done:'Workout complete' }[a.ph]; cls = a.ph;
+        frac = a.ph === 'done' ? 1 : 1 - left / (a.len * 1000);
+        sub = a.ph === 'done' ? `${S.iv.rounds} rounds · ${fmtS(ivTotal())}` : a.ph === 'prep' ? `${S.iv.rounds} rounds` : `Round ${a.round} / ${S.iv.rounds} · ${fmtS(Math.max(0, Math.ceil(ivTotal() - t / 1000)))} left`;
+        altTxt = 'Skip'; altOn = !!(r.start || t) && a.ph !== 'done';
+        if (!r.start && t && a.ph !== 'done') phase = 'Paused · ' + phase;
+      } else if (S.mode === 'countdown'){
+        const len = cdLen(), left = Math.max(0, len - t);
+        time = left ? fmt(Math.ceil(left / 1000) * 1000, false) : '00:00'; frac = len ? t / len : 0;
+        phase = !left && len ? 'Time!' : r.start ? 'Counting down' : t ? 'Paused' : ''; cls = !left && len ? 'work' : '';
+        sub = `of ${fmtS(len / 1000)}`; altTxt = '+1 min'; altOn = len > 0 && (t > 0 || !!r.start);
+      } else {
+        const len = perLen(), ended = t >= len, shown = S.m.dir === 'down' ? len - t : t;
+        time = fmt(Math.min(len, Math.max(0, shown)) , false); frac = t / len;
+        const last = S.m.period >= S.m.periods;
+        phase = ended ? (last ? 'Full time' : `End of period ${S.m.period}`) : r.start ? `Period ${S.m.period}` : t ? 'Paused' : `Period ${S.m.period}`;
+        cls = ended ? 'work' : '';
+        sub = `${S.m.homeName} ${S.m.home} – ${S.m.away} ${S.m.awayName}`;
+        altTxt = 'Next period'; altOn = !last;
+      }
+      $('spTime').innerHTML = time; $('spSub').textContent = sub;
+      const ph = $('spPhase'); ph.textContent = phase; ph.className = 'sp-phase ' + cls;
+      $('spRing').className = 'sp-ring ' + cls; $('spBar').style.strokeDashoffset = String(CIRC * (1 - Math.min(1, Math.max(0, frac))));
+      const gob = $('spGo'); gob.textContent = r.start ? 'Pause' : (t && !(S.mode === 'interval' && ivAt(t / 1000).ph === 'done') && !(S.mode === 'countdown' && t >= cdLen()) && !(S.mode === 'match' && matchEnded())) ? 'Resume' : (S.mode === 'match' && matchEnded() && S.m.period < S.m.periods) ? 'Next period' : 'Start';
+      const ab = $('spAlt'); ab.textContent = altTxt; ab.disabled = !altOn;
+      $('spReset').disabled = !t && !(S.mode === 'match' && S.m.period > 1) && !(S.mode === 'stopwatch' && S.sw.laps.length);
+      $('spStatus').classList.toggle('rec', !!r.start); $('spStatusTxt').textContent = r.start ? 'Running' : t ? 'Paused' : 'Ready';
+      if (S.mode === 'stopwatch') drawLaps();
+      if (S.mode === 'match'){ $('spHome').textContent = S.m.home; $('spAway').textContent = S.m.away; $('spPeriodTxt').textContent = `Period ${S.m.period} of ${S.m.periods}`; }
+      badge();
+    }
+    let lapKey = '';
+    function drawLaps(){
+      const laps = S.sw.laps, key = laps.length + ':' + (laps.at(-1) || 0); if (key === lapKey) return; lapKey = key;
+      $('spLapCount').textContent = laps.length;
+      if (!laps.length){ $('spLaps').innerHTML = '<li class="sp-empty">Press <b>Lap</b> (or L) while the stopwatch runs to record splits.</li>'; return; }
+      const d = laps.map((t, i) => t - (laps[i - 1] || 0)), best = Math.min(...d), worst = Math.max(...d);
+      $('spLaps').innerHTML = '<li class="hd"><span>Lap</span><span>Lap time</span><span>Total</span></li>' +
+        d.map((x, i) => ({ x, i })).reverse().map(({ x, i }) => `<li class="${laps.length > 2 && x === best ? 'best' : laps.length > 2 && x === worst ? 'worst' : ''}"><span>${p2(i + 1)}</span><span>${fmt(x).replace(/<\/?small>/g, '')}</span><span>${fmt(laps[i]).replace(/<\/?small>/g, '')}</span></li>`).join('');
+    }
+    function badge(){
+      const all = [['stopwatch', S.sw], ['interval', S.ivr], ['countdown', S.cdr], ['match', S.mr]];
+      const r = all.find(([m, x]) => m === S.mode && x.start) || all.find(([, x]) => x.start);
+      if (!r){ viewBadge('sports', 'Stopwatch · HIIT · Match', false); return; }
+      const [m, x] = r, t = el(x);
+      const txt = m === 'stopwatch' ? fmt(t, false) : m === 'interval' ? (a => `${{ prep:'Ready', work:'Work', rest:'Rest', done:'Done' }[a.ph]} ${a.left}s · R${a.round}`)(ivAt(Math.floor(t / 1000))) :
+        m === 'countdown' ? fmt(Math.ceil((cdLen() - t) / 1000) * 1000, false) : `${fmt(S.m.dir === 'down' ? perLen() - t : t, false)} · ${S.m.home}-${S.m.away}`;
+      viewBadge('sports', txt, true);
+    }
+
+    /* ----- settings panes ----- */
+    function setMode(m){
+      S.mode = m; persist(); lastKey = '';
+      document.querySelectorAll('.sp-modes [data-sp]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sp === m)));
+      document.querySelectorAll('.sp-pane').forEach(p => p.hidden = p.dataset.pane !== m);
+      lapKey = ''; render();
+    }
+    document.querySelectorAll('.sp-modes [data-sp]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.sp)));
+    const busy = r => r.start || el(r) > 0;
+    function chips(box, items, on){ $(box).innerHTML = items.map(([id, label]) => `<button class="sp-chip" data-id="${id}">${label}</button>`).join(''); $(box).addEventListener('click', e => { const b = e.target.closest('.sp-chip'); if (b) on(b.dataset.id); }); }
+    // intervals
+    function ivFill(){
+      $('spWork').value = S.iv.work; $('spRest').value = S.iv.rest; $('spRounds').value = S.iv.rounds; $('spPrep').value = S.iv.prep;
+      $('spIvTotal').textContent = fmtS(ivTotal()); $('spIvName').textContent = IV_PRESETS[S.iv.preset]?.[0] || 'Custom';
+      $('spIvPresets').querySelectorAll('.sp-chip').forEach(c => c.classList.toggle('on', c.dataset.id === S.iv.preset));
+    }
+    chips('spIvPresets', Object.entries(IV_PRESETS).map(([k, v]) => [k, v[0]]), id => {
+      const [, w, r, n] = IV_PRESETS[id]; Object.assign(S.iv, { work:w, rest:r, rounds:n, preset:id }); S.ivr.start = null; S.ivr.acc = 0; persist(); ivFill(); wake(); render();
+    });
+    [['spWork', 'work', 1, 3600], ['spRest', 'rest', 0, 3600], ['spRounds', 'rounds', 1, 99], ['spPrep', 'prep', 0, 60]].forEach(([id, k, lo, hi]) => $(id).addEventListener('change', e => {
+      S.iv[k] = num(e.target.value, S.iv[k], lo, hi); if (k !== 'prep') S.iv.preset = 'custom'; if (!S.ivr.start){ S.ivr.acc = 0; } persist(); ivFill(); render();
+    }));
+    // countdown
+    function cdFill(){ $('spCdMin').value = S.cd.min; $('spCdSec').value = S.cd.sec; $('spCdSet').textContent = fmtS(S.cd.min * 60 + S.cd.sec);
+      $('spCdPresets').querySelectorAll('.sp-chip').forEach(c => c.classList.toggle('on', c.dataset.id === `${S.cd.min}:${S.cd.sec}`)); }
+    chips('spCdPresets', CD_PRESETS.map(([m, s]) => [`${m}:${s}`, m ? `${m} min` : `${s} sec`]), id => {
+      const [m, s] = id.split(':').map(Number); S.cd.min = m; S.cd.sec = s; S.cdr.start = null; S.cdr.acc = 0; S.cdr.add = 0; persist(); cdFill(); wake(); render();
+    });
+    [['spCdMin', 'min', 0, 599], ['spCdSec', 'sec', 0, 59]].forEach(([id, k, lo, hi]) => $(id).addEventListener('change', e => {
+      S.cd[k] = num(e.target.value, S.cd[k], lo, hi); if (!S.cd.min && !S.cd.sec) S.cd.sec = 1; if (!S.cdr.start){ S.cdr.acc = 0; S.cdr.add = 0; } persist(); cdFill(); render();
+    }));
+    // match
+    function mFill(){ $('spPerMin').value = S.m.perMin; $('spPeriods').value = S.m.periods; $('spDir').value = S.m.dir; $('spHomeName').value = S.m.homeName; $('spAwayName').value = S.m.awayName;
+      $('spMatchPresets').querySelectorAll('.sp-chip').forEach(c => c.classList.toggle('on', c.dataset.id === S.m.preset)); }
+    chips('spMatchPresets', Object.entries(M_PRESETS).map(([k, v]) => [k, v[0]]), id => {
+      if (busy(S.mr) && !confirm('Start a new match with these settings? The clock and period reset (the score stays).')) return;
+      const [, p, n, d] = M_PRESETS[id]; Object.assign(S.m, { perMin:p, periods:n, dir:d, preset:id, period:1 }); S.mr.start = null; S.mr.acc = 0; persist(); mFill(); wake(); render();
+    });
+    [['spPerMin', 'perMin', 1, 120], ['spPeriods', 'periods', 1, 9]].forEach(([id, k, lo, hi]) => $(id).addEventListener('change', e => {
+      S.m[k] = num(e.target.value, S.m[k], lo, hi); S.m.preset = 'custom'; S.m.period = Math.min(S.m.period, S.m.periods); persist(); mFill(); render();
+    }));
+    $('spDir').addEventListener('change', e => { S.m.dir = e.target.value === 'down' ? 'down' : 'up'; persist(); render(); });
+    [['spHomeName', 'homeName', 'Home'], ['spAwayName', 'awayName', 'Away']].forEach(([id, k, d]) => $(id).addEventListener('input', e => { S.m[k] = e.target.value.slice(0, 16) || d; persist(); render(); }));
+    document.querySelectorAll('.sp-team [data-team]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.team; S.m[k] = Math.max(0, Math.min(999, S.m[k] + +b.dataset.d)); if (+b.dataset.d > 0){ tone(990, .08, .14); vib(30); } persist(); render();
+    }));
+    // options
+    [['spSound', 'sound'], ['spVibe', 'vibe'], ['spWake', 'wake']].forEach(([id, k]) => { $(id).checked = S[k]; $(id).addEventListener('change', e => { S[k] = e.target.checked; persist(); if (k === 'sound' && S.sound) pip(); wake(); }); });
+    $('spGo').addEventListener('click', toggle); $('spAlt').addEventListener('click', alt); $('spReset').addEventListener('click', reset);
+
+    ivFill(); cdFill(); mFill(); setMode(S.mode);
+    setInterval(() => { if (anyRunning()){ alerts(); render(); } }, 50);
+    wake();
+    return { toggle, reset, alt, render, get mode(){ return S.mode; } };
+  })();
+
+  onView = v => { if (v === 'sports') sports.render(); };
 
   /* ---------- Salah: prayer times and Adhan ---------- */
   const salah = (() => {

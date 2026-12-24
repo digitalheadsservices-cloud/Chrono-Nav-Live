@@ -13,11 +13,22 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into horizontal tabs across the top: **Live Nav** (the clock, timer and live readouts), **Salah**, **Tracker** and **Download**. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into horizontal tabs across the top: **Live Nav** (the clock, timer and live readouts), **Salah**, **Tracker**, **Sports** and **Download**. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
 - Every tab has its own address (for example `#salah` or `#tracker`) for bookmarks and links.
+
+## Sports timer
+
+The **Sports** tab (`#sports`, key `4`) has four modes:
+
+- **Stopwatch** with laps: lap and total times, fastest lap in green, slowest in red.
+- **Intervals** for HIIT and circuits: work, rest, rounds and a get-ready countdown, with presets for Tabata (20/10 × 8), HIIT 40/20, EMOM, Boxing (3 min / 1 min × 12) and Run / walk. The ring turns red for work and green for rest.
+- **Countdown** with quick presets from 30 seconds to 20 minutes, and +1 min while it runs.
+- **Match** clock with a scoreboard: team names, scores, periods, count up or down, and presets for football, basketball, hockey, futsal, T20 cricket and kabaddi.
+
+Beeps count down the last three seconds of every phase, a buzzer sounds at the end, phones vibrate, and the screen stays awake while a timer runs. Timers keep running if you switch tabs or reload the page. Keys: `Space` start / pause, `L` lap or next, `R` reset.
 
 ## Time tracker for work and clients
 
