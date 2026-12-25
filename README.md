@@ -13,7 +13,7 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings), **Faith** (Salah), **Life** (Sports), **Clocks** (World Clock) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah), **Life** (Sports), **Clocks** (World Clock) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
@@ -38,6 +38,25 @@ The **Meetings** page (`#meetings`, in Work) shows what a meeting is costing as 
 - An agenda with minutes per item, a countdown for the current item, a chime when it's time to move on, and **Next item**.
 - Speaking time: tap whoever is talking to see each person's minutes and share of the airtime.
 - **End & save** keeps a history of meetings (length, cost, top speakers) with CSV export.
+
+## Shifts: rota and timesheet
+
+The **Shifts** page (`#shifts`, in Work) plans a weekly rota for the employees on the Team page:
+
+- Tap a day to set a shift, or use the Morning, Day, Evening, Night and Half-day templates, **Mon–Fri** and **Copy last week**. Overnight shifts are supported.
+- Under each shift it shows ✓ worked, short, missed or on now, from the Team clock-ins.
+- Weekly planned and worked hours and overtime past a limit you set (default 40 h).
+- **On shift now**: who is clocked in, not in yet or late (over 10 minutes).
+- Weekly **Timesheet CSV**: planned and worked hours per person per day.
+
+## Projects: clients and invoices
+
+The **Projects** page (`#projects`, in Work) turns tracked time into invoices:
+
+- Add a project with the same name used on the Tracker page, with its client, hourly rate and an optional budget. Tracker time is picked up automatically, and Tracker projects not yet set up appear as one-tap chips.
+- Add manual hours for work done away from the computer.
+- Unbilled hours and amount, hours this month and a budget bar per project.
+- **Create invoice**: choose the client, the period (all unbilled, this month or last month), tax % and your business details. **Print / Save PDF** or CSV, then **Mark as billed**, which numbers the next invoice automatically.
 
 ## World Clock
 

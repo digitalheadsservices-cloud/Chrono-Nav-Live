@@ -807,6 +807,49 @@
   .wc-grid button em{ position:relative; font-style:normal; z-index:1; color:#d6e6f2; text-shadow:0 0 4px #000, 0 0 2px #000; }
   .wc-grid button[aria-pressed="true"]{ outline:2px solid var(--ac); outline-offset:1px; color:var(--text); }
   @media (max-width:700px){ .wc-scrub{ grid-template-columns:1fr; } .wc-grid{ grid-template-columns:repeat(12, minmax(0,1fr)); } .wc-card .pg-x{ opacity:1 !important; } }
+  /* Shifts */
+  .shifts{ --ac:#5effd8; --ac-rgb:94,255,216; }
+  .sh-weekbar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .sh-weekbar b{ font-family:'Orbitron', sans-serif; font-size:.95rem; letter-spacing:.06em; margin-right:auto; }
+  .sh-wrap{ overflow-x:auto; border:1px solid var(--line); background:var(--panel); }
+  .sh-table{ border-collapse:collapse; width:100%; min-width:860px; }
+  .sh-table th, .sh-table td{ border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:6px; text-align:left; vertical-align:top; }
+  .sh-table thead th{ font-family:'Share Tech Mono', monospace; font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:400; padding:9px 6px; }
+  .sh-table thead th.today{ color:var(--ac); }
+  .sh-table th.who{ width:150px; font-weight:600; font-size:.86rem; }
+  .sh-table th.who small{ display:block; color:var(--muted); font-weight:400; font-size:.72rem; }
+  .sh-cell{ width:100%; min-height:52px; border:1px dashed var(--line-2); background:transparent; color:var(--muted); cursor:pointer; padding:6px; text-align:left; display:flex; flex-direction:column; gap:3px; font-family:'Share Tech Mono', monospace; font-size:.74rem; }
+  .sh-cell:hover{ border-color:var(--ac); }
+  .sh-cell.set{ border-style:solid; border-color:rgba(var(--ac-rgb),.4); background:rgba(var(--ac-rgb),.06); color:var(--text); }
+  .sh-cell.off{ color:var(--muted); opacity:.7; }
+  .sh-cell[aria-pressed="true"]{ outline:2px solid var(--ac); outline-offset:1px; }
+  .sh-cell i{ font-style:normal; font-size:.66rem; }
+  .sh-cell i.ok{ color:#7dffa8; } .sh-cell i.short{ color:#ffb547; } .sh-cell i.miss{ color:#ff5d6c; } .sh-cell i.live{ color:#5ec8ff; }
+  .sh-table td.tot{ font-family:'Share Tech Mono', monospace; font-size:.76rem; white-space:nowrap; min-width:110px; }
+  .sh-table td.tot b{ color:var(--ac); font-weight:400; }
+  .sh-table td.tot .ot{ color:#ff5d6c; }
+  .sh-edit[hidden]{ display:none; }
+  @media (max-width:700px){ .sh-weekbar b{ width:100%; } }
+  /* Projects */
+  .projects{ --ac:#ffd76b; --ac-rgb:255,215,107; }
+  .pj-table{ width:100%; border-collapse:collapse; font-size:.86rem; }
+  .pj-table th{ font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:400; text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .pj-table td{ padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .pj-table td.n{ font-family:'Share Tech Mono', monospace; text-align:right; white-space:nowrap; }
+  .pj-table th.n{ text-align:right; }
+  .pj-table td b{ display:block; } .pj-table td small{ color:var(--muted); font-size:.74rem; }
+  .pj-table .pg-bar{ margin-top:5px; height:4px; }
+  .pj-wrap{ overflow-x:auto; }
+  .pj-inv{ background:#fff; color:#141a22; padding:26px; font-family:Inter, system-ui, sans-serif; font-size:.85rem; }
+  .pj-inv h4{ font-family:'Orbitron', sans-serif; font-size:1.3rem; letter-spacing:.08em; margin:0 0 4px; color:#141a22; }
+  .pj-inv .muted{ color:#667085; }
+  .pj-inv .top{ display:flex; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap; }
+  .pj-inv table{ width:100%; border-collapse:collapse; margin:12px 0; }
+  .pj-inv th{ text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:#667085; border-bottom:2px solid #141a22; padding:6px 4px; }
+  .pj-inv td{ padding:7px 4px; border-bottom:1px solid #e4e7ec; }
+  .pj-inv .r{ text-align:right; white-space:nowrap; }
+  .pj-inv .tot td{ border:none; font-weight:600; }
+  .pj-inv .grand td{ font-size:1.05rem; border-top:2px solid #141a22; }
 </style>
 </head>
 <body>
@@ -1133,6 +1176,108 @@
             <h3><span>Reports</span></h3>
             <button class="btn-ghost" id="tmExport">⤓ Export performance report (CSV)</button>
             <p class="tm-note"><b>Score</b> = 60% hours worked against the daily target + 40% tasks done against the task goal (100 = both met). Breaks are timed separately and don't count as work. Everything is saved on this device only: no accounts, no screenshots, no tracking.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pg shifts" id="shifts" role="tabpanel" aria-labelledby="vt-shifts" hidden>
+      <div class="pg-head"><h2>// Shifts <b>· Rota &amp; timesheet</b></h2><span class="pg-status" id="shStatus"><i></i><span id="shStatusTxt">—</span></span></div>
+      <div class="pg-kpis">
+        <div class="pg-kpi"><small>Planned this week</small><b id="shPlanned">0:00</b></div>
+        <div class="pg-kpi"><small>Worked this week</small><b id="shWorked">0:00</b></div>
+        <div class="pg-kpi"><small>Overtime</small><b id="shOT">0:00</b></div>
+        <div class="pg-kpi"><small>On shift now</small><b id="shNow">0</b></div>
+      </div>
+      <div class="sh-weekbar">
+        <b id="shWeek">This week</b>
+        <button class="pg-btn ghost" id="shPrev" aria-label="Previous week">◀</button><button class="pg-btn ghost" id="shThis">This week</button><button class="pg-btn ghost" id="shNext" aria-label="Next week">▶</button>
+        <button class="pg-btn ghost" id="shCopy">Copy last week</button><button class="pg-btn ghost" id="shExport">⤓ Timesheet CSV</button>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="sh-wrap"><table class="sh-table" id="shTable"></table></div>
+          <p class="pg-note">Tap a day to plan a shift. Under each shift: <span style="color:#7dffa8">✓ worked</span>, <span style="color:#ffb547">short</span>, <span style="color:#ff5d6c">missed</span> or <span style="color:#5ec8ff">on now</span>, from the clock in / clock out times on the Team page.</p>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box sh-edit" id="shEdit" hidden>
+            <h3><span id="shEditTitle">Shift</span></h3>
+            <div class="pg-chips" id="shTpl" style="margin-bottom:10px"></div>
+            <div class="pg-form">
+              <label>Start<input id="shFrom" type="time" value="09:00"></label>
+              <label>End<input id="shTo" type="time" value="17:00"></label>
+              <label class="full">Unpaid break (min)<input id="shBrk" type="number" min="0" max="240" value="30" inputmode="numeric"></label>
+            </div>
+            <div class="pg-row" style="margin-top:10px"><button class="pg-btn" id="shSave">Save shift</button><button class="pg-btn ghost warn" id="shClear">Day off</button><button class="pg-btn ghost" id="shWeekdays" title="Apply to Monday–Friday">Mon–Fri</button></div>
+          </div>
+          <div class="pg-box">
+            <h3><span>On shift now</span></h3>
+            <ul class="pg-list" id="shOnNow"></ul>
+          </div>
+          <div class="pg-box">
+            <h3><span>Settings</span></h3>
+            <div class="pg-form"><label class="full">Overtime after (hours per week)<input id="shLimit" type="number" min="1" max="100" value="40" inputmode="numeric"></label></div>
+            <p class="pg-note" style="margin-top:10px">Employees come from the <b>Team</b> page. Shifts that run past midnight (e.g. 22:00–06:00) are supported.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pg projects" id="projects" role="tabpanel" aria-labelledby="vt-projects" hidden>
+      <div class="pg-head"><h2>// Projects <b>· Clients &amp; billing</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="pjCurTxt">USD</span></span></div>
+      <div class="pg-kpis">
+        <div class="pg-kpi"><small>Unbilled hours</small><b id="pjUnH">0:00</b></div>
+        <div class="pg-kpi"><small>Unbilled amount</small><b id="pjUnA">0</b></div>
+        <div class="pg-kpi"><small>Hours this month</small><b id="pjMonH">0:00</b></div>
+        <div class="pg-kpi"><small>Billed this month</small><b id="pjMonA">0</b></div>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="pg-box">
+            <h3><span>Projects</span><b>time from Tracker + manual</b></h3>
+            <div class="pj-wrap"><table class="pj-table" id="pjTable"></table></div>
+            <div id="pjOrphans" style="margin-top:10px"></div>
+          </div>
+          <div class="pg-grid even" style="gap:16px">
+            <div class="pg-box">
+              <h3><span id="pjFormTitle">Add project</span></h3>
+              <form class="pg-form" id="pjForm" autocomplete="off">
+                <label class="full">Project name<input id="pjName" maxlength="80" required placeholder="Same name as in Tracker"></label>
+                <label class="full">Client<input id="pjClient" maxlength="60" list="pjClients" placeholder="e.g. Acme Ltd"></label>
+                <datalist id="pjClients"></datalist>
+                <label>Hourly rate<input id="pjRate" type="number" min="0" max="100000" step="0.01" value="50" inputmode="decimal"></label>
+                <label>Budget (hours)<input id="pjBudget" type="number" min="0" max="100000" step="0.5" value="0" inputmode="decimal"></label>
+                <div class="pg-row full"><button class="pg-btn" type="submit" id="pjSave">Add project</button><button class="pg-btn ghost" type="button" id="pjCancel" hidden>Cancel</button></div>
+              </form>
+            </div>
+            <div class="pg-box">
+              <h3><span>Add hours manually</span></h3>
+              <form class="pg-form" id="pjTimeForm" autocomplete="off">
+                <label class="full">Project<select id="pjTProject"></select></label>
+                <label>Date<input id="pjTDate" type="date"></label>
+                <label>Hours<input id="pjTHours" type="number" min="0.05" max="24" step="0.05" value="1" inputmode="decimal"></label>
+                <label class="full">Note<input id="pjTNote" maxlength="120" placeholder="What was done"></label>
+                <button class="pg-btn full" type="submit">Add hours</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box">
+            <h3><span>Create invoice</span></h3>
+            <div class="pg-form">
+              <label class="full">Client<select id="pjIClient"></select></label>
+              <label>Period<select id="pjIPeriod"><option value="unbilled">All unbilled</option><option value="month">This month</option><option value="last">Last month</option></select></label>
+              <label>Tax %<input id="pjITax" type="number" min="0" max="50" step="0.5" value="0" inputmode="decimal"></label>
+              <label class="full">Your business name<input id="pjIFrom" maxlength="80" placeholder="Your company"></label>
+              <label class="full">Payment details (optional)<input id="pjIPay" maxlength="160" placeholder="Bank / IBAN / payment link"></label>
+            </div>
+          </div>
+          <div class="pg-box" id="pjInvBox">
+            <h3><span>Invoice preview</span><b id="pjINo"></b></h3>
+            <div class="pj-inv" id="pjInv"></div>
+            <div class="pg-row" style="margin-top:10px"><button class="pg-btn" id="pjPrint">Print / Save PDF</button><button class="pg-btn ghost" id="pjCsv">CSV</button></div>
+            <button class="pg-btn ghost" id="pjBill" style="width:100%;margin-top:8px">✓ Mark these hours as billed</button>
           </div>
         </aside>
       </div>
@@ -2021,7 +2166,7 @@
     return { toggle, reset, alt, render, get mode(){ return S.mode; } };
   })();
 
-  onView = v => { if (v === 'sports') sports.render(); if (v === 'team') team.draw(); if (v === 'meetings') meetings.draw(); if (v === 'world') worldClock.draw(); };
+  onView = v => { if (v === 'sports') sports.render(); if (v === 'team') team.draw(); if (v === 'meetings') meetings.draw(); if (v === 'world') worldClock.draw(); if (kit.pages[v]) kit.pages[v](); };
 
   /* ---------- Team: employee performance timer (data stays on this device) ---------- */
   const team = (() => {
@@ -2171,7 +2316,7 @@
     let day = keyOf(Date.now());
     setInterval(() => { const k = keyOf(Date.now()); if (k !== day){ day = k; draw(); } else if (views.current === 'team' || T.log.some(e => e.end == null)) tick(); }, 1000);
     draw();
-    return { draw, tick };
+    return { draw, tick, staff:() => T.staff, worked:(sid, key) => spent(sid, key), state, keyOf };
   })();
 
   /* ---------- Shared helpers for the newer tabs ---------- */
@@ -2206,7 +2351,7 @@
     }
     const ticks = new Set();
     setInterval(() => { for (const f of ticks) { try { f(); } catch (e) { console.error(e); } } }, 1000);
-    return { p2, esc, clean, num, dayKey, hms, ms2, hm, id, tone, chime, alarm, buzz, notify, askNotify, csv, every:f => ticks.add(f) };
+    return { pages:{}, p2, esc, clean, num, dayKey, hms, ms2, hm, id, tone, chime, alarm, buzz, notify, askNotify, csv, every:f => ticks.add(f) };
   })();
 
   /* ---------- Meetings: live cost, agenda and speaking time ---------- */
@@ -2964,6 +3109,198 @@
   })();
   addEventListener('appinstalled', () => { $('install').hidden = true; dl.installed(); help('<b>Installed.</b> Open Chrono·Nav from your apps, Start menu or Dock.'); });
   if (!desktopApp && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* ---------- Shifts: weekly rota and timesheet (uses Team's staff and clock-ins) ---------- */
+  const shifts = (() => {
+    const KEY = 'chrononav.shifts.v1', { esc, num, p2, hm } = kit, DAY = 86400000;
+    const L = load(KEY);
+    const S = { plan:L.plan && typeof L.plan === 'object' ? L.plan : {}, limit:num(L.limit, 40, 1, 100), week:0, sel:null };
+    const save = () => store(KEY, { plan:S.plan, limit:S.limit });
+    const TPL = [['Morning', '06:00', '14:00', 30], ['Day', '09:00', '17:00', 30], ['Evening', '14:00', '22:00', 30], ['Night', '22:00', '06:00', 30], ['Half day', '09:00', '13:00', 0]];
+    const okT = t => /^\d{2}:\d{2}$/.test(t);
+    const monday = off => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + off * 7); return d; };
+    const days = () => { const m = monday(S.week); return Array.from({ length:7 }, (_, i) => { const d = new Date(m); d.setDate(m.getDate() + i); return d; }); };
+    const key = d => team.keyOf(d.getTime());
+    const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+    const shiftMs = sh => { if (!sh) return 0; let m = mins(sh.to) - mins(sh.from); if (m <= 0) m += 1440; return Math.max(0, (m - (sh.brk || 0)) * 60000); };
+    const get = (sid, k) => { const x = S.plan[sid] && S.plan[sid][k]; return x && okT(x.from) && okT(x.to) ? x : null; };
+    function onNow(sid){ // planned shift covering this moment (today's, or last night's running past midnight)
+      const t = Date.now(), d = new Date(); d.setHours(0, 0, 0, 0);
+      for (const back of [0, 1]){ const day = new Date(d); day.setDate(d.getDate() - back); const sh = get(sid, team.keyOf(day.getTime())); if (!sh) continue;
+        const a = day.getTime() + mins(sh.from) * 60000; let b = day.getTime() + mins(sh.to) * 60000; if (b <= a) b += DAY; if (t >= a && t < b) return { sh, a, b }; }
+      return null;
+    }
+    function draw(){
+      const staff = team.staff(), D = days(), today = team.keyOf(Date.now());
+      const m = D[0], e = D[6], f = x => x.toLocaleDateString(undefined, { day:'numeric', month:'short' });
+      $('shWeek').textContent = `${S.week === 0 ? 'This week' : S.week === 1 ? 'Next week' : S.week === -1 ? 'Last week' : 'Week'} · ${f(m)} – ${f(e)}`;
+      if (!staff.length){ $('shTable').innerHTML = '<tr><td style="padding:24px;color:var(--muted)">No employees yet. Add your team on the <b>Team</b> page first, then plan their shifts here.</td></tr>'; kpis(); return; }
+      let head = '<thead><tr><th>Employee</th>' + D.map(d => `<th class="${key(d) === today ? 'today' : ''}">${d.toLocaleDateString(undefined, { weekday:'short' })} ${d.getDate()}</th>`).join('') + '<th>Week</th></tr></thead>';
+      let body = '<tbody>' + staff.map(s => {
+        let pl = 0, wk = 0;
+        const cells = D.map(d => {
+          const k = key(d), sh = get(s.id, k), w = team.worked(s.id, k), p = shiftMs(sh); pl += p; wk += w;
+          const past = k < today, isToday = k === today, live = isToday && team.state(s.id) === 'work';
+          let st = '';
+          if (sh){ if (live) st = `<i class="live">● on now · ${hm(w)}</i>`; else if (w >= p - 15 * 60000 && w) st = `<i class="ok">✓ ${hm(w)}</i>`; else if (w) st = `<i class="short">short · ${hm(w)}</i>`; else if (past) st = '<i class="miss">missed</i>'; }
+          else if (w) st = `<i class="short">unplanned · ${hm(w)}</i>`;
+          const sel = S.sel && S.sel.sid === s.id && S.sel.k === k;
+          return `<td><button class="sh-cell ${sh ? 'set' : ''}" data-sid="${esc(s.id)}" data-k="${k}" aria-pressed="${!!sel}" aria-label="${esc(s.name)} ${k}">${sh ? `<span>${sh.from}–${sh.to}</span>` : '<span>+ shift</span>'}${st}</button></td>`;
+        }).join('');
+        const ot = Math.max(0, wk - S.limit * 3600000);
+        return `<tr><th class="who">${esc(s.name)}<small>${esc(s.role || '')}</small></th>${cells}<td class="tot">Plan <b>${hm(pl)}</b><br>Done <b>${hm(wk)}</b>${ot ? `<br><span class="ot">OT ${hm(ot)}</span>` : ''}</td></tr>`;
+      }).join('') + '</tbody>';
+      $('shTable').innerHTML = head + body; kpis();
+    }
+    function kpis(){
+      const staff = team.staff(), D = days(); let pl = 0, wk = 0, ot = 0;
+      staff.forEach(s => { let w = 0; D.forEach(d => { pl += shiftMs(get(s.id, key(d))); w += team.worked(s.id, key(d)); }); wk += w; ot += Math.max(0, w - S.limit * 3600000); });
+      $('shPlanned').textContent = hm(pl); $('shWorked').textContent = hm(wk); $('shOT').textContent = hm(ot);
+      const now = staff.map(s => ({ s, n:onNow(s.id), st:team.state(s.id) })).filter(x => x.n || x.st !== 'off');
+      const sched = now.filter(x => x.n), late = sched.filter(x => x.st === 'off' && Date.now() - x.n.a > 10 * 60000);
+      $('shNow').textContent = `${sched.filter(x => x.st !== 'off').length} / ${sched.length}`;
+      $('shOnNow').innerHTML = now.length ? now.map(({ s, n, st }) => `<li><div class="grow"><b>${esc(s.name)}</b><small>${n ? `${n.sh.from}–${n.sh.to}` : 'No shift planned'}</small></div><span class="num" style="color:${st === 'work' ? '#7dffa8' : st === 'break' ? '#ffb547' : n && Date.now() - n.a > 10 * 60000 ? '#ff5d6c' : 'var(--muted)'}">${st === 'work' ? 'Clocked in' : st === 'break' ? 'On break' : n && Date.now() - n.a > 10 * 60000 ? 'Late' : 'Not in yet'}</span></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Nobody is scheduled right now.</li>';
+      $('shStatus').classList.toggle('rec', late.length > 0); $('shStatusTxt').textContent = late.length ? `${late.length} late` : sched.length ? `${sched.length} on shift` : 'No one scheduled';
+      viewBadge('shifts', sched.length ? `${sched.length} on shift${late.length ? ` · ${late.length} late` : ''}` : 'Rota · timesheet', late.length > 0);
+    }
+    function edit(sid, k){
+      S.sel = { sid, k }; const s = team.staff().find(x => x.id === sid), sh = get(sid, k) || { from:'09:00', to:'17:00', brk:30 };
+      $('shEdit').hidden = false; $('shEditTitle').textContent = `${s ? s.name : ''} · ${new Date(k + 'T00:00').toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'short' })}`;
+      $('shFrom').value = sh.from; $('shTo').value = sh.to; $('shBrk').value = sh.brk || 0; draw();
+      if (matchMedia('(max-width:1100px)').matches) $('shEdit').scrollIntoView({ behavior:'smooth', block:'center' });
+    }
+    function put(sid, k, v){ S.plan[sid] = S.plan[sid] || {}; if (v) S.plan[sid][k] = v; else delete S.plan[sid][k]; }
+    const cur = () => ({ from:okT($('shFrom').value) ? $('shFrom').value : '09:00', to:okT($('shTo').value) ? $('shTo').value : '17:00', brk:num($('shBrk').value, 0, 0, 240) });
+    $('shTpl').innerHTML = TPL.map(([n, a, b, br], i) => `<button class="pg-chip" data-tpl="${i}">${n} ${a}–${b}</button>`).join('');
+    $('shTpl').addEventListener('click', e => { const b = e.target.closest('[data-tpl]'); if (!b) return; const [, a, c, br] = TPL[+b.dataset.tpl]; $('shFrom').value = a; $('shTo').value = c; $('shBrk').value = br; });
+    $('shTable').addEventListener('click', e => { const b = e.target.closest('.sh-cell'); if (b) edit(b.dataset.sid, b.dataset.k); });
+    $('shSave').addEventListener('click', () => { if (!S.sel) return; put(S.sel.sid, S.sel.k, cur()); save(); draw(); });
+    $('shClear').addEventListener('click', () => { if (!S.sel) return; put(S.sel.sid, S.sel.k, null); save(); draw(); });
+    $('shWeekdays').addEventListener('click', () => { if (!S.sel) return; const v = cur(); days().slice(0, 5).forEach(d => put(S.sel.sid, key(d), Object.assign({}, v))); save(); draw(); });
+    $('shPrev').addEventListener('click', () => { S.week--; S.sel = null; $('shEdit').hidden = true; draw(); });
+    $('shNext').addEventListener('click', () => { S.week++; S.sel = null; $('shEdit').hidden = true; draw(); });
+    $('shThis').addEventListener('click', () => { S.week = 0; S.sel = null; $('shEdit').hidden = true; draw(); });
+    $('shCopy').addEventListener('click', () => {
+      const D = days(), P = D.map(d => { const x = new Date(d); x.setDate(x.getDate() - 7); return key(x); });
+      const has = team.staff().some(s => D.some(d => get(s.id, key(d))));
+      if (has && !confirm('Replace this week\'s shifts with last week\'s?')) return;
+      team.staff().forEach(s => D.forEach((d, i) => put(s.id, key(d), get(s.id, P[i]) ? Object.assign({}, get(s.id, P[i])) : null))); save(); draw();
+    });
+    $('shLimit').value = S.limit;
+    $('shLimit').addEventListener('input', e => { S.limit = num(e.target.value, 40, 1, 100); save(); draw(); });
+    $('shExport').addEventListener('click', () => {
+      const D = days(), rows = [['Date', 'Employee', 'Role', 'Planned start', 'Planned end', 'Break (min)', 'Planned (h)', 'Worked (h)', 'Difference (h)']];
+      team.staff().forEach(s => D.forEach(d => { const k = key(d), sh = get(s.id, k), w = team.worked(s.id, k); if (!sh && !w) return;
+        const p = shiftMs(sh); rows.push([k, s.name, s.role, sh ? sh.from : '', sh ? sh.to : '', sh ? sh.brk : '', (p / 3600000).toFixed(2), (w / 3600000).toFixed(2), ((w - p) / 3600000).toFixed(2)]); }));
+      if (rows.length === 1) return alert('Nothing planned or worked this week yet.');
+      kit.csv(`chrono-nav-timesheet-${key(D[0])}.csv`, rows);
+    });
+    let last = 0;
+    kit.every(() => { if (views.current === 'shifts' ? Date.now() - last > 15000 : Date.now() - last > 60000){ last = Date.now(); views.current === 'shifts' ? draw() : kpis(); } });
+    kit.pages.shifts = () => { last = Date.now(); draw(); };
+    draw();
+    return { draw };
+  })();
+
+  /* ---------- Projects: clients, budgets and invoices (time from Tracker + manual hours) ---------- */
+  const projects = (() => {
+    const KEY = 'chrononav.projects.v1', { esc, clean, num, hm, dayKey } = kit, H = 3600000;
+    const L = load(KEY);
+    const P = { list:Array.isArray(L.list) ? L.list.filter(p => p && p.name).slice(0, 200).map(p => ({ id:String(p.id || kit.id()), name:clean(p.name, 80), client:clean(p.client, 60), rate:num(p.rate, 0, 0, 1e5), budget:num(p.budget, 0, 0, 1e5) })) : [],
+      manual:Array.isArray(L.manual) ? L.manual.filter(m => m && m.pid && Number.isFinite(+m.t)).slice(0, 5000) : [], billed:L.billed && typeof L.billed === 'object' ? L.billed : {}, invNo:num(L.invNo, 1, 1, 1e6), from:clean(L.from, 80), pay:clean(L.pay, 160), tax:num(L.tax, 0, 0, 50), edit:null };
+    const save = () => store(KEY, { list:P.list, manual:P.manual, billed:P.billed, invNo:P.invNo, from:P.from, pay:P.pay, tax:P.tax });
+    const trk = () => { const s = tracker._state; return { cur:s.currency, entries:(s.running ? s.entries.concat([Object.assign({}, s.running, { end:Date.now(), live:true })]) : s.entries) }; };
+    const money = v => { try { return new Intl.NumberFormat(undefined, { style:'currency', currency:trk().cur }).format(v); } catch (e) { return v.toFixed(2); } };
+    const byName = n => P.list.find(p => p.name.toLowerCase() === String(n).toLowerCase());
+    function items(){ // every billable piece of time, tagged with its project
+      const out = [];
+      trk().entries.forEach(e => { const p = byName(e.project); if (!p) return; const ms = Math.max(0, e.end - e.start); out.push({ key:'t:' + e.id, p, t:e.start, ms, rate:p.rate || e.rate || 0, note:e.task, live:!!e.live }); });
+      P.manual.forEach(m => { const p = P.list.find(x => x.id === m.pid); if (p) out.push({ key:'m:' + m.id, p, t:+m.t, ms:num(m.h, 0, 0, 24) * H, rate:p.rate, note:m.note || 'Manual hours' }); });
+      return out;
+    }
+    const amt = i => i.ms / H * i.rate;
+    const monthOf = (t, back = 0) => { const d = new Date(t); return d.getFullYear() * 12 + d.getMonth() + back; };
+    function draw(){
+      const all = items(), unb = all.filter(i => !P.billed[i.key]), nowM = monthOf(Date.now());
+      $('pjCurTxt').textContent = `Currency: ${trk().cur} (set on Tracker)`;
+      $('pjUnH').textContent = hm(unb.reduce((t, i) => t + i.ms, 0)); $('pjUnA').textContent = money(unb.reduce((t, i) => t + amt(i), 0));
+      const mon = all.filter(i => monthOf(i.t) === nowM); $('pjMonH').textContent = hm(mon.reduce((t, i) => t + i.ms, 0));
+      $('pjMonA').textContent = money(mon.filter(i => P.billed[i.key]).reduce((t, i) => t + amt(i), 0));
+      $('pjTable').innerHTML = P.list.length ? '<thead><tr><th>Project</th><th class="n">Rate</th><th class="n">Total</th><th class="n">Unbilled</th><th></th></tr></thead><tbody>' + P.list.map(p => {
+        const mine = all.filter(i => i.p === p), tot = mine.reduce((t, i) => t + i.ms, 0), ub = mine.filter(i => !P.billed[i.key]), pct = p.budget ? 100 * tot / (p.budget * H) : 0;
+        return `<tr><td><b>${esc(p.name)}</b><small>${esc(p.client || 'No client')}${p.budget ? ` · ${Math.round(pct)}% of ${p.budget} h budget` : ''}</small>${p.budget ? `<div class="pg-bar ${pct > 100 ? 'over' : ''}"><span style="width:${Math.min(100, pct)}%"></span></div>` : ''}</td><td class="n">${p.rate ? money(p.rate) + '/h' : '<small>Tracker rate</small>'}</td><td class="n">${hm(tot)}</td><td class="n">${hm(ub.reduce((t, i) => t + i.ms, 0))}<br><small>${money(ub.reduce((t, i) => t + amt(i), 0))}</small></td><td class="n"><button class="pg-mini" data-edit="${esc(p.id)}">Edit</button> <button class="pg-x" data-del="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button></td></tr>`;
+      }).join('') + '</tbody>' : '<tr><td class="pg-empty">Add a project with the same name you use on the <b>Tracker</b> page. Its tracked time is picked up automatically, priced at your rate, and ready to invoice.</td></tr>';
+      const orphans = [...new Set(trk().entries.map(e => e.project).filter(n => n && n !== 'No project' && !byName(n)))].slice(0, 12);
+      $('pjOrphans').innerHTML = orphans.length ? `<div class="pg-note" style="margin-bottom:6px">Tracker projects not set up for billing yet. Tap to add:</div><div class="pg-chips">${orphans.map(n => `<button class="pg-chip" data-add="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>` : '';
+      const clients = [...new Set(P.list.map(p => p.client || 'No client'))];
+      $('pjClients').innerHTML = clients.map(c => `<option value="${esc(c)}">`).join('');
+      const keepC = $('pjIClient').value; $('pjIClient').innerHTML = clients.map(c => `<option>${esc(c)}</option>`).join('') || '<option value="">No clients yet</option>'; if (clients.includes(keepC)) $('pjIClient').value = keepC;
+      const keepP = $('pjTProject').value; $('pjTProject').innerHTML = P.list.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('') || '<option value="">Add a project first</option>'; if (P.list.some(p => p.id === keepP)) $('pjTProject').value = keepP;
+      if (!$('pjTDate').value) $('pjTDate').value = dayKey();
+      invoice();
+      viewBadge('projects', unb.length ? `${money(unb.reduce((t, i) => t + amt(i), 0))} unbilled` : 'Clients · billing');
+    }
+    function pick(){
+      const c = $('pjIClient').value, per = $('pjIPeriod').value, nowM = monthOf(Date.now());
+      return items().filter(i => (i.p.client || 'No client') === c && !i.live && (per === 'unbilled' ? !P.billed[i.key] : per === 'month' ? monthOf(i.t) === nowM : monthOf(i.t) === nowM - 1));
+    }
+    function invoice(){
+      const list = pick(), c = $('pjIClient').value, tax = P.tax, groups = {};
+      list.forEach(i => { const g = groups[i.p.id] || (groups[i.p.id] = { p:i.p, ms:0, amt:0, rate:i.rate }); g.ms += i.ms; g.amt += amt(i); });
+      const rows = Object.values(groups), sub = rows.reduce((t, g) => t + g.amt, 0), tx = sub * tax / 100;
+      const no = `INV-${new Date().getFullYear()}-${String(P.invNo).padStart(3, '0')}`; $('pjINo').textContent = no;
+      const due = new Date(Date.now() + 14 * 86400000);
+      $('pjInv').innerHTML = `<div class="top"><div><h4>INVOICE</h4><div class="muted">${no}</div></div><div style="text-align:right"><b>${esc(P.from || 'Your business name')}</b><div class="muted">Date: ${new Date().toLocaleDateString()}<br>Due: ${due.toLocaleDateString()}</div></div></div>
+        <div class="muted" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em">Bill to</div><b>${esc(c || '—')}</b>
+        <table><thead><tr><th>Project</th><th class="r">Hours</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>
+        ${rows.length ? rows.map(g => `<tr><td>${esc(g.p.name)}</td><td class="r">${(g.ms / H).toFixed(2)}</td><td class="r">${money(g.p.rate || g.rate)}</td><td class="r">${money(g.amt)}</td></tr>`).join('') : '<tr><td colspan="4" class="muted">No hours for this client and period.</td></tr>'}
+        <tr class="tot"><td colspan="3" class="r">Subtotal</td><td class="r">${money(sub)}</td></tr>${tax ? `<tr class="tot"><td colspan="3" class="r">Tax ${tax}%</td><td class="r">${money(tx)}</td></tr>` : ''}
+        <tr class="tot grand"><td colspan="3" class="r">Total due</td><td class="r">${money(sub + tx)}</td></tr></tbody></table>
+        ${P.pay ? `<div class="muted">Payment: ${esc(P.pay)}</div>` : ''}<div class="muted" style="margin-top:6px;font-size:.72rem">Time tracked with Chrono·Nav</div>`;
+      $('pjBill').disabled = !list.some(i => !P.billed[i.key]);
+    }
+    function resetForm(){ P.edit = null; $('pjForm').reset(); $('pjRate').value = 50; $('pjBudget').value = 0; $('pjFormTitle').textContent = 'Add project'; $('pjSave').textContent = 'Add project'; $('pjCancel').hidden = true; }
+    $('pjForm').addEventListener('submit', e => {
+      e.preventDefault(); const name = clean($('pjName').value, 80); if (!name) return;
+      const v = { name, client:clean($('pjClient').value, 60), rate:num($('pjRate').value, 0, 0, 1e5), budget:num($('pjBudget').value, 0, 0, 1e5) };
+      const dup = byName(name); if (dup && dup.id !== P.edit) return alert('A project with this name already exists.');
+      if (P.edit){ const p = P.list.find(x => x.id === P.edit); if (p) Object.assign(p, v); } else P.list.push(Object.assign({ id:kit.id() }, v));
+      save(); resetForm(); draw();
+    });
+    $('pjCancel').addEventListener('click', resetForm);
+    $('pjTable').addEventListener('click', e => {
+      const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+      if (ed){ const p = P.list.find(x => x.id === ed.dataset.edit); P.edit = p.id; $('pjName').value = p.name; $('pjClient').value = p.client; $('pjRate').value = p.rate; $('pjBudget').value = p.budget; $('pjFormTitle').textContent = 'Edit project'; $('pjSave').textContent = 'Save'; $('pjCancel').hidden = false; $('pjName').focus(); }
+      if (del){ const p = P.list.find(x => x.id === del.dataset.del); if (confirm(`Remove ${p.name} from billing? Its manual hours are removed too (Tracker time is kept).`)){ P.list = P.list.filter(x => x !== p); P.manual = P.manual.filter(m => m.pid !== p.id); save(); draw(); } }
+    });
+    $('pjOrphans').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; resetForm(); $('pjName').value = b.dataset.add; $('pjClient').focus(); });
+    $('pjTimeForm').addEventListener('submit', e => {
+      e.preventDefault(); const pid = $('pjTProject').value; if (!pid) return;
+      const d = $('pjTDate').value || dayKey(); P.manual.push({ id:kit.id(), pid, t:new Date(d + 'T12:00').getTime(), h:num($('pjTHours').value, 1, .05, 24), note:clean($('pjTNote').value, 120) });
+      $('pjTNote').value = ''; save(); draw();
+    });
+    ['pjIClient', 'pjIPeriod'].forEach(i => $(i).addEventListener('change', invoice));
+    $('pjITax').value = P.tax; $('pjIFrom').value = P.from; $('pjIPay').value = P.pay;
+    $('pjITax').addEventListener('input', e => { P.tax = num(e.target.value, 0, 0, 50); save(); invoice(); });
+    $('pjIFrom').addEventListener('input', e => { P.from = clean(e.target.value, 80); save(); invoice(); });
+    $('pjIPay').addEventListener('input', e => { P.pay = clean(e.target.value, 160); save(); invoice(); });
+    $('pjPrint').addEventListener('click', () => {
+      const css = `body{margin:0;padding:28px;font-family:Inter,system-ui,sans-serif;color:#141a22;font-size:13px}h4{font-size:22px;letter-spacing:.08em;margin:0 0 4px}.muted{color:#667085}.top{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}table{width:100%;border-collapse:collapse;margin:12px 0}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#667085;border-bottom:2px solid #141a22;padding:6px 4px}td{padding:7px 4px;border-bottom:1px solid #e4e7ec}.r{text-align:right;white-space:nowrap}.tot td{border:none;font-weight:600}.grand td{font-size:16px;border-top:2px solid #141a22}`;
+      const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+      document.body.appendChild(f);
+      const d = f.contentDocument; d.open(); d.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc($('pjINo').textContent)}</title><style>${css}</style></head><body>${$('pjInv').innerHTML}</body></html>`); d.close();
+      setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } finally { setTimeout(() => f.remove(), 2000); } }, 150);
+    });
+    $('pjCsv').addEventListener('click', () => { const l = pick(); if (!l.length) return alert('No hours for this client and period.'); kit.csv(`chrono-nav-${($('pjIClient').value || 'client').replace(/\W+/g, '-')}-${dayKey()}.csv`, [['Date', 'Client', 'Project', 'Note', 'Hours', 'Rate', 'Amount', 'Billed'], ...l.map(i => [dayKey(i.t), i.p.client, i.p.name, i.note, (i.ms / H).toFixed(2), i.rate, amt(i).toFixed(2), P.billed[i.key] ? 'yes' : 'no'])]); });
+    $('pjBill').addEventListener('click', () => { const l = pick().filter(i => !P.billed[i.key]); if (!l.length) return; if (!confirm(`Mark ${l.length} time entries (${hm(l.reduce((t, i) => t + i.ms, 0))} h) as billed on invoice ${$('pjINo').textContent}?`)) return;
+      const no = $('pjINo').textContent; l.forEach(i => { P.billed[i.key] = no; }); P.invNo++; save(); draw(); });
+    let last = 0; kit.every(() => { if (Date.now() - last > (views.current === 'projects' ? 10000 : 60000)){ last = Date.now(); draw(); } });
+    kit.pages.projects = () => { last = Date.now(); draw(); };
+    draw();
+    return { draw };
+  })();
+
+  /* @@modules */
 
   paintGeo(); renderStats(); renderSound(); setMode('focus');
   requestAnimationFrame(loop);
