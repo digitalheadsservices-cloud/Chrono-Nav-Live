@@ -63,7 +63,8 @@
   }
 
   /* ---------- Section tabs (horizontal) ---------- */
-  .views{ grid-column:1 / -1; display:flex; position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line);
+  .navbar{ grid-column:1 / -1; position:sticky; top:0; z-index:20; min-width:0; }
+  .views{ display:flex; border-bottom:1px solid var(--line);
     background:rgba(3,7,12,.92); backdrop-filter:blur(8px); overflow-x:auto; scrollbar-width:none; }
   .vtab:first-child{ padding-left:34px; }
   .views::-webkit-scrollbar{ display:none; }
@@ -78,8 +79,6 @@
   .vtab[aria-selected="true"]{ color:var(--text); background:linear-gradient(180deg, rgba(var(--rgb),.12), rgba(var(--rgb),.03)); }
   .vtab[aria-selected="true"] b{ color:var(--accent); }
   .vtab[aria-selected="true"]::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--accent); box-shadow:0 0 12px var(--accent); }
-  .vtab[data-view="salah"][aria-selected="true"] b{ color:#7dffa8; }
-  .vtab[data-view="salah"][aria-selected="true"]::after{ background:#7dffa8; box-shadow:0 0 12px #7dffa8; }
   .vtab.rec small::before{ content:""; width:7px; height:7px; border-radius:50%; background:#ff5d6c; box-shadow:0 0 8px #ff5d6c; animation:blink 1.2s infinite; }
   .vtab:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
   @keyframes vin-r{ from{ opacity:0; transform:translateX(40px); } to{ opacity:1; transform:none; } }
@@ -116,7 +115,22 @@
     .vtab kbd{ display:none; }
   }
   @media (hover:none){ .vtab kbd{ display:none; } }
-  body.render .views{ display:none; }
+  body.render .navbar{ display:none; }
+  .vtab[aria-selected="true"] b{ color:var(--tc, var(--accent)); }
+  .vtab[aria-selected="true"]::after{ background:var(--tc, var(--accent)); box-shadow:0 0 12px var(--tc, var(--accent)); }
+  .subnav{ display:flex; gap:2px; padding:0 22px; border-bottom:1px solid var(--line); background:rgba(3,7,12,.88); backdrop-filter:blur(8px); overflow-x:auto; scrollbar-width:none; }
+  .subnav[hidden]{ display:none; }
+  .subnav::-webkit-scrollbar{ display:none; }
+  .stab{ position:relative; display:flex; align-items:baseline; gap:9px; padding:10px 16px 9px; background:transparent; border:none; color:var(--muted); cursor:pointer; white-space:nowrap; flex:none; }
+  .stab b{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:inherit; }
+  .stab small{ font-family:'Share Tech Mono', monospace; font-size:.68rem; color:var(--muted); max-width:22ch; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:6px; }
+  .stab:hover{ color:var(--text); }
+  .stab[aria-selected="true"]{ color:var(--text); }
+  .stab[aria-selected="true"] b{ color:var(--tc, var(--accent)); }
+  .stab[aria-selected="true"]::after{ content:""; position:absolute; left:10px; right:10px; bottom:-1px; height:2px; background:var(--tc, var(--accent)); box-shadow:0 0 10px var(--tc, var(--accent)); }
+  .stab.rec small::before{ content:""; width:6px; height:6px; border-radius:50%; background:#ff5d6c; box-shadow:0 0 8px #ff5d6c; animation:blink 1.2s infinite; }
+  .stab:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  @media (max-width:640px){ .subnav{ padding:0 6px; } .stab{ padding:9px 10px 8px; } .stab small{ display:none; } .stab b{ font-size:.6rem; } }
 
   /* ---------- HUD ---------- */
   .hud{
@@ -545,8 +559,6 @@
   body.render.landscape .corner.br{ bottom:22px; right:30px; }
   /* ---------- Sports timer ---------- */
   .sports{ --sp:#ffb547; --sp-rgb:255,181,71; grid-column:1 / -1; border-top:1px solid var(--line); padding:26px 30px 28px; background:linear-gradient(180deg, rgba(var(--sp-rgb),.04), transparent 60%); }
-  .vtab[data-view="sports"][aria-selected="true"] b{ color:#ffb547; }
-  .vtab[data-view="sports"][aria-selected="true"]::after{ background:#ffb547; box-shadow:0 0 12px #ffb547; }
   .sp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; }
   .sp-head h2{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
   .sp-head h2 b{ color:var(--sp); font-weight:400; }
@@ -617,8 +629,6 @@
   @media (max-width:700px){ .sports{ padding:20px 14px; } .sp-ctrl .btn-primary{ min-width:0; flex:1 1 100%; } .sp-ctrl .btn-ghost{ flex:1; min-width:0; } }
   /* ---------- Team: employee performance timer ---------- */
   .team{ --tm:#b28dff; --tm-rgb:178,141,255; grid-column:1 / -1; min-width:0; border-top:1px solid var(--line); padding:26px 30px 28px; background:linear-gradient(180deg, rgba(var(--tm-rgb),.045), transparent 60%); }
-  .vtab[data-view="team"][aria-selected="true"] b{ color:#b28dff; }
-  .vtab[data-view="team"][aria-selected="true"]::after{ background:#b28dff; box-shadow:0 0 12px #b28dff; }
   .tm-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:16px; }
   .tm-head h2{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
   .tm-head h2 b{ color:var(--tm); font-weight:400; }
@@ -690,18 +700,118 @@
   .tm-side .btn-ghost:hover{ border-color:var(--tm); color:var(--tm); }
   @media (max-width:1100px){ .tm-grid{ grid-template-columns:minmax(0,1fr); } }
   @media (max-width:700px){ .team{ padding:20px 14px; } .tm-kpis{ grid-template-columns:repeat(2, minmax(0,1fr)); } .tm-head h2{ font-size:.7rem; letter-spacing:.16em; } }
+  /* ---------- Shared page kit for the newer tabs (accent per page via --ac / --ac-rgb) ---------- */
+  .pg{ --ac:#3ef2ff; --ac-rgb:62,242,255; grid-column:1 / -1; min-width:0; border-top:1px solid var(--line); padding:26px 30px 28px; background:linear-gradient(180deg, rgba(var(--ac-rgb),.045), transparent 60%); }
+  .pg-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap; }
+  .pg-head h2{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+  .pg-head h2 b{ color:var(--ac); font-weight:400; }
+  .pg-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,360px); gap:22px; align-items:start; }
+  .pg-grid.even{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .pg-col{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .pg-box{ border:1px solid var(--line); background:var(--panel); padding:14px 16px 16px; min-width:0; }
+  .pg-box h3{ font-family:'Share Tech Mono', monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:400; border-bottom:1px solid var(--line); padding-bottom:9px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .pg-box h3 b{ color:var(--ac); font-weight:400; }
+  .pg-kpis{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+  .pg-kpi{ border:1px solid var(--line); background:var(--panel); padding:12px 14px; min-width:0; }
+  .pg-kpi small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .pg-kpi b{ display:block; font-family:'Orbitron', sans-serif; font-size:1.45rem; color:var(--ac); margin-top:6px; font-variant-numeric:tabular-nums; text-shadow:0 0 12px rgba(var(--ac-rgb),.4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pg-big{ font-family:'Orbitron', sans-serif; font-weight:800; font-variant-numeric:tabular-nums; line-height:1; color:#eaf6ff; text-shadow:0 0 18px rgba(var(--ac-rgb),.55); }
+  .pg-form{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pg-form label, .pg-lbl{ display:flex; flex-direction:column; gap:5px; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); min-width:0; }
+  .pg input:not([type=checkbox]):not([type=range]), .pg select{ background:rgba(0,0,0,.35); border:1px solid var(--line-2); color:var(--text); padding:9px; font-size:.9rem; width:100%; min-width:0; font-family:inherit; }
+  .pg select option{ background:#0a1119; }
+  .pg input:focus, .pg select:focus{ outline:none; border-color:var(--ac); }
+  .pg input[type=range]{ width:100%; accent-color:var(--ac); }
+  .pg-form .full{ grid-column:1 / -1; }
+  .pg-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pg-row > *{ flex:1; }
+  .pg-btn{ background:var(--ac); color:#071018; border:1px solid var(--ac); padding:11px 14px; font-family:'Orbitron', sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+  .pg-btn:hover{ filter:brightness(1.1); }
+  .pg-btn.ghost{ background:rgba(0,0,0,.3); color:var(--text); border-color:var(--line-2); font-family:'Share Tech Mono', monospace; font-weight:400; }
+  .pg-btn.ghost:hover{ border-color:var(--ac); color:var(--ac); filter:none; }
+  .pg-btn.warn:hover{ border-color:#ff5d6c; color:#ff5d6c; }
+  .pg-btn:disabled{ opacity:.4; cursor:default; filter:none; }
+  .pg-mini{ min-width:30px; height:28px; padding:0 8px; background:rgba(var(--ac-rgb),.08); border:1px solid var(--line-2); color:var(--text); cursor:pointer; font-size:.8rem; }
+  .pg-mini:hover{ border-color:var(--ac); color:var(--ac); }
+  .pg-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .pg-chip{ background:rgba(0,0,0,.3); border:1px solid var(--line-2); color:var(--text); padding:6px 10px; font-family:'Share Tech Mono', monospace; font-size:.72rem; cursor:pointer; }
+  .pg-chip:hover, .pg-chip[aria-pressed="true"]{ border-color:var(--ac); color:var(--ac); background:rgba(var(--ac-rgb),.08); }
+  .pg-list{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .pg-list > li{ display:flex; align-items:center; gap:10px; padding:9px 10px; border:1px solid var(--line); background:rgba(0,0,0,.22); min-width:0; }
+  .pg-list > li.on{ border-color:var(--ac); box-shadow:inset 3px 0 0 var(--ac); }
+  .pg-list > li.done{ opacity:.55; }
+  .pg-list .grow{ flex:1; min-width:0; }
+  .pg-list .grow b{ display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pg-list .grow small{ display:block; color:var(--muted); font-size:.76rem; }
+  .pg-list .num{ font-family:'Share Tech Mono', monospace; color:var(--ac); white-space:nowrap; }
+  .pg-bar{ height:6px; background:rgba(255,255,255,.07); position:relative; overflow:hidden; }
+  .pg-bar > span{ position:absolute; left:0; top:0; bottom:0; background:var(--ac); box-shadow:0 0 10px rgba(var(--ac-rgb),.7); }
+  .pg-bar.over > span{ background:#ff5d6c; box-shadow:0 0 10px rgba(255,93,108,.7); }
+  .pg-note{ font-size:.76rem; color:var(--muted); line-height:1.6; }
+  .pg-empty{ border:1px dashed var(--line-2); padding:20px; text-align:center; color:var(--muted); line-height:1.7; font-size:.88rem; }
+  .pg-status{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .pg-status i{ width:8px; height:8px; border-radius:50%; background:var(--muted); }
+  .pg-status.rec{ color:#ff5d6c; } .pg-status.rec i{ background:#ff5d6c; box-shadow:0 0 10px #ff5d6c; animation:blink 1.2s infinite; }
+  .pg-x{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:.9rem; padding:2px 6px; }
+  .pg-x:hover{ color:#ff5d6c; }
+  @media (max-width:1100px){ .pg-grid, .pg-grid.even{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:700px){ .pg{ padding:20px 14px; } .pg-kpis{ grid-template-columns:repeat(2, minmax(0,1fr)); } .pg-head h2{ font-size:.7rem; letter-spacing:.16em; } .pg-form{ grid-template-columns:1fr; } }
+  /* Meetings */
+  .meet{ --ac:#ff8a5c; --ac-rgb:255,138,92; }
+  .mt-hero{ border:1px solid var(--line); background:var(--panel); padding:22px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; }
+  .mt-hero.over{ border-color:rgba(255,93,108,.6); box-shadow:0 0 30px -10px rgba(255,93,108,.6); }
+  .mt-cost small, .mt-side small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .mt-cost .pg-big{ font-size:clamp(2.4rem, 5.4vw, 4.4rem); margin:8px 0 10px; color:var(--ac); }
+  .mt-cost .line{ font-family:'Share Tech Mono', monospace; color:var(--muted); font-size:.82rem; }
+  .mt-side{ text-align:right; display:flex; flex-direction:column; gap:12px; }
+  .mt-side b{ font-family:'Orbitron', sans-serif; font-size:1.6rem; font-variant-numeric:tabular-nums; }
+  .mt-hero .pg-bar{ grid-column:1 / -1; }
+  .mt-ctrl{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; margin-top:12px; }
+  .mt-now{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  .mt-now b{ font-family:'Orbitron', sans-serif; font-size:1.5rem; font-variant-numeric:tabular-nums; }
+  .mt-now.over b{ color:#ff5d6c; }
+  .mt-spk{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:8px; }
+  .mt-spk button{ text-align:left; padding:9px 10px; border:1px solid var(--line-2); background:rgba(0,0,0,.3); color:var(--text); cursor:pointer; display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .mt-spk button[aria-pressed="true"]{ border-color:var(--ac); background:rgba(var(--ac-rgb),.1); box-shadow:0 0 16px -6px rgba(var(--ac-rgb),.8); }
+  .mt-spk button span{ font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mt-spk button small{ font-family:'Share Tech Mono', monospace; color:var(--muted); font-size:.7rem; }
+  .mt-spk .pg-bar{ height:4px; }
+  @media (max-width:700px){ .mt-hero{ grid-template-columns:1fr; } .mt-side{ text-align:left; flex-direction:row; justify-content:space-between; } }
+  /* World Clock */
+  .world{ --ac:#5ec8ff; --ac-rgb:94,200,255; }
+  .wc-scrub{ border:1px solid var(--line); background:var(--panel); padding:14px 16px; margin-bottom:16px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:16px; align-items:center; }
+  .wc-scrub b{ font-family:'Orbitron', sans-serif; font-size:1.05rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .wc-scrub small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .wc-cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr)); gap:12px; }
+  .wc-card{ border:1px solid var(--line); background:var(--panel); padding:14px; display:flex; flex-direction:column; gap:8px; min-width:0; position:relative; }
+  .wc-card.home{ border-color:rgba(var(--ac-rgb),.55); }
+  .wc-card.night{ background:linear-gradient(180deg, rgba(20,24,60,.5), var(--panel)); }
+  .wc-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  .wc-top b{ display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .wc-top small{ display:block; color:var(--muted); font-size:.76rem; }
+  .wc-time{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:2rem; font-variant-numeric:tabular-nums; line-height:1; }
+  .wc-time span{ font-size:.9rem; color:var(--muted); margin-left:4px; }
+  .wc-meta{ display:flex; justify-content:space-between; font-family:'Share Tech Mono', monospace; font-size:.72rem; color:var(--muted); gap:8px; }
+  .wc-st{ font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; padding:3px 7px; border:1px solid var(--line-2); color:var(--muted); white-space:nowrap; }
+  .wc-st.work{ color:#7dffa8; border-color:rgba(125,255,168,.5); } .wc-st.edge{ color:#ffb547; border-color:rgba(255,181,71,.5); } .wc-st.sleep{ color:#9d8cff; border-color:rgba(157,140,255,.5); }
+  .wc-day{ position:relative; height:16px; display:grid; grid-template-columns:repeat(24, 1fr); gap:1px; }
+  .wc-day i{ background:rgba(255,255,255,.05); }
+  .wc-day i.w{ background:rgba(125,255,168,.35); } .wc-day i.n{ background:rgba(120,110,255,.14); }
+  .wc-day em{ position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ac); box-shadow:0 0 8px var(--ac); }
+  .wc-card .pg-x{ position:absolute; top:8px; right:6px; }
+  .wc-card:not(:hover):not(:focus-within) .pg-x{ opacity:.0; }
+  .wc-grid{ display:grid; grid-template-columns:repeat(24, minmax(0,1fr)); gap:2px; margin-top:4px; }
+  .wc-grid button{ height:46px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); font-family:'Share Tech Mono', monospace; font-size:.6rem; cursor:pointer; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:2px 0; position:relative; }
+  .wc-grid button span{ position:absolute; left:0; right:0; bottom:0; background:rgba(var(--ac-rgb),.55); }
+  .wc-grid button.best{ border-color:#7dffa8; } .wc-grid button.best span{ background:rgba(125,255,168,.7); }
+  .wc-grid button em{ position:relative; font-style:normal; z-index:1; color:#d6e6f2; text-shadow:0 0 4px #000, 0 0 2px #000; }
+  .wc-grid button[aria-pressed="true"]{ outline:2px solid var(--ac); outline-offset:1px; color:var(--text); }
+  @media (max-width:700px){ .wc-scrub{ grid-template-columns:1fr; } .wc-grid{ grid-template-columns:repeat(12, minmax(0,1fr)); } .wc-card .pg-x{ opacity:1 !important; } }
 </style>
 </head>
 <body>
   <div class="app">
-    <nav class="views" role="tablist" aria-label="Chrono·Nav sections" id="views">
-      <button class="vtab" role="tab" id="vt-live" data-view="live" aria-controls="v-live" aria-selected="true"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2"/></svg>Live Nav</b><small id="vb-live">—</small><kbd>1</kbd></button>
-      <button class="vtab" role="tab" id="vt-salah" data-view="salah" aria-controls="salah" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 0 12 7 7 0 0 1 0-12z"/><path d="M4 21h16M6 21v-5M18 21v-5M9 21v-3h6v3"/></svg>Salah</b><small id="vb-salah">—</small><kbd>2</kbd></button>
-      <button class="vtab" role="tab" id="vt-tracker" data-view="tracker" aria-controls="tracker" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Tracker</b><small id="vb-tracker">Ready</small><kbd>3</kbd></button>
-      <button class="vtab" role="tab" id="vt-sports" data-view="sports" aria-controls="sports" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9M3.5 9h17M3.5 15h17"/></svg>Sports</b><small id="vb-sports">Stopwatch · HIIT · Match</small><kbd>4</kbd></button>
-      <button class="vtab" role="tab" id="vt-team" data-view="team" aria-controls="team" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 5.6M21 20c0-2.6-1.6-4.8-3.8-5.6"/></svg>Team</b><small id="vb-team">Staff timers</small><kbd>5</kbd></button>
-      <button class="vtab" role="tab" id="vt-download" data-view="download" aria-controls="download" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</b><small>Mac · Windows · Linux</small><kbd>6</kbd></button>
-    </nav>
+    <div class="navbar" id="navbar"><nav class="views" role="tablist" aria-label="Chrono·Nav sections" id="views"></nav><div class="subnav" role="tablist" aria-label="Section pages" id="subnav" hidden></div></div>
     <section class="hud" id="v-live" role="tabpanel" aria-labelledby="vt-live">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
 
@@ -1023,6 +1133,88 @@
             <h3><span>Reports</span></h3>
             <button class="btn-ghost" id="tmExport">⤓ Export performance report (CSV)</button>
             <p class="tm-note"><b>Score</b> = 60% hours worked against the daily target + 40% tasks done against the task goal (100 = both met). Breaks are timed separately and don't count as work. Everything is saved on this device only: no accounts, no screenshots, no tracking.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pg meet" id="meetings" role="tabpanel" aria-labelledby="vt-meetings" hidden>
+      <div class="pg-head"><h2>// Meetings <b>· Live cost &amp; agenda</b></h2><span class="pg-status" id="mtStatus"><i></i><span id="mtStatusTxt">Not started</span></span></div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="mt-hero" id="mtHero">
+            <div class="mt-cost"><small>This meeting has cost</small><div class="pg-big" id="mtCost">$0.00</div><div class="line" id="mtRate">4 people × $40/h = $2.67 per minute</div></div>
+            <div class="mt-side"><div><small>Elapsed</small><b id="mtElapsed">0:00:00</b></div><div><small>Planned</small><b id="mtPlanned">30 min</b></div></div>
+            <div class="pg-bar" id="mtBarWrap"><span id="mtBar" style="width:0%"></span></div>
+          </div>
+          <div class="mt-ctrl"><button class="pg-btn" id="mtGo">▶ Start meeting</button><button class="pg-btn ghost" id="mtEnd">■ End &amp; save</button><button class="pg-btn ghost warn" id="mtReset">Reset</button></div>
+          <div class="pg-box">
+            <h3><span>Agenda</span><b id="mtAgTotal">0 min planned</b></h3>
+            <div class="mt-now" id="mtNow" hidden><div><small class="pg-note">Now</small><div id="mtNowName" style="font-weight:600"></div></div><b id="mtNowLeft">0:00</b><button class="pg-btn ghost" id="mtNext">Next item ⏭</button></div>
+            <ol class="pg-list" id="mtAgenda"></ol>
+            <form class="pg-row" id="mtAgForm" style="margin-top:10px" autocomplete="off"><input id="mtAgName" maxlength="60" placeholder="Agenda item, e.g. Sales update" style="flex:3" aria-label="Agenda item"><input id="mtAgMin" type="number" min="1" max="240" value="10" inputmode="numeric" aria-label="Minutes" style="flex:1"><button class="pg-btn" type="submit" style="flex:none">Add</button></form>
+          </div>
+          <div class="pg-box">
+            <h3><span>Speaking time</span><b>tap who is talking</b></h3>
+            <div class="mt-spk" id="mtSpk"></div>
+            <form class="pg-row" id="mtSpkForm" style="margin-top:10px" autocomplete="off"><input id="mtSpkName" maxlength="30" placeholder="Add a person" aria-label="Person's name" style="flex:3"><button class="pg-btn" type="submit" style="flex:none">Add</button></form>
+          </div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box">
+            <h3><span>Meeting setup</span></h3>
+            <div class="pg-form">
+              <label class="full">Title<input id="mtTitle" maxlength="60" placeholder="Weekly team sync"></label>
+              <label>People in the room<input id="mtPeople" type="number" min="1" max="500" value="4" inputmode="numeric"></label>
+              <label>Avg. hourly rate<input id="mtHourly" type="number" min="0" max="10000" step="1" value="40" inputmode="decimal"></label>
+              <label>Currency<select id="mtCur"><option>$</option><option>€</option><option>£</option><option>Rs</option><option>₹</option><option>AED</option><option>SAR</option><option>QAR</option><option>¥</option></select></label>
+              <label>Planned length (min)<input id="mtLen" type="number" min="1" max="600" value="30" inputmode="numeric"></label>
+            </div>
+            <p class="pg-note" style="margin-top:10px">Tip: use the average <b>fully loaded</b> cost per person (salary + overheads). A chime plays when an agenda item runs out and when the meeting goes over time.</p>
+          </div>
+          <div class="pg-box">
+            <h3><span>Past meetings</span><b id="mtHistSum"></b></h3>
+            <ul class="pg-list" id="mtHist"></ul>
+            <button class="pg-btn ghost" id="mtExport" style="width:100%;margin-top:10px">⤓ Export meetings (CSV)</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pg world" id="world" role="tabpanel" aria-labelledby="vt-world" hidden>
+      <div class="pg-head"><h2>// World clock <b>· Cities &amp; meeting overlap</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="wcHere">Your time</span></span></div>
+      <div class="wc-scrub">
+        <div><small>Showing</small><b id="wcShowing">Now</b></div>
+        <input type="range" id="wcShift" min="-24" max="24" step="0.25" value="0" aria-label="Move time forward or back">
+        <button class="pg-btn ghost" id="wcNow">Back to now</button>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="wc-cards" id="wcCards"></div>
+          <div class="pg-box">
+            <h3><span>Best time to meet</span><b id="wcBestTxt"></b></h3>
+            <div class="wc-grid" id="wcGrid"></div>
+            <p class="pg-note" id="wcPick" style="margin-top:10px">Bars show how many of your cities are inside working hours at each of <b>your</b> hours. Green = everyone. Tap an hour to see it in every city.</p>
+          </div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box">
+            <h3><span>Add a city or colleague</span></h3>
+            <form class="pg-form" id="wcForm" autocomplete="off">
+              <label class="full">City<input id="wcCity" list="wcList" placeholder="Start typing, e.g. Dubai" required></label>
+              <datalist id="wcList"></datalist>
+              <label class="full">Label (optional)<input id="wcLabel" maxlength="30" placeholder="e.g. Ahmed · Sales"></label>
+              <button class="pg-btn full" type="submit">Add city</button>
+            </form>
+            <p class="pg-note" id="wcErr" style="color:#ff8a90;margin-top:8px" hidden>City not found: pick one from the list.</p>
+          </div>
+          <div class="pg-box">
+            <h3><span>Working hours</span></h3>
+            <div class="pg-form">
+              <label>Start<select id="wcFrom"></select></label>
+              <label>End<select id="wcTo"></select></label>
+            </div>
+            <p class="pg-note" style="margin-top:10px">Used for the green bars and the meeting finder, in each city's own local time. Daylight saving is handled automatically.</p>
           </div>
         </aside>
       </div>
@@ -1456,49 +1648,93 @@
   $('sound').addEventListener('click', () => { s.sound = !s.sound; save(); renderSound(); });
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   // Small live status line under each tab label
-  const badgeCache = {};
+  /* ---------- Navigation: groups across the top, pages of the open group underneath ---------- */
+  const ICON = {"live": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M12 1v2M12 21v2M1 12h2M21 12h2\"/></svg>", "salah": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 0 12 7 7 0 0 1 0-12z\"/><path d=\"M4 21h16M6 21v-5M18 21v-5M9 21v-3h6v3\"/></svg>", "sports": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9M3.5 9h17M3.5 15h17\"/></svg>", "download": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 10l5 5 5-5M4 21h16\"/></svg>", "work": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", "world": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/></svg>"};
+  const NAV = [
+    { g:'live', name:'Live Nav', icon:ICON.live, views:[['live', 'Live Nav', '—']] },
+    { g:'work', name:'Work', icon:ICON.work, views:[['tracker', 'Tracker', 'Ready', '#3ef2ff'], ['team', 'Team', 'Staff timers', '#b28dff'], ['meetings', 'Meetings', 'Cost · agenda', '#ff8a5c'], ['shifts', 'Shifts', 'Rota · timesheet', '#5effd8'], ['projects', 'Projects', 'Clients · billing', '#ffd76b']] },
+    { g:'faith', name:'Faith', icon:ICON.salah, views:[['salah', 'Salah', '—', '#7dffa8'], ['ramadan', 'Ramadan', 'Suhoor · iftar', '#ffd76b'], ['qibla', 'Qibla & Hijri', 'Compass · calendar', '#7dffa8']] },
+    { g:'life', name:'Life', icon:ICON.sports, views:[['sports', 'Sports', 'Stopwatch · HIIT · Match', '#ffb547'], ['focus', 'Focus', 'Deep work', '#ff7ab6'], ['habits', 'Habits', 'Daily streaks', '#7dffa8'], ['sleep', 'Sleep', 'Cycles · bedtime', '#9d8cff']] },
+    { g:'clocks', name:'Clocks', icon:ICON.world, views:[['world', 'World Clock', 'Cities · overlap', '#5ec8ff'], ['alarms', 'Alarms', 'Reminders', '#ff5d6c'], ['countdowns', 'Countdowns', 'Events', '#ffb547']] },
+    { g:'download', name:'Download', icon:ICON.download, views:[['download', 'Download', 'Mac · Windows · Linux']] },
+  ];
+  const paneOf = v => v === 'live' ? [document.querySelector('.hud'), document.querySelector('.settings')] : [$(v)];
+  NAV.forEach(G => { G.views = G.views.filter(([v]) => paneOf(v).every(Boolean)); });
+  const GROUPS = NAV.filter(G => G.views.length);
+  const VIEW = {}; GROUPS.forEach(G => G.views.forEach(([v, name, desc, color]) => { VIEW[v] = { g:G, name, desc, color }; }));
+  (() => { // build the buttons
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+    $('views').innerHTML = GROUPS.map((G, i) => {
+      const single = G.views.length === 1, small = single ? `<small id="vb-${G.views[0][0]}">${esc(G.views[0][2])}</small>` : `<small id="vg-${G.g}">${esc(G.views.map(x => x[1]).join(' · '))}</small>`;
+      return `<button class="vtab" role="tab" id="vg-tab-${G.g}" data-group="${G.g}" aria-selected="false" tabindex="-1"${single ? ` aria-controls="${G.views[0][0] === 'live' ? 'v-live' : G.views[0][0]}"` : ''}><b>${G.icon}${esc(G.name)}</b>${small}<kbd>${i + 1}</kbd></button>`;
+    }).join('');
+    $('subnav').innerHTML = GROUPS.filter(G => G.views.length > 1).map(G => G.views.map(([v, name, desc, color]) =>
+      `<button class="stab" role="tab" id="vt-${v}" data-view="${v}" data-of="${G.g}" aria-controls="${v}" aria-selected="false" tabindex="-1" hidden${color ? ` style="--tc:${color}"` : ''}><b>${esc(name)}</b><small id="vb-${v}">${esc(desc)}</small></button>`).join('')).join('');
+  })();
+  const badgeCache = {}, badgeState = {};
+  function groupBadge(G){
+    if (G.views.length < 2) return;
+    const live = G.views.map(x => x[0]).find(v => badgeState[v] && badgeState[v].rec);
+    const el = $('vg-' + G.g), btn = $('vg-tab-' + G.g);
+    el.textContent = live ? `${VIEW[live].name}: ${badgeState[live].text}` : G.views.map(x => x[1]).join(' · ');
+    btn.classList.toggle('rec', !!live);
+  }
   function viewBadge(k, text, rec){
     const key = text + (rec ? '•' : '');
     if (badgeCache[k] === key) return; badgeCache[k] = key;
+    badgeState[k] = { text, rec:!!rec };
     const el = document.getElementById('vb-' + k); if (!el) return;
     el.textContent = text; if (rec !== undefined) el.parentElement.classList.toggle('rec', !!rec);
+    if (VIEW[k]) groupBadge(VIEW[k].g);
   }
 
-  /* ---------- Section tabs: one screen each, switched horizontally ---------- */
   let onView = null;
   const views = (() => {
-    const ORDER = ['live', 'salah', 'tracker', 'sports', 'team', 'download'];
-    const panes = { live:[document.querySelector('.hud'), document.querySelector('.settings')], salah:[$('salah')], tracker:[$('tracker')], sports:[$('sports')], team:[$('team')], download:[$('download')] };
-    const tabs = [...document.querySelectorAll('.vtab')];
+    const ORDER = GROUPS.flatMap(G => G.views.map(x => x[0]));
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const lastIn = Object.assign({}, load('chrononav.nav.v1'));
     let cur = null;
     function show(v, opt = {}){
       if (!ORDER.includes(v)) v = 'live';
       if (document.body.classList.contains('render')) v = 'live';
-      const dir = cur && ORDER.indexOf(v) < ORDER.indexOf(cur) ? 'vin-l' : 'vin-r', changed = cur !== v;
-      cur = v;
-      tabs.forEach(t => { const on = t.dataset.view === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left:t.offsetLeft - (t.parentNode.clientWidth - t.offsetWidth) / 2 }); });
-      for (const [k, els] of Object.entries(panes)) els.forEach(el => {
+      const dir = cur && ORDER.indexOf(v) < ORDER.indexOf(cur) ? 'vin-l' : 'vin-r', changed = cur !== v, G = VIEW[v].g;
+      cur = v; lastIn[G.g] = v; store('chrononav.nav.v1', lastIn);
+      document.querySelectorAll('.vtab').forEach(t => {
+        const on = t.dataset.group === G.g; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        t.style.setProperty('--tc', on && VIEW[v].color ? VIEW[v].color : '');
+        if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left:t.offsetLeft - (t.parentNode.clientWidth - t.offsetWidth) / 2 });
+      });
+      $('subnav').hidden = G.views.length < 2;
+      document.querySelectorAll('.stab').forEach(t => {
+        const on = t.dataset.view === v; t.hidden = t.dataset.of !== G.g; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left:t.offsetLeft - 20 });
+      });
+      for (const k of ORDER) paneOf(k).forEach(el => {
         el.hidden = k !== v; el.classList.remove('vin-l', 'vin-r');
         if (k === v && changed && opt.animate !== false && !calm.matches){ void el.offsetWidth; el.classList.add(dir); }
       });
       if (opt.hash !== false){ const url = v === 'live' ? location.pathname + location.search : '#' + v; if (location.hash !== (v === 'live' ? '' : '#' + v)) history.replaceState(null, '', url); }
       if (changed && opt.scroll !== false) scrollTo({ top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto' });
       if (changed && typeof onView === 'function') onView(v);
-      const t = tabs.find(t => t.dataset.view === v); if (opt.focus) t.focus();
-      t.scrollIntoView({ block:'nearest', inline:'nearest' });
+      if (opt.focus) (G.views.length > 1 && opt.focus === 'sub' ? $('vt-' + v) : $('vg-tab-' + G.g)).focus();
     }
-    tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)));
+    const openGroup = g => { const G = GROUPS.find(x => x.g === g); if (!G) return; const v = lastIn[g]; show(G.views.some(x => x[0] === v) ? v : G.views[0][0]); };
+    document.querySelectorAll('.vtab').forEach(t => t.addEventListener('click', () => openGroup(t.dataset.group)));
+    document.querySelectorAll('.stab').forEach(t => t.addEventListener('click', () => show(t.dataset.view)));
     $('views').addEventListener('keydown', e => {
-      const i = ORDER.indexOf(cur), n = { ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:ORDER.length - 1 }[e.key];
-      if (n === undefined) return; e.preventDefault(); show(ORDER[(n + ORDER.length) % ORDER.length], { focus:true });
+      const i = GROUPS.findIndex(G => G === VIEW[cur].g), n = { ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:GROUPS.length - 1 }[e.key];
+      if (n === undefined) return; e.preventDefault(); openGroup(GROUPS[(n + GROUPS.length) % GROUPS.length].g); $('vg-tab-' + VIEW[cur].g.g).focus();
     });
-    // swipe left / right between tabs on touch screens
+    $('subnav').addEventListener('keydown', e => {
+      const list = VIEW[cur].g.views.map(x => x[0]), i = list.indexOf(cur), n = { ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:list.length - 1 }[e.key];
+      if (n === undefined) return; e.preventDefault(); show(list[(n + list.length) % list.length], { focus:'sub' });
+    });
+    // swipe left / right between pages on touch screens
     let sx = null, sy = 0, st = 0;
     const app = document.querySelector('.app');
     app.addEventListener('touchstart', e => {
       const t = e.target;
-      sx = e.touches.length === 1 && !t.closest('input, select, textarea, .views, .tk-chart, [contenteditable]') ? e.touches[0].clientX : null;
+      sx = e.touches.length === 1 && !t.closest('input, select, textarea, .navbar, .tk-chart, .wc-scrub, [contenteditable]') ? e.touches[0].clientX : null;
       sy = e.touches[0].clientY; st = Date.now();
     }, { passive:true });
     app.addEventListener('touchend', e => {
@@ -1508,12 +1744,12 @@
     }, { passive:true });
     addEventListener('hashchange', () => show(location.hash.slice(1), { hash:false }));
     show(location.hash.slice(1), { hash:false, animate:false, scroll:false });
-    return { show, order:ORDER, get current(){ return cur; } };
+    return { show, openGroup, order:ORDER, groups:GROUPS.map(G => G.g), get current(){ return cur; } };
   })();
 
   document.addEventListener('keydown', e => {
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || !$('tkIdleModal').hidden) return;
-    if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){ views.show(views.order[+e.key - 1]); return; }
+    if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && views.groups[+e.key - 1]){ views.openGroup(views.groups[+e.key - 1]); return; }
     if (views.current === 'sports'){
       if (e.code === 'Space'){ e.preventDefault(); sports.toggle(); }
       else if (e.key === 'l' || e.key === 'L') sports.alt();
@@ -1785,7 +2021,7 @@
     return { toggle, reset, alt, render, get mode(){ return S.mode; } };
   })();
 
-  onView = v => { if (v === 'sports') sports.render(); if (v === 'team') team.draw(); };
+  onView = v => { if (v === 'sports') sports.render(); if (v === 'team') team.draw(); if (v === 'meetings') meetings.draw(); if (v === 'world') worldClock.draw(); };
 
   /* ---------- Team: employee performance timer (data stays on this device) ---------- */
   const team = (() => {
@@ -1936,6 +2172,220 @@
     setInterval(() => { const k = keyOf(Date.now()); if (k !== day){ day = k; draw(); } else if (views.current === 'team' || T.log.some(e => e.end == null)) tick(); }, 1000);
     draw();
     return { draw, tick };
+  })();
+
+  /* ---------- Shared helpers for the newer tabs ---------- */
+  const kit = (() => {
+    const p2 = n => String(n).padStart(2, '0');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+    const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
+    const num = (v, d, lo, hi) => { v = +v; return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+    const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+    const hms = ms => { const t = Math.floor(Math.max(0, ms) / 1000); return `${Math.floor(t / 3600)}:${p2(Math.floor(t / 60) % 60)}:${p2(t % 60)}`; };
+    const ms2 = ms => { const t = Math.ceil(Math.max(0, ms) / 1000); return t >= 3600 ? hms(t * 1000) : `${p2(Math.floor(t / 60))}:${p2(t % 60)}`; };
+    const hm = ms => { const t = Math.floor(Math.max(0, ms) / 60000); return `${Math.floor(t / 60)}:${p2(t % 60)}`; };
+    const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    let ac = null;
+    function tone(f = 880, d = .18, type = 'sine', vol = .25){
+      try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02); } catch (e) {}
+    }
+    const chime = () => { tone(784, .25); setTimeout(() => tone(1047, .4), 180); };
+    const alarm = () => { for (let i = 0; i < 6; i++) setTimeout(() => tone(i % 2 ? 660 : 880, .22, 'square', .18), i * 260); };
+    const buzz = p => { try { navigator.vibrate && navigator.vibrate(p || [200, 100, 200]); } catch (e) {} };
+    function notify(title, body){
+      try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(title, { body, icon:'icons/icon-192.png' }); } catch (e) {}
+    }
+    const askNotify = () => { try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
+    function csv(name, rows){
+      const q = x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`;
+      const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type:'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+    const ticks = new Set();
+    setInterval(() => { for (const f of ticks) { try { f(); } catch (e) { console.error(e); } } }, 1000);
+    return { p2, esc, clean, num, dayKey, hms, ms2, hm, id, tone, chime, alarm, buzz, notify, askNotify, csv, every:f => ticks.add(f) };
+  })();
+
+  /* ---------- Meetings: live cost, agenda and speaking time ---------- */
+  const meetings = (() => {
+    const KEY = 'chrononav.meetings.v1', { esc, clean, num, hms, ms2 } = kit;
+    const L = load(KEY);
+    const M = Object.assign({ title:'', people:4, hourly:40, cur:'$', len:30, run:{ start:null, acc:0 }, agenda:[], cur_i:0, itemAcc:0, itemStart:null, spk:[], talking:null, talkStart:null, hist:[], overDone:false, itemDone:false }, L);
+    M.agenda = Array.isArray(M.agenda) ? M.agenda.filter(a => a && a.name).slice(0, 40).map(a => ({ name:clean(a.name, 60), min:num(a.min, 10, 1, 240), used:num(a.used, 0, 0, 1e9) })) : [];
+    M.spk = Array.isArray(M.spk) ? M.spk.filter(s => s && s.name).slice(0, 30).map(s => ({ name:clean(s.name, 30), ms:num(s.ms, 0, 0, 1e9) })) : [];
+    M.hist = Array.isArray(M.hist) ? M.hist.slice(0, 200) : [];
+    if (!M.run || typeof M.run !== 'object') M.run = { start:null, acc:0 };
+    const save = () => store(KEY, M), now = () => Date.now();
+    const el = () => M.run.acc + (M.run.start ? now() - M.run.start : 0);
+    const running = () => !!M.run.start;
+    const perMs = () => M.people * M.hourly / 3600000;
+    const money = v => `${M.cur === '$' || M.cur === '€' || M.cur === '£' || M.cur === '¥' || M.cur === '₹' ? M.cur : M.cur + ' '}${v.toLocaleString(undefined, { minimumFractionDigits:2, maximumFractionDigits:2 })}`;
+    const itemEl = () => M.itemAcc + (M.itemStart ? now() - M.itemStart : 0);
+    const talkMs = i => M.spk[i].ms + (M.talking === i && M.talkStart ? now() - M.talkStart : 0);
+    function stopClocks(){ // fold running clocks into their totals
+      const t = now();
+      if (M.run.start){ M.run.acc += t - M.run.start; M.run.start = null; }
+      if (M.itemStart){ M.itemAcc += t - M.itemStart; M.itemStart = null; }
+      if (M.talking != null && M.talkStart){ M.spk[M.talking].ms += t - M.talkStart; M.talkStart = null; }
+    }
+    function startClocks(){ const t = now(); M.run.start = t; if (M.agenda[M.cur_i]) M.itemStart = t; if (M.talking != null) M.talkStart = t; }
+    function toggle(){ if (running()) stopClocks(); else { kit.tone(0, .01, 'sine', 0); startClocks(); } save(); draw(); }
+    function next(){
+      if (!M.agenda[M.cur_i]) return;
+      const t = now(); M.agenda[M.cur_i].used = itemEl(); M.itemAcc = 0; M.itemStart = running() ? t : null; M.cur_i++; M.itemDone = false; save(); draw();
+    }
+    function reset(keepPlan = true){
+      M.run = { start:null, acc:0 }; M.cur_i = 0; M.itemAcc = 0; M.itemStart = null; M.talking = null; M.talkStart = null; M.overDone = false; M.itemDone = false;
+      M.agenda.forEach(a => { a.used = 0; }); M.spk.forEach(s => { s.ms = 0; }); save(); draw();
+    }
+    function end(){
+      if (!el()) return;
+      stopClocks(); if (M.agenda[M.cur_i]) M.agenda[M.cur_i].used = itemEl();
+      const ms = el();
+      M.hist.unshift({ t:now(), title:M.title || 'Meeting', ms, cost:Math.round(ms * perMs() * 100) / 100, cur:M.cur, people:M.people, planned:M.len,
+        top:M.spk.slice().sort((a, b) => b.ms - a.ms).slice(0, 3).map(s => `${s.name} ${Math.round(s.ms / 60000)}m`).join(', ') });
+      M.hist = M.hist.slice(0, 200); kit.chime(); reset();
+    }
+    function speak(i){
+      const t = now();
+      if (M.talking != null && M.talkStart){ M.spk[M.talking].ms += t - M.talkStart; }
+      M.talking = M.talking === i ? null : i; M.talkStart = M.talking != null && running() ? t : null; save(); drawSpk();
+    }
+    function draw(){
+      $('mtTitle').value !== M.title && document.activeElement !== $('mtTitle') && ($('mtTitle').value = M.title);
+      [['mtPeople', 'people'], ['mtHourly', 'hourly'], ['mtLen', 'len']].forEach(([i, k]) => { if (document.activeElement !== $(i)) $(i).value = M[k]; });
+      $('mtCur').value = M.cur;
+      $('mtGo').textContent = running() ? '❚❚ Pause' : el() ? '▶ Resume' : '▶ Start meeting';
+      const tot = M.agenda.reduce((t, a) => t + a.min, 0); $('mtAgTotal').textContent = `${tot} min planned`;
+      $('mtAgenda').innerHTML = M.agenda.length ? M.agenda.map((a, i) => {
+        const used = i === M.cur_i ? itemEl() : a.used, st = i < M.cur_i ? 'done' : i === M.cur_i && el() ? 'on' : '';
+        return `<li class="${st}"><span class="num">${i + 1}</span><div class="grow"><b>${esc(a.name)}</b><small>${a.min} min${used ? ` · used ${ms2(used)}` : ''}</small></div><button class="pg-x" data-ag="${i}" aria-label="Remove ${esc(a.name)}">✕</button></li>`;
+      }).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Add agenda items with their minutes. Each gets its own countdown, and a chime tells you when to move on.</li>';
+      drawSpk(); drawHist(); tick();
+    }
+    function drawSpk(){
+      const tot = M.spk.reduce((t, s, i) => t + talkMs(i), 0) || 1;
+      $('mtSpk').innerHTML = M.spk.length ? M.spk.map((s, i) => `<button data-spk="${i}" aria-pressed="${M.talking === i}"><span>${esc(s.name)}</span><small data-spt="${i}">${ms2(talkMs(i))} · ${Math.round(100 * talkMs(i) / tot)}%</small><div class="pg-bar"><span data-spb="${i}" style="width:${100 * talkMs(i) / tot}%"></span></div></button>`).join('')
+        : '<div class="pg-note">Add the people in the meeting, then tap a name when they start talking to see who dominates the airtime.</div>';
+    }
+    function drawHist(){
+      $('mtHist').innerHTML = M.hist.length ? M.hist.slice(0, 8).map(h => `<li><div class="grow"><b>${esc(h.title)}</b><small>${new Date(h.t).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${Math.round(h.ms / 60000)} min · ${h.people} people</small></div><span class="num">${esc(h.cur)} ${Number(h.cost).toFixed(2)}</span></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Ended meetings are saved here.</li>';
+      const month = new Date().toISOString().slice(0, 7), m = M.hist.filter(h => new Date(h.t).toISOString().slice(0, 7) === month);
+      $('mtHistSum').textContent = m.length ? `${m.length} this month · ${Math.round(m.reduce((t, h) => t + h.ms, 0) / 3600000 * 10) / 10} h` : '';
+    }
+    function tick(){
+      const e = el(), cost = e * perMs(), plan = M.len * 60000, over = e > plan;
+      $('mtCost').textContent = money(cost);
+      $('mtRate').textContent = `${M.people} ${M.people === 1 ? 'person' : 'people'} × ${money(M.hourly)}/h = ${money(M.people * M.hourly / 60)} per minute`;
+      $('mtElapsed').textContent = hms(e); $('mtPlanned').textContent = over ? `+${ms2(e - plan)} over` : `${M.len} min`;
+      $('mtBar').style.width = Math.min(100, 100 * e / plan) + '%'; $('mtBarWrap').classList.toggle('over', over); $('mtHero').classList.toggle('over', over);
+      if (over && running() && !M.overDone){ M.overDone = true; save(); kit.chime(); kit.buzz(); kit.notify('Meeting over time', `${M.title || 'Your meeting'} has passed ${M.len} minutes.`); }
+      const a = M.agenda[M.cur_i], show = !!a && e > 0;
+      $('mtNow').hidden = !show;
+      if (show){
+        const left = a.min * 60000 - itemEl(); $('mtNowName').textContent = `${M.cur_i + 1}. ${a.name}`; $('mtNowLeft').textContent = (left < 0 ? '+' : '') + ms2(Math.abs(left)); $('mtNow').classList.toggle('over', left < 0);
+        if (left <= 0 && running() && !M.itemDone){ M.itemDone = true; save(); kit.chime(); kit.notify('Agenda item time is up', a.name); }
+        const li = $('mtAgenda').children[M.cur_i]; if (li && li.querySelector('small')) li.querySelector('small').textContent = `${a.min} min · used ${ms2(itemEl())}`;
+      }
+      if (M.talking != null){ const tot = M.spk.reduce((t, s, i) => t + talkMs(i), 0) || 1; M.spk.forEach((s, i) => { const x = document.querySelector(`[data-spt="${i}"]`), b = document.querySelector(`[data-spb="${i}"]`); if (x) x.textContent = `${ms2(talkMs(i))} · ${Math.round(100 * talkMs(i) / tot)}%`; if (b) b.style.width = 100 * talkMs(i) / tot + '%'; }); }
+      $('mtStatus').classList.toggle('rec', running()); $('mtStatusTxt').textContent = running() ? 'In progress' : e ? 'Paused' : 'Not started';
+      viewBadge('meetings', e ? `${money(cost)} · ${ms2(e)}` : 'Cost · agenda', running());
+    }
+    $('mtGo').addEventListener('click', toggle);
+    $('mtEnd').addEventListener('click', end);
+    $('mtReset').addEventListener('click', () => { if (!el() || confirm('Reset this meeting? The time and cost so far are cleared (agenda and people are kept).')) reset(); });
+    $('mtNext').addEventListener('click', next);
+    $('mtTitle').addEventListener('input', e => { M.title = clean(e.target.value, 60); save(); });
+    [['mtPeople', 'people', 1, 500, 4], ['mtHourly', 'hourly', 0, 10000, 40], ['mtLen', 'len', 1, 600, 30]].forEach(([i, k, lo, hi, d]) => $(i).addEventListener('input', e => { M[k] = num(e.target.value, d, lo, hi); if (k === 'len') M.overDone = el() > M.len * 60000; save(); tick(); }));
+    $('mtCur').addEventListener('change', e => { M.cur = e.target.value; save(); draw(); });
+    $('mtAgForm').addEventListener('submit', e => { e.preventDefault(); const n = clean($('mtAgName').value, 60); if (!n || M.agenda.length >= 40) return; M.agenda.push({ name:n, min:num($('mtAgMin').value, 10, 1, 240), used:0 }); $('mtAgName').value = ''; save(); draw(); });
+    $('mtAgenda').addEventListener('click', e => { const b = e.target.closest('[data-ag]'); if (!b) return; const i = +b.dataset.ag; if (i === M.cur_i && el()) return; M.agenda.splice(i, 1); if (i < M.cur_i) M.cur_i--; save(); draw(); });
+    $('mtSpkForm').addEventListener('submit', e => { e.preventDefault(); const n = clean($('mtSpkName').value, 30); if (!n || M.spk.length >= 30) return; M.spk.push({ name:n, ms:0 }); $('mtSpkName').value = ''; save(); drawSpk(); });
+    $('mtSpk').addEventListener('click', e => { const b = e.target.closest('[data-spk]'); if (b) speak(+b.dataset.spk); });
+    $('mtSpk').addEventListener('contextmenu', e => { const b = e.target.closest('[data-spk]'); if (!b) return; e.preventDefault(); const i = +b.dataset.spk; if (confirm(`Remove ${M.spk[i].name}?`)){ if (M.talking === i){ M.talking = null; M.talkStart = null; } else if (M.talking > i) M.talking--; M.spk.splice(i, 1); save(); drawSpk(); } });
+    $('mtExport').addEventListener('click', () => { if (!M.hist.length) return alert('No meetings saved yet: press End & save after a meeting.'); kit.csv(`chrono-nav-meetings-${kit.dayKey()}.csv`, [['Date', 'Title', 'Minutes', 'Planned (min)', 'People', 'Cost', 'Currency', 'Top speakers'], ...M.hist.map(h => [new Date(h.t).toLocaleString(), h.title, Math.round(h.ms / 60000), h.planned, h.people, h.cost, h.cur, h.top || ''])]); });
+    kit.every(() => { if (running() || views.current === 'meetings') tick(); });
+    draw();
+    return { draw, toggle };
+  })();
+
+  /* ---------- World clock: pinned cities, working hours, meeting overlap ---------- */
+  const worldClock = (() => {
+    const KEY = 'chrononav.world.v1', { esc, clean, num, p2 } = kit;
+    const CITIES = [['Abu Dhabi','Asia/Dubai'],['Accra','Africa/Accra'],['Addis Ababa','Africa/Addis_Ababa'],['Amman','Asia/Amman'],['Amsterdam','Europe/Amsterdam'],['Ankara','Europe/Istanbul'],['Athens','Europe/Athens'],['Auckland','Pacific/Auckland'],['Baghdad','Asia/Baghdad'],['Bangkok','Asia/Bangkok'],['Barcelona','Europe/Madrid'],['Beijing','Asia/Shanghai'],['Beirut','Asia/Beirut'],['Berlin','Europe/Berlin'],['Bogotá','America/Bogota'],['Boston','America/New_York'],['Brussels','Europe/Brussels'],['Buenos Aires','America/Argentina/Buenos_Aires'],['Cairo','Africa/Cairo'],['Cape Town','Africa/Johannesburg'],['Casablanca','Africa/Casablanca'],['Chicago','America/Chicago'],['Colombo','Asia/Colombo'],['Copenhagen','Europe/Copenhagen'],['Dallas','America/Chicago'],['Delhi','Asia/Kolkata'],['Denver','America/Denver'],['Dhaka','Asia/Dhaka'],['Doha','Asia/Qatar'],['Dubai','Asia/Dubai'],['Dublin','Europe/Dublin'],['Frankfurt','Europe/Berlin'],['Hanoi','Asia/Bangkok'],['Helsinki','Europe/Helsinki'],['Hong Kong','Asia/Hong_Kong'],['Honolulu','Pacific/Honolulu'],['Houston','America/Chicago'],['Islamabad','Asia/Karachi'],['Istanbul','Europe/Istanbul'],['Jakarta','Asia/Jakarta'],['Jeddah','Asia/Riyadh'],['Johannesburg','Africa/Johannesburg'],['Kabul','Asia/Kabul'],['Karachi','Asia/Karachi'],['Kathmandu','Asia/Kathmandu'],['Kuala Lumpur','Asia/Kuala_Lumpur'],['Kuwait City','Asia/Kuwait'],['Lagos','Africa/Lagos'],['Lahore','Asia/Karachi'],['Lima','America/Lima'],['Lisbon','Europe/Lisbon'],['London','Europe/London'],['Los Angeles','America/Los_Angeles'],['Madrid','Europe/Madrid'],['Makkah','Asia/Riyadh'],['Manama','Asia/Bahrain'],['Manchester','Europe/London'],['Manila','Asia/Manila'],['Melbourne','Australia/Melbourne'],['Mexico City','America/Mexico_City'],['Miami','America/New_York'],['Milan','Europe/Rome'],['Montreal','America/Toronto'],['Moscow','Europe/Moscow'],['Mumbai','Asia/Kolkata'],['Muscat','Asia/Muscat'],['Nairobi','Africa/Nairobi'],['New York','America/New_York'],['Oslo','Europe/Oslo'],['Paris','Europe/Paris'],['Perth','Australia/Perth'],['Phoenix','America/Phoenix'],['Prague','Europe/Prague'],['Riyadh','Asia/Riyadh'],['Rome','Europe/Rome'],['San Francisco','America/Los_Angeles'],['Santiago','America/Santiago'],['São Paulo','America/Sao_Paulo'],['Seattle','America/Los_Angeles'],['Seoul','Asia/Seoul'],['Shanghai','Asia/Shanghai'],['Singapore','Asia/Singapore'],['Stockholm','Europe/Stockholm'],['Sydney','Australia/Sydney'],['Taipei','Asia/Taipei'],['Tashkent','Asia/Tashkent'],['Tehran','Asia/Tehran'],['Tel Aviv','Asia/Jerusalem'],['Tokyo','Asia/Tokyo'],['Toronto','America/Toronto'],['Vancouver','America/Vancouver'],['Vienna','Europe/Vienna'],['Warsaw','Europe/Warsaw'],['Washington DC','America/New_York'],['Zurich','Europe/Zurich']];
+    const okTz = tz => { try { new Intl.DateTimeFormat('en', { timeZone:tz }); return true; } catch (e) { return false; } };
+    const HOME = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const L = load(KEY);
+    const W = { list:Array.isArray(L.list) ? L.list.filter(c => c && okTz(c.tz)).slice(0, 24).map(c => ({ id:String(c.id || kit.id()), city:clean(c.city, 40), tz:c.tz, label:clean(c.label, 30) })) : null, from:num(L.from, 9, 0, 23), to:num(L.to, 17, 1, 24), pick:null };
+    if (!W.list) W.list = [['Dubai','Asia/Dubai'],['London','Europe/London'],['New York','America/New_York'],['Singapore','Asia/Singapore']].filter(([, tz]) => tz !== HOME).map(([city, tz]) => ({ id:kit.id(), city, tz, label:'' }));
+    const save = () => store(KEY, { list:W.list, from:W.from, to:W.to });
+    $('wcList').innerHTML = CITIES.map(([c]) => `<option value="${esc(c)}">`).join('');
+    const hrs = h => `${p2(h % 24)}:00`;
+    $('wcFrom').innerHTML = Array.from({ length:24 }, (_, h) => `<option value="${h}">${hrs(h)}</option>`).join('');
+    $('wcTo').innerHTML = Array.from({ length:24 }, (_, h) => `<option value="${h + 1}">${hrs(h + 1)}</option>`).join('');
+    // time-zone maths with Intl (handles daylight saving)
+    const fmtCache = {};
+    const parts = (tz, t) => { const f = fmtCache[tz] || (fmtCache[tz] = new Intl.DateTimeFormat('en-GB', { timeZone:tz, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', weekday:'short' }));
+      const o = {}; f.formatToParts(new Date(t)).forEach(p => { o[p.type] = p.value; }); return o; };
+    const offMin = (tz, t) => { const o = parts(tz, t); return Math.round((Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second) - Math.floor(t / 1000) * 1000) / 60000); };
+    const localHour = (tz, t) => { const o = parts(tz, t); return (+o.hour % 24) + (+o.minute) / 60; };
+    const inWork = h => W.from < W.to ? h >= W.from && h < W.to : h >= W.from || h < W.to;
+    const shift = () => +$('wcShift').value * 3600000;
+    const at = () => Date.now() + shift();
+    const diffTxt = m => { if (!m) return 'same time'; const a = Math.abs(m), s = `${Math.floor(a / 60)}${a % 60 ? ':' + p2(a % 60) : ''} h`; return m > 0 ? `${s} ahead` : `${s} behind`; };
+    const tzName = tz => { try { return new Intl.DateTimeFormat('en', { timeZone:tz, timeZoneName:'short' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName').value; } catch (e) { return ''; } };
+    function status(h){ if (inWork(h)) return ['work', 'Working hours']; if (h >= 22 || h < 6) return ['sleep', 'Night']; return ['edge', 'Off hours']; }
+    function card(c, t, home){
+      const o = parts(c.tz, t), h = localHour(c.tz, t), [cls, lbl] = status(h), d = offMin(c.tz, t) - offMin(HOME, t);
+      const mo = parts(HOME, t), dk = x => `${x.year}-${x.month}-${x.day}`, dayTxt = dk(o) === dk(mo) ? 'Today' : dk(o) > dk(mo) ? 'Tomorrow' : 'Yesterday';
+      const cells = Array.from({ length:24 }, (_, i) => { const hh = (i + 24) % 24; return `<i class="${inWork(hh) ? 'w' : hh >= 22 || hh < 6 ? 'n' : ''}"></i>`; }).join('');
+      return `<article class="wc-card ${home ? 'home' : ''} ${cls === 'sleep' ? 'night' : ''}">
+        ${home ? '' : `<button class="pg-x" data-del="${esc(c.id)}" aria-label="Remove ${esc(c.city)}">✕</button>`}
+        <div class="wc-top"><div style="min-width:0"><b>${esc(c.label || c.city)}</b><small>${esc(c.label ? c.city : home ? 'Your location' : tzName(c.tz))} · ${dayTxt}, ${o.weekday}</small></div><span class="wc-st ${cls}">${lbl}</span></div>
+        <div class="wc-time">${o.hour}:${o.minute}<span>${home ? tzName(c.tz) : ''}</span></div>
+        <div class="wc-meta"><span>${home ? 'You' : diffTxt(d)}</span><span>UTC${offMin(c.tz, t) >= 0 ? '+' : '−'}${Math.floor(Math.abs(offMin(c.tz, t)) / 60)}${Math.abs(offMin(c.tz, t)) % 60 ? ':' + p2(Math.abs(offMin(c.tz, t)) % 60) : ''}</span></div>
+        <div class="wc-day" title="Their day: green = working hours">${cells}<em style="left:calc(${(h / 24) * 100}% - 1px)"></em></div>
+      </article>`;
+    }
+    function draw(){
+      $('wcFrom').value = W.from; $('wcTo').value = W.to;
+      const t = at();
+      $('wcCards').innerHTML = card({ city:HOME.split('/').pop().replace(/_/g, ' '), tz:HOME, label:'' }, t, true) + W.list.map(c => card(c, t, false)).join('');
+      $('wcShowing').textContent = shift() ? `${new Date(t).toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' })} (${shift() > 0 ? '+' : '−'}${Math.abs(+$('wcShift').value)} h)` : 'Now';
+      $('wcHere').textContent = `${HOME} · ${tzName(HOME)}`;
+      grid(); viewBadge('world', W.list.length ? W.list.slice(0, 2).map(c => `${(c.label || c.city).split(' ')[0]} ${parts(c.tz, Date.now()).hour}:${parts(c.tz, Date.now()).minute}`).join(' · ') : 'Cities · overlap');
+    }
+    function grid(){
+      const base = new Date(); base.setHours(0, 0, 0, 0); const all = [HOME, ...W.list.map(c => c.tz)];
+      const counts = Array.from({ length:24 }, (_, h) => all.filter(tz => inWork(localHour(tz, base.getTime() + h * 3600000 + 30 * 60000))).length);
+      const max = Math.max(...counts);
+      $('wcGrid').innerHTML = counts.map((n, h) => `<button data-h="${h}" class="${n === all.length && n > 1 ? 'best' : ''}" aria-pressed="${W.pick === h}" title="${hrs(h)}: ${n} of ${all.length} cities in working hours"><span style="height:${(n / all.length) * 100}%"></span><em>${p2(h)}</em></button>`).join('');
+      const best = counts.map((n, h) => [n, h]).filter(([n]) => n === max);
+      $('wcBestTxt').textContent = all.length < 2 ? '' : max === all.length ? `Everyone: ${hrs(best[0][1])}–${hrs(best[best.length - 1][1] + 1)}` : `Best: ${max} of ${all.length} at ${hrs(best[0][1])}`;
+      if (W.pick != null){
+        const t = base.getTime() + W.pick * 3600000;
+        $('wcPick').innerHTML = `<b>${hrs(W.pick)} your time</b> = ` + W.list.map(c => { const o = parts(c.tz, t); return `${esc(c.label || c.city)} <b>${o.hour}:${o.minute}</b>${inWork(localHour(c.tz, t)) ? ' ✓' : ''}`; }).join(' · ');
+      }
+    }
+    $('wcForm').addEventListener('submit', e => {
+      e.preventDefault(); const q = $('wcCity').value.trim().toLowerCase();
+      const hit = CITIES.find(([c]) => c.toLowerCase() === q) || CITIES.find(([c]) => c.toLowerCase().startsWith(q));
+      $('wcErr').hidden = !!hit; if (!hit || !okTz(hit[1]) || W.list.length >= 24) return;
+      W.list.push({ id:kit.id(), city:hit[0], tz:hit[1], label:clean($('wcLabel').value, 30) }); $('wcCity').value = ''; $('wcLabel').value = ''; save(); draw();
+    });
+    $('wcCards').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; W.list = W.list.filter(c => c.id !== b.dataset.del); save(); draw(); });
+    $('wcGrid').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; W.pick = W.pick === +b.dataset.h ? null : +b.dataset.h; if (W.pick == null) $('wcPick').innerHTML = 'Tap an hour to see it in every city.'; grid(); });
+    $('wcFrom').addEventListener('change', e => { W.from = +e.target.value; save(); draw(); });
+    $('wcTo').addEventListener('change', e => { W.to = +e.target.value; save(); draw(); });
+    $('wcShift').addEventListener('input', draw);
+    $('wcNow').addEventListener('click', () => { $('wcShift').value = 0; draw(); });
+    let lastMin = -1;
+    kit.every(() => { const m = Math.floor(Date.now() / 60000); if (m !== lastMin){ lastMin = m; draw(); } });
+    draw();
+    return { draw };
   })();
 
   /* ---------- Salah: prayer times and Adhan ---------- */

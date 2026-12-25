@@ -13,7 +13,7 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into horizontal tabs across the top: **Live Nav** (the clock, timer and live readouts), **Salah**, **Tracker**, **Sports**, **Team** and **Download**. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings), **Faith** (Salah), **Life** (Sports), **Clocks** (World Clock) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
@@ -29,6 +29,24 @@ The **Sports** tab (`#sports`, key `4`) has four modes:
 - **Match** clock with a scoreboard: team names, scores, periods, count up or down, and presets for football, basketball, hockey, futsal, T20 cricket and kabaddi.
 
 Beeps count down the last three seconds of every phase, a buzzer sounds at the end, phones vibrate, and the screen stays awake while a timer runs. Timers keep running if you switch tabs or reload the page. Keys: `Space` start / pause, `L` lap or next, `R` reset.
+
+## Meetings: live meeting cost
+
+The **Meetings** page (`#meetings`, in Work) shows what a meeting is costing as it runs: people in the room × average hourly rate, with currencies including $, €, £, Rs, ₹, AED and SAR. It also has:
+
+- A planned length, with a chime and a red display when the meeting runs over.
+- An agenda with minutes per item, a countdown for the current item, a chime when it's time to move on, and **Next item**.
+- Speaking time: tap whoever is talking to see each person's minutes and share of the airtime.
+- **End & save** keeps a history of meetings (length, cost, top speakers) with CSV export.
+
+## World Clock
+
+The **World Clock** page (`#world`, in Clocks) pins cities or colleagues, with:
+
+- Local time, day, difference from you and UTC offset for each, with daylight saving handled automatically.
+- Working hours, off hours or night status, plus a 24-hour bar of their day.
+- A time slider to see any moment up to 24 hours ahead or back in every city.
+- **Best time to meet**: for each of your hours, how many cities are in working hours (green = everyone). Tap an hour to see it everywhere.
 
 ## Team: employee performance timer
 

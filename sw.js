@@ -1,5 +1,5 @@
 // Chrono·Nav service worker: works offline after the first visit.
-const CACHE = 'chrono-nav-v12';
+const CACHE = 'chrono-nav-v13';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
