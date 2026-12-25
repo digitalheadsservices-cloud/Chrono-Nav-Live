@@ -1,4 +1,4 @@
-c0275143508a5b3938e1c1314ab8bad94d2929d01fa08fb8aff9ba2580d3bf1b  Chrono-Nav-windows-x64-Setup.exe
+a6c1fa29f2a4920001bb0d8311544cc70398a5a136105fd8e3e43f6eecdf1911  Chrono-Nav-windows-x64-Setup.zip
 a2e4626cdeb600e1b0b081a74550ac0327d472dfeb80ea3adfaaa0bc66b37247  Chrono-Nav-windows-x64-portable.zip
 4fcdb580493b2e0beb0e057e01b958f0756b338a60baf2589d32e4753c96f927  Chrono-Nav-mac-apple-silicon.zip
 be210cea3ae1bb68f0f09fddf04d371182e73567c5313afd36a3c25f85df3177  Chrono-Nav-mac-intel.zip
