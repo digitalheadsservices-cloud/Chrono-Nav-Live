@@ -859,6 +859,8 @@
   .fo-ring .pg-big{ font-size:clamp(2.6rem, 7vw, 3.8rem); }
   .fo-ring small{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); max-width:80%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .fo-ctrl{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; width:100%; max-width:460px; }
+  .fo-ctrl > *{ min-width:0; }
+  @media (max-width:420px){ .fo-ctrl{ grid-template-columns:1fr 1fr; } .fo-ctrl > :first-child{ grid-column:1/-1; } }
   .fo-task{ width:100%; max-width:460px; }
   .fo-heat{ display:grid; grid-template-rows:repeat(7, 1fr); grid-auto-flow:column; grid-auto-columns:1fr; gap:3px; }
   .fo-heat i{ aspect-ratio:1; background:rgba(255,255,255,.05); border-radius:2px; }
@@ -866,7 +868,7 @@
   .fo-heat i.today{ outline:1px solid var(--text); }
   /* Habits */
   .habits{ --ac:#7dffa8; --ac-rgb:125,255,168; }
-  .hb-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:12px; }
+  .hb-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px,100%),1fr)); gap:12px; }
   .hb-card{ border:1px solid var(--line); background:var(--panel); padding:14px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; }
   .hb-card.done{ border-color:rgba(var(--ac-rgb),.5); box-shadow:0 0 20px -10px rgba(var(--ac-rgb),.8); }
   .hb-card.rest{ opacity:.55; }
@@ -903,6 +905,94 @@
   .al-ring .row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
   @keyframes alpulse{ to{ box-shadow:0 0 90px -5px rgba(255,93,108,.95); } }
   @media (prefers-reduced-motion: reduce){ .al-ring .box{ animation:none; } }
+  /* Ramadan */
+  .ramadan{ --ac:#ffc857; --ac-rgb:255,200,87; }
+  .rm-hero{ border:1px solid var(--line); background:radial-gradient(120% 140% at 85% 0%, rgba(var(--ac-rgb),.14), transparent 55%), var(--panel); padding:24px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; }
+  .rm-hero small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .rm-hero .pg-big{ font-size:clamp(2.6rem, 6vw, 4.4rem); margin:8px 0; color:var(--ac); }
+  .rm-pair{ display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:center; }
+  .rm-pair div{ border:1px solid var(--line-2); padding:10px 16px; background:rgba(0,0,0,.25); }
+  .rm-pair b{ display:block; font-family:'Orbitron', sans-serif; font-size:1.4rem; margin-top:4px; }
+  .rm-moon{ font-size:3.2rem; filter:drop-shadow(0 0 14px rgba(var(--ac-rgb),.6)); }
+  .rm-table{ width:100%; border-collapse:collapse; font-size:.84rem; }
+  .rm-table th{ font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:400; text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#0a1119; }
+  .rm-table td{ padding:7px 8px; border-bottom:1px solid var(--line); font-family:'Share Tech Mono', monospace; }
+  .rm-table tr.today td{ background:rgba(var(--ac-rgb),.1); color:var(--ac); }
+  .rm-table tr.odd27 td:first-child::after{ content:" ✦"; color:var(--ac); }
+  .rm-scroll{ max-height:420px; overflow:auto; }
+  .rm-fasts{ display:grid; grid-template-columns:repeat(10, minmax(0,1fr)); gap:5px; }
+  .rm-fasts button{ aspect-ratio:1; border:1px solid var(--line-2); background:rgba(0,0,0,.3); color:var(--muted); font-family:'Share Tech Mono', monospace; font-size:.72rem; cursor:pointer; }
+  .rm-fasts button.y{ background:rgba(var(--ac-rgb),.75); color:#1a1305; border-color:var(--ac); }
+  .rm-fasts button.n{ background:rgba(255,93,108,.18); color:#ff8a90; border-color:rgba(255,93,108,.5); }
+  .rm-fasts button.today{ outline:2px solid var(--text); outline-offset:1px; }
+  .rm-dua{ text-align:center; }
+  .rm-dua [lang=ar]{ font-size:1.45rem; line-height:2; direction:rtl; color:#f3ead2; font-family:'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif; }
+  .rm-dua i{ display:block; color:var(--muted); font-size:.82rem; margin-top:6px; }
+  /* Qibla & Hijri */
+  .qibla{ --ac:#4fe3a0; --ac-rgb:79,227,160; }
+  .qb-compass{ border:1px solid var(--line); background:var(--panel); padding:22px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .qb-dial{ position:relative; width:min(320px, 78vw); aspect-ratio:1; }
+  .qb-dial svg{ width:100%; height:100%; }
+  .qb-dial #qbRose{ transition:transform .25s ease-out; transform-origin:50% 50%; }
+  .qb-dial.aligned{ filter:drop-shadow(0 0 22px rgba(var(--ac-rgb),.8)); }
+  .qb-read{ text-align:center; }
+  .qb-read .pg-big{ font-size:2.6rem; color:var(--ac); }
+  .qb-read small{ display:block; font-family:'Share Tech Mono', monospace; color:var(--muted); font-size:.78rem; margin-top:4px; }
+  .qb-cal{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+  .qb-cal .h{ font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:center; padding:4px 0; }
+  .qb-cal .d{ border:1px solid var(--line); background:rgba(0,0,0,.22); padding:6px; min-height:54px; display:flex; flex-direction:column; justify-content:space-between; }
+  .qb-cal .d b{ font-family:'Orbitron', sans-serif; font-size:1rem; }
+  .qb-cal .d small{ font-family:'Share Tech Mono', monospace; font-size:.62rem; color:var(--muted); }
+  .qb-cal .d.today{ border-color:var(--ac); box-shadow:inset 0 0 0 1px var(--ac); }
+  .qb-cal .d.fri b{ color:var(--ac); }
+  .qb-cal .d.white{ background:rgba(255,255,255,.06); }
+  .qb-cal .d.ev{ background:rgba(var(--ac-rgb),.12); }
+  .qb-cal .d em{ font-style:normal; font-size:.58rem; color:var(--ac); line-height:1.2; }
+  @media (max-width:700px){ .rm-hero{ grid-template-columns:1fr; } .rm-fasts{ grid-template-columns:repeat(6, minmax(0,1fr)); } .qb-cal .d{ min-height:44px; padding:4px; } .qb-cal .d em{ display:none; } }
+  /* Countdowns */
+  .countdowns{ --ac:#ffb547; --ac-rgb:255,181,71; }
+  .cd-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px; }
+  .cd-card{ position:relative; border:1px solid var(--line); padding:18px 18px 14px; background:radial-gradient(130% 120% at 100% 0%, rgba(var(--cc-rgb,255,181,71),.18), transparent 60%), var(--panel); overflow:hidden; display:flex; flex-direction:column; gap:6px; min-height:170px; }
+  .cd-card .ic{ font-size:1.6rem; }
+  .cd-card b.t{ font-size:1.05rem; }
+  .cd-card .when{ font-family:'Share Tech Mono', monospace; font-size:.72rem; color:var(--muted); letter-spacing:.06em; }
+  .cd-card .big{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:1.55rem; color:rgb(var(--cc-rgb,255,181,71)); text-shadow:0 0 16px rgba(var(--cc-rgb,255,181,71),.45); font-variant-numeric:tabular-nums; margin-top:auto; }
+  .cd-card .big small{ font-size:.55rem; letter-spacing:.14em; color:var(--muted); text-shadow:none; margin:0 6px 0 2px; }
+  .cd-card .pg-bar{ margin-top:4px; }
+  .cd-card .acts{ position:absolute; top:10px; right:10px; display:flex; gap:4px; opacity:.55; }
+  .cd-card:hover .acts, .cd-card:focus-within .acts{ opacity:1; }
+  .cd-card.past .big{ color:var(--muted); text-shadow:none; }
+  .cd-card.today{ border-color:rgb(var(--cc-rgb,255,181,71)); box-shadow:0 0 0 1px rgb(var(--cc-rgb,255,181,71)) inset; }
+  .cd-colors{ display:flex; gap:6px; }
+  .cd-colors label{ cursor:pointer; position:relative; }
+  .cd-colors input{ position:absolute; inset:0; width:100% !important; height:100% !important; min-width:0; padding:0; margin:0; opacity:0; }
+  .cd-colors span{ display:block; width:24px; height:24px; border:2px solid transparent; }
+  .cd-colors input:checked + span{ border-color:var(--text); }
+  .cd-colors input:focus-visible + span{ outline:2px solid var(--ac); }
+  /* Sleep */
+  .sleep{ --ac:#9d8cff; --ac-rgb:157,140,255; }
+  .sp-mode{ display:flex; gap:6px; margin-bottom:12px; }
+  .sp-times{ display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:8px; }
+  .sp-times button{ border:1px solid var(--line-2); background:rgba(0,0,0,.25); color:var(--text); padding:12px 8px; text-align:center; cursor:pointer; font:inherit; }
+  .sp-times button b{ display:block; font-family:'Orbitron', sans-serif; font-size:1.25rem; }
+  .sp-times button small{ font-family:'Share Tech Mono', monospace; font-size:.66rem; color:var(--muted); }
+  .sp-times button.best{ border-color:var(--ac); background:rgba(var(--ac-rgb),.12); }
+  .sp-times button.best small{ color:var(--ac); }
+  .sp-wind{ text-align:center; }
+  .sp-wind .pg-big{ font-size:3rem; color:var(--ac); margin:6px 0; }
+  .sp-breath{ width:110px; height:110px; margin:10px auto; border-radius:50%; border:2px solid var(--ac); background:radial-gradient(circle, rgba(var(--ac-rgb),.35), transparent 70%); transform:scale(.6); }
+  .sp-breath.on{ animation:spbreath 19s ease-in-out infinite; }
+  @keyframes spbreath{ 0%{ transform:scale(.6) } 21%{ transform:scale(1) } 58%{ transform:scale(1) } 100%{ transform:scale(.6) } }
+  .sp-chart{ display:flex; align-items:flex-end; gap:6px; height:130px; padding-top:8px; }
+  .sp-chart div{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:4px; }
+  .sp-chart i{ display:block; width:100%; background:linear-gradient(180deg, rgba(var(--ac-rgb),.9), rgba(var(--ac-rgb),.35)); min-height:2px; }
+  .sp-chart i.low{ background:linear-gradient(180deg, rgba(255,93,108,.85), rgba(255,93,108,.3)); }
+  .sp-chart small{ font-family:'Share Tech Mono', monospace; font-size:.6rem; color:var(--muted); }
+  .sp-chart em{ font-style:normal; font-family:'Share Tech Mono', monospace; font-size:.62rem; color:var(--text); }
+  .sp-stars{ display:flex; gap:2px; }
+  .sp-stars button{ background:none; border:0; color:var(--muted); font-size:1.3rem; cursor:pointer; padding:2px; }
+  .sp-stars button[aria-pressed=true]{ color:#ffd76b; }
+  @media (prefers-reduced-motion:reduce){ .sp-breath.on{ animation:none; transform:scale(.85); } }
 </style>
 </head>
 <body>
@@ -1415,6 +1505,123 @@
         </aside>
       </div>
       <div class="al-ring" id="alRing" role="alertdialog" aria-modal="true" aria-labelledby="alRingLabel" hidden><div class="box"><small class="pg-note">⏰ Alarm</small><div class="pg-big" id="alRingTime">07:00</div><div id="alRingLabel" style="font-size:1.2rem;font-weight:600">Alarm</div><div class="row"><button class="pg-btn ghost" id="alSnooze">Snooze 5 min</button><button class="pg-btn" id="alStopRing">Stop</button></div></div></div>
+    </section>
+
+    <section class="pg ramadan" id="ramadan" role="tabpanel" aria-labelledby="vt-ramadan" hidden>
+      <div class="pg-head"><h2>// Ramadan <b>· Suhoor &amp; iftar</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="rmHijri">—</span></span></div>
+      <div id="rmNoLoc" class="pg-empty" hidden>Set your location on the <b>Salah</b> page first (Go live, or choose your city). Suhoor and iftar times come from the same prayer-time settings. <br><button class="pg-btn" id="rmGoSalah" style="margin-top:12px">Open Salah</button></div>
+      <div id="rmBody">
+        <div class="rm-hero" style="margin-bottom:16px">
+          <div><small id="rmNextLbl">Iftar in</small><div class="pg-big" id="rmCount">--:--:--</div><div class="pg-note" id="rmSub">—</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px"><div class="rm-moon" id="rmMoon" aria-hidden="true">🌙</div>
+            <div class="rm-pair"><div><small>Suhoor ends</small><b id="rmSuhoor">--:--</b></div><div><small>Iftar</small><b id="rmIftar">--:--</b></div></div></div>
+        </div>
+        <div class="pg-grid">
+          <div class="pg-col">
+            <div class="pg-box"><h3><span id="rmTableTitle">Timetable</span><b id="rmPlace"></b></h3><div class="rm-scroll"><table class="rm-table" id="rmTable"></table></div>
+              <div class="pg-row" style="margin-top:10px"><button class="pg-btn ghost" id="rmCsv">⤓ Timetable CSV</button><button class="pg-btn ghost" id="rmPrint">Print timetable</button></div></div>
+          </div>
+          <aside class="pg-col">
+            <div class="pg-box"><h3><span>My fasts</span><b id="rmFastSum"></b></h3><div class="rm-fasts" id="rmFasts"></div><p class="pg-note" style="margin-top:8px">Tap once = fasted, twice = missed (to make up), three times = clear.</p></div>
+            <div class="pg-box"><h3><span>Alerts &amp; settings</span></h3>
+              <div class="pg-form">
+                <label>Stop eating before Fajr (min)<input id="rmImsak" type="number" min="0" max="30" value="10" inputmode="numeric"></label>
+                <label>Alerts<select id="rmAlerts"><option value="on">Chime at suhoor end &amp; iftar</option><option value="off">Off</option></select></label>
+              </div>
+              <p class="pg-note" style="margin-top:10px">Suhoor ends at Fajr; iftar is at Maghrib, using the Salah page's location and calculation method. Ramadan dates follow the Umm al-Qura calendar and may differ by a day with local moon sighting.</p></div>
+            <div class="pg-box rm-dua"><h3><span>Dua at iftar</span></h3><div lang="ar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</div><i>Dhahaba al-ẓama’u wabtallatil-‘urūqu wa thabatal-ajru in shā’ Allāh</i><p class="pg-note" style="margin-top:6px">“The thirst is gone, the veins are moistened, and the reward is certain, if Allah wills.” (Abu Dawud)</p></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="pg qibla" id="qibla" role="tabpanel" aria-labelledby="vt-qibla" hidden>
+      <div class="pg-head"><h2>// Qibla &amp; Hijri <b>· Compass &amp; Islamic calendar</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="qbPlace">—</span></span></div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="qb-compass">
+            <div class="qb-dial" id="qbDial"><svg viewBox="0 0 200 200" aria-hidden="true">
+              <g id="qbRose"><circle cx="100" cy="100" r="92" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+                <g id="qbTicks"></g>
+                <text x="100" y="26" text-anchor="middle" fill="#ff5d6c" font-family="Orbitron" font-size="13" font-weight="700">N</text><text x="178" y="105" text-anchor="middle" fill="#9fb3c8" font-family="Orbitron" font-size="11">E</text><text x="100" y="186" text-anchor="middle" fill="#9fb3c8" font-family="Orbitron" font-size="11">S</text><text x="22" y="105" text-anchor="middle" fill="#9fb3c8" font-family="Orbitron" font-size="11">W</text>
+                <g id="qbArrow"><line x1="100" y1="100" x2="100" y2="34" stroke="var(--ac)" stroke-width="4" stroke-linecap="round"/><path d="M100 22 L108 38 L92 38 Z" fill="var(--ac)"/><rect x="93" y="12" width="14" height="10" rx="1" fill="#111" stroke="var(--ac)" stroke-width="1.4"/></g>
+              </g>
+              <path d="M100 4 L106 16 L94 16 Z" fill="#eaf6ff"/><circle cx="100" cy="100" r="6" fill="var(--ac)"/></svg></div>
+            <div class="qb-read"><div class="pg-big" id="qbDeg">—°</div><small id="qbHint">Set your location on the Salah page</small></div>
+            <button class="pg-btn ghost" id="qbEnable">🧭 Use phone compass</button>
+          </div>
+          <div class="pg-box"><h3><span>Upcoming Islamic dates</span><b>Umm al-Qura</b></h3><ul class="pg-list" id="qbEvents"></ul></div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box"><h3><span id="qbMonth">Hijri month</span><span class="pg-row" style="flex:none;gap:4px"><button class="pg-mini" id="qbPrev" aria-label="Previous month">◀</button><button class="pg-mini" id="qbNow">Today</button><button class="pg-mini" id="qbNext" aria-label="Next month">▶</button></span></h3><div class="qb-cal" id="qbCal"></div>
+            <p class="pg-note" style="margin-top:8px"><b style="color:var(--ac)">Green numbers</b> = Fridays · shaded = the White Days (13–15) · highlighted = special dates.</p></div>
+          <div class="pg-box"><h3><span>Date converter</span></h3><div class="pg-form"><label class="full">Gregorian date<input type="date" id="qbConv"></label></div><div class="pg-big" id="qbConvOut" style="font-size:1.1rem;margin-top:10px;color:var(--ac)">—</div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pg sleep" id="sleep" role="tabpanel" aria-labelledby="vt-sleep" hidden>
+      <div class="pg-head"><h2>// Sleep <b>· Cycles &amp; bedtime</b></h2><span class="pg-status" id="spStatus"><i></i><span id="spStatusTxt">—</span></span></div>
+      <div class="pg-kpis">
+        <div class="pg-kpi"><small>Last night</small><b id="spLast">—</b></div>
+        <div class="pg-kpi"><small>7-night average</small><b id="spAvg">—</b></div>
+        <div class="pg-kpi"><small>Sleep debt (7 nights)</small><b id="spDebt">—</b></div>
+        <div class="pg-kpi"><small>Tonight's bedtime</small><b id="spBed">—</b></div>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="pg-box"><h3><span>Sleep-cycle calculator</span><b>90-minute cycles</b></h3>
+            <div class="sp-mode pg-chips" id="spMode"><button class="pg-chip" data-m="wake" aria-pressed="true">I want to wake up at…</button><button class="pg-chip" data-m="bed" aria-pressed="false">I'm going to bed at…</button><button class="pg-chip" data-m="now" aria-pressed="false">Sleep now</button></div>
+            <div class="pg-form"><label id="spAtLbl">Wake-up time<input type="time" id="spAt" value="06:30"></label><label>Time to fall asleep (min)<input type="number" id="spFall" min="0" max="60" value="15" inputmode="numeric"></label></div>
+            <p class="pg-note" id="spCalcTxt" style="margin:12px 0 8px">—</p>
+            <div class="sp-times" id="spTimes"></div>
+            <p class="pg-note" style="margin-top:10px">Waking at the end of a cycle, not in the middle, helps you feel less groggy. Most adults need 5–6 cycles (7½–9 h). Tap a time to set it as an alarm.</p>
+          </div>
+          <div class="pg-box"><h3><span>Sleep log</span><b id="spLogTxt"></b></h3>
+            <div class="sp-chart" id="spChart" aria-label="Hours slept, last 14 nights"></div>
+            <div class="pg-form" style="margin-top:14px">
+              <label>Went to bed<input type="time" id="spIn" value="23:00"></label><label>Woke up<input type="time" id="spOut" value="06:30"></label>
+              <label>Night of<input type="date" id="spDate"></label>
+              <label>Quality<span class="sp-stars" id="spQ"></span></label>
+              <div class="pg-row full"><button class="pg-btn" id="spSave">Save night</button><button class="pg-btn ghost" id="spCsv">⤓ CSV</button></div>
+            </div>
+          </div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box sp-wind"><h3><span>Wind-down</span><b id="spWindTag">4-7-8 breathing</b></h3>
+            <div class="sp-breath" id="spBreath" aria-hidden="true"></div>
+            <div id="spBreathTxt" class="pg-note">Breathe in 4 s · hold 7 s · out 8 s</div>
+            <div class="pg-big" id="spWind">15:00</div>
+            <div class="pg-chips" id="spWindLen" style="justify-content:center"></div>
+            <div class="pg-row" style="justify-content:center;margin-top:10px"><button class="pg-btn" id="spWindGo">▶ Start wind-down</button></div>
+            <p class="pg-note" style="margin-top:10px">Screens dim to a calm screen; a soft chime ends it. Good time to put the phone down.</p>
+          </div>
+          <div class="pg-box"><h3><span>Goals</span></h3>
+            <div class="pg-form"><label>Sleep goal (hours)<input type="number" id="spGoal" min="4" max="12" step=".5" value="8" inputmode="decimal"></label><label>Usual wake-up<input type="time" id="spWake" value="06:30"></label>
+              <label class="full">Bedtime reminder<select id="spRemind"><option value="0">Off</option><option value="15">15 min before bedtime</option><option value="30">30 min before bedtime</option><option value="60">1 hour before bedtime</option></select></label></div>
+            <p class="pg-note" id="spGoalTxt" style="margin-top:10px">—</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="pg countdowns" id="countdowns" role="tabpanel" aria-labelledby="vt-countdowns" hidden>
+      <div class="pg-head"><h2>// Countdowns <b>· Events &amp; deadlines</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="cdNextTxt">—</span></span></div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="cd-grid" id="cdGrid"></div>
+          <div class="pg-row"><button class="pg-mini" id="cdPast" aria-pressed="false">Show past events</button></div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box"><h3><span id="cdFormTitle">New countdown</span></h3>
+            <form class="pg-form" id="cdForm">
+              <label class="full">Event<input id="cdName" maxlength="50" placeholder="e.g. Product launch" required></label>
+              <label>Date<input type="date" id="cdDate" required></label><label>Time<input type="time" id="cdTime" value="09:00"></label>
+              <label>Icon<select id="cdIcon"></select></label><label>Repeat<select id="cdRep"><option value="">No</option><option value="y">Every year</option></select></label>
+              <label class="full">Colour<span class="cd-colors" id="cdColors"></span></label>
+              <div class="pg-row full"><button class="pg-btn" id="cdSave">Add countdown</button><button type="button" class="pg-btn ghost" id="cdCancel" hidden>Cancel</button></div>
+            </form></div>
+          <div class="pg-box"><h3><span>Quick add</span></h3><div class="pg-chips" id="cdPresets"></div><p class="pg-note" style="margin-top:8px">Islamic dates use the Umm al-Qura calendar and may move a day with local moon sighting.</p></div>
+        </aside>
+      </div>
     </section>
 
     <section class="pg meet" id="meetings" role="tabpanel" aria-labelledby="vt-meetings" hidden>
@@ -2486,7 +2693,14 @@
     }
     const ticks = new Set();
     setInterval(() => { for (const f of ticks) { try { f(); } catch (e) { console.error(e); } } }, 1000);
-    return { pages:{}, p2, esc, clean, num, dayKey, hms, ms2, hm, id, tone, chime, alarm, buzz, notify, askNotify, csv, every:f => ticks.add(f) };
+    function print(title, html){
+      const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+      document.body.appendChild(f);
+      const css = 'body{margin:0;padding:28px;font-family:Inter,system-ui,sans-serif;color:#141a22;font-size:12px}h2{margin:0 0 4px;font-size:20px}table{width:100%;border-collapse:collapse;margin:12px 0}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#667085;border-bottom:2px solid #141a22;padding:6px}td{padding:5px 6px;border-bottom:1px solid #e4e7ec}';
+      const d = f.contentDocument; d.open(); d.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}</style></head><body>${html}</body></html>`); d.close();
+      setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } finally { setTimeout(() => f.remove(), 2000); } }, 150);
+    }
+    return { pages:{}, p2, esc, clean, num, dayKey, hms, ms2, hm, id, tone, chime, alarm, buzz, notify, askNotify, csv, print, every:f => ticks.add(f) };
   })();
 
   /* ---------- Meetings: live cost, agenda and speaking time ---------- */
@@ -2915,7 +3129,7 @@
     }
     const prevGeo = window.onGeo; window.onGeo = () => { if (prevGeo) prevGeo(); render(true); };
     render(true);
-    return { tick, render };
+    return { tick, render, where, timesFor, methodName:w => METHODS[methodFor(w)] };
   })();
 
   /* ---------- Time tracker ---------- */
@@ -3649,7 +3863,311 @@
     kit.every(() => { check(); if (Date.now() - lastDraw > (views.current === 'alarms' ? 5000 : 30000)){ lastDraw = Date.now(); draw(); } });
     kit.pages.alarms = () => { lastDraw = Date.now(); draw(); };
     draw();
-    return { draw, ringing:() => !!A.ringing };
+    function add(v){ // used by other pages (e.g. Sleep)
+      if (!okT(v.time) || A.list.length >= 50) return false;
+      const dup = A.list.find(a => a.time === v.time && a.label === v.label); kit.askNotify();
+      if (dup){ dup.on = true; dup.days = []; dup.last = ''; } else A.list.push({ id:kit.id(), time:v.time, label:clean(v.label, 40), days:[], sound:v.sound || 'beep', on:true, last:'', snooze:0 });
+      save(); draw(); return true;
+    }
+    return { draw, add, ringing:() => !!A.ringing };
+  })();
+
+  /* ---------- Hijri calendar helper (Umm al-Qura via Intl) ---------- */
+  const hijri = (() => {
+    const MONTHS = ['Muharram', 'Safar', 'Rabi‘ al-Awwal', 'Rabi‘ al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Sha‘ban', 'Ramadan', 'Shawwal', 'Dhu al-Qi‘dah', 'Dhu al-Hijjah'];
+    let f = null; for (const cal of ['islamic-umalqura', 'islamic']){ try { const x = new Intl.DateTimeFormat('en-u-ca-' + cal, { day:'numeric', month:'numeric', year:'numeric' }); if (x.resolvedOptions().calendar.startsWith('islamic')){ f = x; break; } } catch (e) {} }
+    const noon = t => { const d = new Date(t); d.setHours(12, 0, 0, 0); return d; };
+    const of = t => { if (!f) return null; const o = {}; f.formatToParts(noon(t)).forEach(p => { o[p.type] = p.value; }); return { d:parseInt(o.day, 10), m:parseInt(o.month, 10), y:parseInt(o.year, 10) }; };
+    const text = t => { const h = of(t); return h ? `${h.d} ${MONTHS[h.m - 1]} ${h.y} AH` : '—'; };
+    const addDays = (t, n) => { const d = noon(t); d.setDate(d.getDate() + n); return d.getTime(); };
+    function find(m, d, from = Date.now(), max = 400){ for (let i = 0; i <= max; i++){ const t = addDays(from, i), h = of(t); if (h && h.m === m && h.d === d) return t; } return null; }
+    const EVENTS = [[1, 1, 'Islamic New Year'], [1, 10, 'Ashura'], [3, 12, '12 Rabi‘ al-Awwal'], [7, 27, 'Isra’ & Mi‘raj'], [8, 15, '15 Sha‘ban'], [9, 1, 'Ramadan begins'], [9, 27, '27th night of Ramadan'], [10, 1, 'Eid al-Fitr'], [12, 9, 'Day of Arafah'], [12, 10, 'Eid al-Adha']];
+    return { ok:!!f, MONTHS, of, text, find, addDays, noon, EVENTS };
+  })();
+
+  /* ---------- Ramadan: suhoor / iftar countdown, timetable, fasting log ---------- */
+  const ramadan = (() => {
+    const KEY = 'chrononav.ramadan.v1', { esc, num, ms2 } = kit, DAY = 86400000;
+    const L = load(KEY);
+    const R = { imsak:num(L.imsak, 10, 0, 30), alerts:L.alerts !== 'off' ? 'on' : 'off', fasts:L.fasts && typeof L.fasts === 'object' ? L.fasts : {}, fired:Array.isArray(L.fired) ? L.fired.slice(-20) : [] };
+    const save = () => store(KEY, R);
+    const at = (w, d) => new Intl.DateTimeFormat([], { timeZone:w.tz, hour:'2-digit', minute:'2-digit' }).format(d);
+    const dayOff = t => Math.round((hijri.noon(t) - hijri.noon(Date.now())) / DAY);
+    const tf = (w, t) => { const x = salah.timesFor(w, dayOff(t)), g = k => x.list.find(p => p.k === k).at; return { fajr:g('fajr'), maghrib:g('maghrib') }; };
+    const moon = d => d <= 3 ? '🌒' : d <= 10 ? '🌓' : d <= 17 ? '🌕' : d <= 24 ? '🌗' : '🌘';
+    function season(){ // the current Ramadan, or the next one
+      const h = hijri.of(Date.now()); if (!h) return null;
+      const start = h.m === 9 ? hijri.addDays(Date.now(), 1 - h.d) : hijri.find(9, 1);
+      if (!start) return null; const end = hijri.find(10, 1, start, 35); const days = end ? Math.round((hijri.noon(end) - hijri.noon(start)) / DAY) : 30;
+      return { start, days, year:hijri.of(start).y, now:h.m === 9, dayNo:h.m === 9 ? h.d : 0 };
+    }
+    let cache = null;
+    function build(){
+      const w = salah.where(), s = season(); $('rmNoLoc').hidden = !!w; $('rmBody').hidden = !w;
+      const h = hijri.of(Date.now()); $('rmHijri').textContent = hijri.text(Date.now());
+      if (!w || !s){ cache = null; viewBadge('ramadan', w ? 'Suhoor · iftar' : 'Set location'); return; }
+      const rows = Array.from({ length:s.days }, (_, i) => { const t = hijri.addDays(s.start, i), x = tf(w, t); return { n:i + 1, t, ...x }; });
+      cache = { w, s, rows, today:tf(w, Date.now()), tomorrow:tf(w, Date.now() + DAY) };
+      $('rmPlace').textContent = `${w.name} · ${salah.methodName(w)}`;
+      $('rmTableTitle').textContent = `Ramadan ${s.year} AH timetable`;
+      const tk = new Date().toDateString();
+      $('rmTable').innerHTML = '<thead><tr><th>Day</th><th>Date</th><th>Suhoor ends</th><th>Iftar</th><th>Fast</th></tr></thead><tbody>' + rows.map(r => `<tr class="${new Date(r.t).toDateString() === tk ? 'today' : ''} ${r.n > 20 && r.n % 2 ? 'odd27' : ''}"><td>${r.n}</td><td>${new Date(r.t).toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'short' })}</td><td>${at(w, r.fajr)}</td><td>${at(w, r.maghrib)}</td><td>${kit.hm(r.maghrib - r.fajr)}</td></tr>`).join('') + '</tbody>';
+      const F = R.fasts[s.year] || {}, done = Object.values(F).filter(v => v === 'y').length, miss = Object.values(F).filter(v => v === 'n').length;
+      $('rmFasts').innerHTML = rows.map(r => `<button class="${F[r.n] || ''} ${s.now && r.n === s.dayNo ? 'today' : ''}" data-n="${r.n}" aria-label="Day ${r.n}: ${F[r.n] === 'y' ? 'fasted' : F[r.n] === 'n' ? 'missed' : 'not set'}">${r.n}</button>`).join('');
+      $('rmFastSum').textContent = `${done} fasted${miss ? ` · ${miss} to make up` : ''}`;
+      $('rmMoon').textContent = h ? moon(h.d) : '🌙';
+      $('rmImsak').value = R.imsak; $('rmAlerts').value = R.alerts;
+      tick();
+    }
+    function tick(){
+      if (!cache) return; const { w, s, today, tomorrow } = cache, now = Date.now();
+      let lbl, target, sub;
+      if (s.now){
+        if (now < today.fajr){ lbl = 'Suhoor ends in'; target = today.fajr; }
+        else if (now < today.maghrib){ lbl = 'Iftar in'; target = today.maghrib; }
+        else { lbl = 'Suhoor ends in'; target = tomorrow.fajr; }
+        sub = `Ramadan day ${s.dayNo} of ${s.days} · fast today ${kit.hm(today.maghrib - today.fajr)}${R.imsak ? ` · stop eating by ${at(w, new Date(+(now < today.fajr ? today.fajr : tomorrow.fajr) - R.imsak * 60000))}` : ''}`;
+      } else {
+        const first = cache.rows[0]; lbl = 'Ramadan starts in'; target = first.fajr;
+        sub = `Expected 1 Ramadan ${s.year}: ${new Date(s.start).toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'long', year:'numeric' })}. Times today are shown for voluntary fasts.`;
+      }
+      const left = Math.max(0, target - now), d = Math.floor(left / DAY);
+      $('rmNextLbl').textContent = lbl; $('rmCount').textContent = d ? `${d}d ${ms2(left - d * DAY)}` : ms2(left); $('rmSub').textContent = sub;
+      const showT = now < today.maghrib ? today : tomorrow;
+      $('rmSuhoor').textContent = at(w, showT.fajr); $('rmIftar').textContent = at(w, now < today.maghrib ? today.maghrib : tomorrow.maghrib);
+      viewBadge('ramadan', s.now ? `${lbl.replace(' in', '')} ${ms2(left)}` : `in ${d} days`, s.now && lbl === 'Iftar in' && left < 3600000);
+      if (s.now && R.alerts === 'on'){
+        const evs = [[+today.maghrib, 'Iftar time', 'It’s time to break your fast.'], [+today.fajr - R.imsak * 60000, 'Suhoor is ending', R.imsak ? `Fajr in ${R.imsak} minutes. Stop eating now.` : 'Fajr has started.']];
+        evs.forEach(([t, title, body]) => { const k = `${t}`; if (now >= t && now - t < 60000 && !R.fired.includes(k)){ R.fired.push(k); R.fired = R.fired.slice(-20); save(); kit.chime(); kit.buzz(); kit.notify('🌙 ' + title, body); } });
+      }
+    }
+    $('rmFasts').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b || !cache) return; const y = cache.s.year, n = +b.dataset.n; R.fasts[y] = R.fasts[y] || {}; const v = R.fasts[y][n];
+      R.fasts[y][n] = v === 'y' ? 'n' : v === 'n' ? undefined : 'y'; if (!R.fasts[y][n]) delete R.fasts[y][n]; save(); build(); });
+    $('rmImsak').addEventListener('input', e => { R.imsak = num(e.target.value, 10, 0, 30); save(); tick(); });
+    $('rmAlerts').addEventListener('change', e => { R.alerts = e.target.value; if (R.alerts === 'on') kit.askNotify(); save(); });
+    $('rmGoSalah').addEventListener('click', () => views.show('salah'));
+    const rowsOut = () => cache ? cache.rows.map(r => [r.n, new Date(r.t).toLocaleDateString(), at(cache.w, r.fajr), at(cache.w, r.maghrib), kit.hm(r.maghrib - r.fajr)]) : [];
+    $('rmCsv').addEventListener('click', () => { if (!cache) return; kit.csv(`ramadan-${cache.s.year}-${cache.w.name.replace(/\W+/g, '-')}.csv`, [['Day', 'Date', 'Suhoor ends (Fajr)', 'Iftar (Maghrib)', 'Fast length'], ...rowsOut()]); });
+    $('rmPrint').addEventListener('click', () => { if (!cache) return; kit.print(`Ramadan ${cache.s.year} – ${cache.w.name}`, `<h2>Ramadan ${cache.s.year} AH · ${esc(cache.w.name)}</h2><p style="color:#667085">${esc(salah.methodName(cache.w))}</p><table><thead><tr><th>Day</th><th>Date</th><th>Suhoor ends</th><th>Iftar</th><th>Fast</th></tr></thead><tbody>${rowsOut().map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="color:#667085;font-size:11px">Made with Chrono·Nav</p>`); });
+    let day = '';
+    kit.every(() => { const k = kit.dayKey() + (salah.where() ? JSON.stringify(salah.where()).length : 0); if (k !== day){ day = k; build(); } else if (views.current === 'ramadan' || (cache && cache.s.now)) tick(); });
+    kit.pages.ramadan = build;
+    return { build };
+  })();
+
+  /* ---------- Qibla compass and Hijri calendar ---------- */
+  const qibla = (() => {
+    const { esc } = kit, DAY = 86400000;
+    let heading = null, listening = false, aligned = false, vm = 0;
+    const ticks = Array.from({ length:72 }, (_, i) => { const a = i * 5 * Math.PI / 180, r1 = i % 6 ? 86 : 80; return `<line x1="${100 + Math.sin(a) * r1}" y1="${100 - Math.cos(a) * r1}" x2="${100 + Math.sin(a) * 90}" y2="${100 - Math.cos(a) * 90}" stroke="rgba(255,255,255,${i % 6 ? .18 : .45})" stroke-width="${i % 6 ? 1 : 2}"/>`; }).join('');
+    $('qbTicks').innerHTML = ticks;
+    const dir = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(d / 45) % 8];
+    function bearing(){ const w = salah.where(); if (!w) return null; const A = window.adhan; const q = A.Qibla(new A.Coordinates(w.lat, w.lon));
+      const R = 6371, t = Math.PI / 180, dLa = (21.4225 - w.lat) * t, dLo = (39.8262 - w.lon) * t, a = Math.sin(dLa / 2) ** 2 + Math.cos(w.lat * t) * Math.cos(21.4225 * t) * Math.sin(dLo / 2) ** 2;
+      return { q, km:Math.round(2 * R * Math.asin(Math.sqrt(a))), w }; }
+    function paint(){
+      const b = bearing();
+      $('qbPlace').textContent = b ? `${b.w.name} · ${b.km.toLocaleString()} km to Makkah` : 'Location needed';
+      if (!b){ $('qbDeg').textContent = '—°'; $('qbHint').textContent = 'Set your location on the Salah page (Go live, or choose your city).'; return; }
+      const hd = heading == null ? 0 : heading;
+      $('qbRose').style.transform = `rotate(${-hd}deg)`; $('qbArrow').setAttribute('transform', `rotate(${b.q.toFixed(1)} 100 100)`);
+      $('qbDeg').textContent = `${Math.round(b.q)}° ${dir(b.q)}`;
+      if (heading == null) $('qbHint').textContent = `Qibla is ${Math.round(b.q)}° from true north. With a compass, face ${dir(b.q)}; on a phone, tap “Use phone compass”.`;
+      else { let diff = ((b.q - heading + 540) % 360) - 180; const ok = Math.abs(diff) < 5;
+        $('qbHint').textContent = ok ? '✓ You are facing the Qibla' : `Turn ${diff > 0 ? 'right' : 'left'} ${Math.round(Math.abs(diff))}°`;
+        if (ok && !aligned) kit.buzz(60); aligned = ok; $('qbDial').classList.toggle('aligned', ok); }
+    }
+    function onOrient(e){ let h = null; if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading; else if (e.absolute && e.alpha != null) h = 360 - e.alpha; if (h == null) return;
+      const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0; heading = ((h + ang) % 360 + 360) % 360; if (views.current === 'qibla') paint(); }
+    $('qbEnable').addEventListener('click', () => {
+      const DOE = window.DeviceOrientationEvent; if (!DOE){ $('qbHint').textContent = 'This device has no compass sensor. Use the bearing shown above with a real compass.'; return; }
+      const go = () => { if (!listening){ listening = true; addEventListener('deviceorientationabsolute', onOrient); addEventListener('deviceorientation', onOrient); }
+        setTimeout(() => { if (heading == null) $('qbHint').textContent = 'No compass reading on this device. Use the bearing with a compass, or try on your phone.'; }, 3000); };
+      if (typeof DOE.requestPermission === 'function') DOE.requestPermission().then(r => { if (r === 'granted') go(); }).catch(go); else go();
+      $('qbEnable').hidden = true;
+    });
+    // Hijri calendar
+    function monthStart(){ const h = hijri.of(Date.now()); if (!h) return null; let m = h.m - 1 + vm, y = h.y + Math.floor(m / 12); m = ((m % 12) + 12) % 12 + 1;
+      const guess = hijri.addDays(Date.now(), Math.round(vm * 29.53) - (h.d - 1)); for (let i = -6; i <= 6; i++){ const t = hijri.addDays(guess, i), x = hijri.of(t); if (x.m === m && x.y === y && x.d === 1) return { t, m, y }; } return null; }
+    function cal(){
+      const s = monthStart(); if (!s){ $('qbCal').innerHTML = '<div class="pg-note" style="grid-column:1/-1">The Islamic calendar is not available in this browser.</div>'; return; }
+      $('qbMonth').textContent = `${hijri.MONTHS[s.m - 1]} ${s.y} AH`;
+      const ev = {}; hijri.EVENTS.filter(e => e[0] === s.m).forEach(e => { ev[e[1]] = e[2]; });
+      let html = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<div class="h">${d}</div>`).join('');
+      const lead = (new Date(s.t).getDay() + 6) % 7; html += '<div></div>'.repeat(lead);
+      const today = new Date().toDateString();
+      for (let i = 0; i < 30; i++){ const t = hijri.addDays(s.t, i), x = hijri.of(t); if (x.m !== s.m) break; const g = new Date(t);
+        html += `<div class="d ${g.toDateString() === today ? 'today' : ''} ${g.getDay() === 5 ? 'fri' : ''} ${x.d >= 13 && x.d <= 15 ? 'white' : ''} ${ev[x.d] ? 'ev' : ''}" title="${esc(g.toDateString())}${ev[x.d] ? ' · ' + esc(ev[x.d]) : ''}"><b>${x.d}</b>${ev[x.d] ? `<em>${esc(ev[x.d])}</em>` : ''}<small>${g.getDate()} ${g.toLocaleDateString(undefined, { month:'short' })}</small></div>`; }
+      $('qbCal').innerHTML = html;
+    }
+    function events(){
+      const list = hijri.EVENTS.map(([m, d, name]) => ({ name, t:hijri.find(m, d) })).filter(e => e.t).sort((a, b) => a.t - b.t);
+      const today = hijri.noon(Date.now());
+      $('qbEvents').innerHTML = list.map(e => { const n = Math.round((e.t - today) / DAY); return `<li><div class="grow"><b>${esc(e.name)}</b><small>${new Date(e.t).toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'long', year:'numeric' })} · ${esc(hijri.text(e.t))}</small></div><span class="num">${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} days`}</span></li>`; }).join('') || '<li style="display:block;color:var(--muted)">Not available in this browser.</li>';
+      viewBadge('qibla', hijri.text(Date.now()).replace(' AH', ''));
+    }
+    $('qbPrev').addEventListener('click', () => { vm--; cal(); }); $('qbNext').addEventListener('click', () => { vm++; cal(); }); $('qbNow').addEventListener('click', () => { vm = 0; cal(); });
+    $('qbConv').value = kit.dayKey();
+    const conv = () => { const v = $('qbConv').value; $('qbConvOut').textContent = v ? hijri.text(new Date(v + 'T12:00').getTime()) : '—'; };
+    $('qbConv').addEventListener('input', conv); conv();
+    function draw(){ paint(); cal(); events(); }
+    let day = kit.dayKey();
+    kit.every(() => { if (kit.dayKey() !== day){ day = kit.dayKey(); draw(); } else if (views.current === 'qibla' && heading == null) paint(); });
+    kit.pages.qibla = draw;
+    events();
+    return { draw };
+  })();
+
+  /* ---------- Sleep: cycle calculator, log, wind-down ---------- */
+  const sleep = (() => {
+    const KEY = 'chrononav.sleep.v1', { esc, num, p2, hm } = kit, CYC = 90 * 60000, MIN = 60000, okT = t => /^\d{2}:\d{2}$/.test(t);
+    const L = load(KEY);
+    const Z = { mode:['wake', 'bed', 'now'].includes(L.mode) ? L.mode : 'wake', at:okT(L.at) ? L.at : '06:30', fall:num(L.fall, 15, 0, 60), goal:num(L.goal, 8, 4, 12), wake:okT(L.wake) ? L.wake : '06:30', remind:[0, 15, 30, 60].includes(+L.remind) ? +L.remind : 0, wlen:num(L.wlen, 15, 5, 60),
+      log:L.log && typeof L.log === 'object' ? L.log : {}, fired:L.fired || '', q:3, wind:null };
+    const save = () => store(KEY, { mode:Z.mode, at:Z.at, fall:Z.fall, goal:Z.goal, wake:Z.wake, remind:Z.remind, wlen:Z.wlen, log:Z.log, fired:Z.fired });
+    const fmt = t => new Date(t).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+    const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const durMs = (a, b) => (((toMin(b) - toMin(a)) % 1440) + 1440) % 1440 * MIN;
+    const atToday = t => { const d = new Date(); const [h, m] = t.split(':').map(Number); d.setHours(h, m, 0, 0); return d.getTime(); };
+    function bedtime(){ const w = atToday(Z.wake), b = w - Z.goal * 3600000 - Z.fall * MIN; let t = b; while (t < Date.now() - 6 * 3600000) t += 86400000; return t; }
+    function calc(){
+      document.querySelectorAll('#spMode [data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === Z.mode));
+      $('spAtLbl').firstChild.textContent = Z.mode === 'wake' ? 'Wake-up time' : 'Bedtime'; $('spAt').disabled = Z.mode === 'now'; $('spAt').value = Z.at; $('spFall').value = Z.fall;
+      let out = [];
+      if (Z.mode === 'wake'){ let w = atToday(Z.at); if (w < Date.now()) w += 86400000; for (let c = 6; c >= 3; c--) out.push({ t:w - c * CYC - Z.fall * MIN, c, kind:'bed' });
+        $('spCalcTxt').innerHTML = `To wake at <b>${fmt(w)}</b> between cycles, go to bed at one of these times:`; }
+      else { const b = Z.mode === 'now' ? Date.now() : (() => { let t = atToday(Z.at); if (t < Date.now() - 3 * 3600000) t += 86400000; return t; })(); for (let c = 3; c <= 6; c++) out.push({ t:b + Z.fall * MIN + c * CYC, c, kind:'wake' });
+        $('spCalcTxt').innerHTML = `Going to bed at <b>${fmt(b)}</b>? Set your alarm for one of these:`; }
+      $('spTimes').innerHTML = out.map(o => `<button class="${o.c >= 5 ? 'best' : ''}" data-t="${o.t}" data-kind="${o.kind}" title="${o.kind === 'wake' ? 'Set an alarm for this time' : 'Set a bedtime alarm'}"><b>${fmt(o.t)}</b><small>${o.c} cycles · ${hm(o.c * CYC)} h${o.c >= 5 ? ' · best' : ''}</small></button>`).join('');
+    }
+    const nights = () => Object.entries(Z.log).sort((a, b) => a[0] < b[0] ? 1 : -1);
+    function draw(){
+      calc();
+      const n = nights(), last7 = n.slice(0, 7), avg = last7.length ? last7.reduce((t, [, v]) => t + v.ms, 0) / last7.length : 0;
+      const debt = last7.reduce((t, [, v]) => t + Math.max(0, Z.goal * 3600000 - v.ms), 0);
+      $('spLast').textContent = n.length ? hm(n[0][1].ms) : '—'; $('spAvg').textContent = avg ? hm(avg) : '—'; $('spDebt').textContent = last7.length ? hm(debt) : '—';
+      $('spBed').textContent = fmt(bedtime());
+      $('spGoal').value = Z.goal; $('spWake').value = Z.wake; $('spRemind').value = Z.remind;
+      $('spGoalTxt').textContent = `To sleep ${Z.goal} h and wake at ${fmt(atToday(Z.wake))}, be in bed by ${fmt(bedtime())} (allowing ${Z.fall} min to fall asleep).${Z.remind ? ` You'll get a reminder ${Z.remind} min before.` : ''}`;
+      const days = Array.from({ length:14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i - 1); return kit.dayKey(d.getTime()); });
+      const max = Math.max(10 * 3600000, ...days.map(k => (Z.log[k] || {}).ms || 0));
+      $('spChart').innerHTML = days.map(k => { const v = Z.log[k], ms = v ? v.ms : 0; return `<div title="${k}: ${ms ? hm(ms) + ' h' : 'no entry'}${v && v.q ? ' · ' + '★'.repeat(v.q) : ''}"><em>${ms ? (ms / 3600000).toFixed(1) : ''}</em><i class="${ms && ms < Z.goal * 3600000 - 3600000 ? 'low' : ''}" style="height:${ms / max * 100}%"></i><small>${new Date(k + 'T12:00').toLocaleDateString(undefined, { weekday:'narrow' })}</small></div>`; }).join('');
+      $('spLogTxt').textContent = n.length ? `${n.length} night${n.length > 1 ? 's' : ''} logged` : 'Last 14 nights';
+      if (!$('spDate').value){ const d = new Date(); d.setDate(d.getDate() - 1); $('spDate').value = kit.dayKey(d.getTime()); }
+      $('spQ').innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-q="${i}" aria-pressed="${i <= Z.q}" aria-label="${i} star${i > 1 ? 's' : ''}">★</button>`).join('');
+      $('spWindLen').innerHTML = [5, 10, 15, 20, 30].map(m => `<button class="pg-chip" data-w="${m}" aria-pressed="${Z.wlen === m}">${m} min</button>`).join('');
+      tick();
+    }
+    function tick(){
+      const now = Date.now(), b = bedtime(), left = b - now;
+      $('spStatus').classList.toggle('rec', !!Z.wind);
+      $('spStatusTxt').textContent = Z.wind ? 'Winding down' : left > 0 && left < 12 * 3600000 ? `Bedtime in ${hm(left)}` : 'Past bedtime';
+      viewBadge('sleep', Z.wind ? `Wind-down ${kit.ms2(Z.wind.end - now)}` : `Bed ${fmt(b)}`, !!Z.wind);
+      if (Z.mode === 'now' && views.current === 'sleep' && new Date(now).getSeconds() === 0) calc();
+      if (Z.wind){ const r = Z.wind.end - now; if (r <= 0){ stopWind(true); } else { $('spWind').textContent = kit.ms2(r); const ph = ((now - Z.wind.start) / 1000) % 19; $('spBreathTxt').textContent = ph < 4 ? 'Breathe in…' : ph < 11 ? 'Hold…' : 'Breathe out…'; } }
+      else $('spWind').textContent = kit.ms2(Z.wlen * MIN);
+      if (Z.remind){ const k = kit.dayKey(b); if (now >= b - Z.remind * MIN && now < b && Z.fired !== k){ Z.fired = k; save(); kit.chime(); kit.notify('😴 Bedtime soon', `Bedtime at ${fmt(b)}. Time to start winding down.`); } }
+    }
+    function stopWind(done){ Z.wind = null; $('spBreath').classList.remove('on'); $('spWindGo').textContent = '▶ Start wind-down'; $('spBreathTxt').textContent = done ? 'Good night. 🌙' : 'Breathe in 4 s · hold 7 s · out 8 s'; if (done){ kit.tone(392, .8, 'sine', .15); setTimeout(() => kit.tone(330, 1.2, 'sine', .12), 600); } tick(); }
+    $('spMode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; Z.mode = b.dataset.m; save(); calc(); });
+    $('spAt').addEventListener('input', e => { if (okT(e.target.value)){ Z.at = e.target.value; save(); calc(); } });
+    $('spFall').addEventListener('input', e => { Z.fall = num(e.target.value, 15, 0, 60); save(); draw(); });
+    $('spTimes').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const d = new Date(+b.dataset.t), t = `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+      if (alarms.add({ time:t, label:b.dataset.kind === 'wake' ? 'Wake up (sleep cycle)' : 'Bedtime', sound:b.dataset.kind === 'wake' ? 'beep' : 'soft' })){ b.querySelector('small').textContent = '✓ alarm set'; } });
+    $('spGoal').addEventListener('input', e => { Z.goal = num(e.target.value, 8, 4, 12); save(); draw(); });
+    $('spWake').addEventListener('input', e => { if (okT(e.target.value)){ Z.wake = e.target.value; save(); draw(); } });
+    $('spRemind').addEventListener('change', e => { Z.remind = +e.target.value; if (Z.remind) kit.askNotify(); save(); draw(); });
+    $('spQ').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; Z.q = +b.dataset.q; $('spQ').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.q <= Z.q)); });
+    $('spSave').addEventListener('click', () => { const a = $('spIn').value, b = $('spOut').value, k = $('spDate').value; if (!okT(a) || !okT(b) || !k) return; const ms = durMs(a, b); if (!ms) return;
+      Z.log[k] = { in:a, out:b, ms, q:Z.q }; const keys = Object.keys(Z.log).sort(); while (keys.length > 400) delete Z.log[keys.shift()]; save(); draw(); kit.tone(660, .1); });
+    $('spCsv').addEventListener('click', () => kit.csv(`chrono-nav-sleep-${kit.dayKey()}.csv`, [['Night of', 'Bed', 'Wake', 'Hours', 'Quality'], ...nights().map(([k, v]) => [k, v.in, v.out, (v.ms / 3600000).toFixed(2), v.q || ''])]));
+    $('spWindLen').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b || Z.wind) return; Z.wlen = +b.dataset.w; save(); draw(); });
+    $('spWindGo').addEventListener('click', () => { if (Z.wind) return stopWind(false); Z.wind = { start:Date.now(), end:Date.now() + Z.wlen * MIN }; $('spBreath').classList.add('on'); $('spWindGo').textContent = '■ Stop'; kit.tone(523, .4, 'sine', .12); tick(); });
+    kit.every(() => { if (Z.wind || Z.remind || views.current === 'sleep') tick(); });
+    kit.pages.sleep = draw;
+    draw();
+    return { draw };
+  })();
+
+  /* ---------- Countdowns: events, birthdays, deadlines ---------- */
+  const countdowns = (() => {
+    const KEY = 'chrononav.countdowns.v1', { esc, clean, p2 } = kit, DAY = 86400000;
+    const ICONS = ['🎉', '🚀', '🎂', '✈️', '💍', '🎓', '📅', '🏁', '🌙', '🕋', '🎄', '⚽', '💼', '🏖️', '❤️', '⭐'];
+    const COLORS = ['255,181,71', '255,122,182', '94,200,255', '125,255,168', '157,140,255', '255,93,108', '255,215,107'];
+    const L = load(KEY);
+    const C = { list:Array.isArray(L.list) ? L.list.filter(x => x && x.name && /^\d{4}-\d{2}-\d{2}$/.test(x.date)).slice(0, 60).map(x => ({ id:String(x.id || kit.id()), name:clean(x.name, 50), date:x.date, time:/^\d{2}:\d{2}$/.test(x.time) ? x.time : '00:00', icon:ICONS.includes(x.icon) ? x.icon : '🎉', color:COLORS.includes(x.color) ? x.color : COLORS[0], rep:x.rep === 'y' ? 'y' : '', made:Number.isFinite(x.made) ? x.made : Date.now(), done:x.done || '' })) : [],
+      past:false, edit:null };
+    const save = () => store(KEY, { list:C.list });
+    function target(e, now = Date.now()){
+      const [y, m, d] = e.date.split('-').map(Number), [h, mi] = e.time.split(':').map(Number);
+      let t = new Date(y, m - 1, d, h, mi).getTime();
+      if (e.rep === 'y'){ let yy = new Date(now).getFullYear(); t = new Date(yy, m - 1, d, h, mi).getTime(); if (t < now - DAY) t = new Date(yy + 1, m - 1, d, h, mi).getTime(); }
+      return t;
+    }
+    const parts = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return { d:Math.floor(s / 86400), h:Math.floor(s / 3600) % 24, m:Math.floor(s / 60) % 60, s:s % 60 }; };
+    function card(e, now){
+      const t = target(e, now), left = t - now, past = left < 0, p = parts(Math.abs(left)), today = new Date(t).toDateString() === new Date(now).toDateString();
+      const start = e.rep === 'y' ? t - 365 * DAY : e.made, pct = Math.min(100, Math.max(0, (now - start) / (t - start) * 100));
+      const big = past ? (today ? 'It’s today! 🎉' : `${p.d} day${p.d === 1 ? '' : 's'} ago`) : p.d ? `${p.d}<small>d</small>${p2(p.h)}<small>h</small>${p2(p.m)}<small>m</small>` : `${p2(p.h)}<small>h</small>${p2(p.m)}<small>m</small>${p2(p.s)}<small>s</small>`;
+      return `<div class="cd-card ${past && !today ? 'past' : ''} ${today ? 'today' : ''}" style="--cc-rgb:${e.color}" data-id="${esc(e.id)}"><div class="acts"><button class="pg-mini" data-act="share" title="Copy as text">Share</button><button class="pg-mini" data-act="edit">Edit</button><button class="pg-x" data-act="del" aria-label="Delete ${esc(e.name)}">✕</button></div>
+        <span class="ic" aria-hidden="true">${e.icon}</span><b class="t">${esc(e.name)}</b><span class="when">${new Date(t).toLocaleString(undefined, { weekday:'short', day:'numeric', month:'short', year:'numeric', ...(e.time !== '00:00' ? { hour:'2-digit', minute:'2-digit' } : {}) })}${e.rep ? ' · yearly' : ''}</span>
+        <div class="big">${big}</div>${past ? '' : `<div class="pg-bar"><i style="width:${pct}%;background:rgb(${e.color})"></i></div>`}</div>`;
+    }
+    function draw(){
+      const now = Date.now(), all = C.list.map(e => ({ e, t:target(e, now) })).sort((a, b) => a.t - b.t);
+      const up = all.filter(x => x.t >= now - (new Date(x.t).toDateString() === new Date(now).toDateString() ? DAY : 0)), pastL = all.filter(x => !up.includes(x)).reverse();
+      const show = C.past ? [...up, ...pastL] : up;
+      $('cdGrid').innerHTML = show.length ? show.map(x => card(x.e, now)).join('') : `<div class="pg-empty" style="grid-column:1/-1">${C.list.length ? 'No upcoming events. Show past events, or add a new one.' : 'No countdowns yet. Add one with the form, or quick-add Eid, New Year and more.'}</div>`;
+      $('cdPast').hidden = !pastL.length; $('cdPast').setAttribute('aria-pressed', C.past); $('cdPast').textContent = C.past ? 'Hide past events' : `Show past events (${pastL.length})`;
+      const n = up.find(x => x.t > now);
+      $('cdNextTxt').textContent = n ? `Next: ${n.e.name}` : `${C.list.length} event${C.list.length === 1 ? '' : 's'}`;
+      viewBadge('countdowns', n ? `${n.e.icon} ${parts(n.t - now).d}d · ${n.e.name}` : 'Events');
+    }
+    function tickCards(){ // update only the numbers, so buttons keep focus
+      const now = Date.now();
+      document.querySelectorAll('#cdGrid .cd-card').forEach(el => { const e = C.list.find(x => x.id === el.dataset.id); if (!e) return; const tmp = document.createElement('div'); tmp.innerHTML = card(e, now); const nb = tmp.querySelector('.big'), ob = el.querySelector('.big'); if (nb && ob && ob.innerHTML !== nb.innerHTML) ob.innerHTML = nb.innerHTML; const nbar = tmp.querySelector('.pg-bar i'), obar = el.querySelector('.pg-bar i'); if (nbar && obar) obar.style.width = nbar.style.width; });
+      C.list.forEach(e => { const t = target(e, now), k = String(t); if (now >= t && now - t < 5000 && e.done !== k){ e.done = k; save(); kit.chime(); kit.buzz(); kit.notify(`${e.icon} ${e.name}`, 'The countdown has finished!'); draw(); } });
+    }
+    $('cdIcon').innerHTML = ICONS.map(i => `<option>${i}</option>`).join('');
+    $('cdColors').innerHTML = COLORS.map((c, i) => `<label><input type="radio" name="cdColor" value="${c}" ${i ? '' : 'checked'} aria-label="Colour ${i + 1}"><span style="background:rgb(${c})"></span></label>`).join('');
+    function resetForm(){ C.edit = null; $('cdForm').reset(); $('cdTime').value = '09:00'; const d = new Date(Date.now() + 7 * DAY); $('cdDate').value = kit.dayKey(d.getTime()); $('cdFormTitle').textContent = 'New countdown'; $('cdSave').textContent = 'Add countdown'; $('cdCancel').hidden = true; }
+    resetForm();
+    $('cdForm').addEventListener('submit', e => {
+      e.preventDefault(); const name = clean($('cdName').value, 50), date = $('cdDate').value; if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const v = { name, date, time:$('cdTime').value || '00:00', icon:$('cdIcon').value, rep:$('cdRep').value, color:(document.querySelector('[name=cdColor]:checked') || {}).value || COLORS[0] };
+      if (C.edit){ const x = C.list.find(i => i.id === C.edit); if (x) Object.assign(x, v, { done:'' }); } else { if (C.list.length >= 60) return; C.list.push(Object.assign({ id:kit.id(), made:Date.now(), done:'' }, v)); }
+      kit.askNotify(); save(); resetForm(); draw();
+    });
+    $('cdCancel').addEventListener('click', resetForm);
+    $('cdPast').addEventListener('click', () => { C.past = !C.past; draw(); });
+    $('cdGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'), c = e.target.closest('.cd-card'); if (!b || !c) return; const x = C.list.find(i => i.id === c.dataset.id); if (!x) return;
+      if (b.dataset.act === 'del'){ if (confirm(`Delete "${x.name}"?`)){ C.list = C.list.filter(i => i !== x); save(); draw(); } }
+      else if (b.dataset.act === 'edit'){ C.edit = x.id; $('cdName').value = x.name; $('cdDate').value = x.date; $('cdTime').value = x.time; $('cdIcon').value = x.icon; $('cdRep').value = x.rep; const r = document.querySelector(`[name=cdColor][value="${x.color}"]`); if (r) r.checked = true;
+        $('cdFormTitle').textContent = 'Edit countdown'; $('cdSave').textContent = 'Save'; $('cdCancel').hidden = false; $('cdName').focus(); }
+      else { const t = target(x), p = parts(t - Date.now()), txt = `${x.icon} ${x.name}: ${t < Date.now() ? 'happened on' : `${p.d} days, ${p.h} hours to go, on`} ${new Date(t).toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'long', year:'numeric' })}. Counting down with Chrono·Nav: ${location.origin.startsWith('http') ? location.origin + location.pathname : 'digitalheadsservices-cloud.github.io/Chrono-Nav-Live/'}#countdowns`;
+        const done = () => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Share'; }, 1500); };
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title:x.name, text:txt }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => prompt('Copy this text:', txt)); else prompt('Copy this text:', txt); }
+    });
+    function presets(){
+      const y = new Date().getFullYear(), list = [];
+      const ny = `${y + 1}-01-01`; list.push(['New Year ' + (y + 1), ny, '00:00', '🎉', '']);
+      if (hijri.ok){ [[9, 1, 'Ramadan', '🌙'], [10, 1, 'Eid al-Fitr', '🌙'], [12, 10, 'Eid al-Adha', '🕋'], [1, 1, 'Islamic New Year', '🌙']].forEach(([m, d, n, i]) => { const t = hijri.find(m, d); if (t) list.push([`${n} ${hijri.of(t).y}`, kit.dayKey(t), '00:00', i, '']); }); }
+      const fri = new Date(); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7)); list.push(['Friday', kit.dayKey(fri.getTime()), '17:00', '🏖️', '']);
+      const eom = new Date(); eom.setMonth(eom.getMonth() + 1, 0); list.push(['End of month', kit.dayKey(eom.getTime()), '17:00', '💼', '']);
+      const q = new Date(); q.setMonth(Math.floor(q.getMonth() / 3) * 3 + 3, 0); list.push(['End of quarter', kit.dayKey(q.getTime()), '17:00', '🏁', '']);
+      return list;
+    }
+    const P = presets();
+    $('cdPresets').innerHTML = P.map((p, i) => `<button class="pg-chip" data-p="${i}">${p[3]} ${esc(p[0])}</button>`).join('');
+    $('cdPresets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const [name, date, time, icon, rep] = P[+b.dataset.p];
+      if (C.list.some(x => x.name === name && x.date === date)) return; C.list.push({ id:kit.id(), name, date, time, icon, rep, color:COLORS[C.list.length % COLORS.length], made:Date.now(), done:'' }); save(); draw(); });
+    let last = 0;
+    kit.every(() => { if (views.current === 'countdowns') tickCards(); else if (Date.now() - last > 60000){ last = Date.now(); draw(); } });
+    kit.pages.countdowns = draw;
+    draw();
+    return { draw };
   })();
 
   /* @@modules */

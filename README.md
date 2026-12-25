@@ -13,7 +13,7 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah), **Life** (Sports, Focus, Habits), **Clocks** (World Clock, Alarms) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah), **Life** (Sports, Focus, Habits, Sleep), **Clocks** (World Clock, Alarms, Countdowns) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
@@ -44,6 +44,13 @@ The **Meetings** page (`#meetings`, in Work) shows what a meeting is costing as 
 - **Focus** (`#focus`, in Life): deep-work sessions of 25, 50, 90 minutes or a custom length, with a task name, a distraction counter, a daily goal, a streak, today's sessions and a 16-week heat-map. Press `Space` to start or pause.
 - **Habits** (`#habits`, in Life): tap to check off habits once or several times a day (for example 8 glasses of water or 5 prayers). It has chosen weekdays, streaks, the last 7 days, a 30-day rate, perfect days, optional daily reminders and one-tap ideas.
 - **Alarms** (`#alarms`, in Clocks): alarms that repeat on chosen days or ring once, with three sounds and a full-screen alert on any page, **Snooze 5 min**, quick reminders (+5 min to +2 h) and a "next alarm" countdown. They ring while the app is open, and notifications cover a background window.
+
+## Ramadan, Qibla & Hijri, Sleep and Countdowns
+
+- **Ramadan** (`#ramadan`, in Faith): a live countdown to suhoor's end and to iftar, and a full-month timetable (CSV and print). It also has a fasting log (fasted, or missed to make up), a "stop eating" margin before Fajr, chimes and notifications, and the iftar dua. Times come from the Salah page's location and method. Before Ramadan, it counts down to 1 Ramadan.
+- **Qibla & Hijri** (`#qibla`, in Faith): the Qibla bearing and the distance to Makkah, with a live compass on phones (it tells you to turn left or right and buzzes when you're aligned). It also has a Hijri month calendar (Fridays, the White Days and special dates), upcoming Islamic dates and a Gregorian-to-Hijri converter. It uses the Umm al-Qura calendar.
+- **Sleep** (`#sleep`, in Life): a 90-minute sleep-cycle calculator (wake-up time, bedtime or "sleep now") where one tap sets an alarm. It also has a sleep log with a 14-night chart, average, sleep debt and quality stars, a bedtime from your goal and wake-up time with an optional reminder, and a wind-down timer with 4-7-8 breathing.
+- **Countdowns** (`#countdowns`, in Clocks): event cards that count down live, with an icon, a colour, a yearly repeat (for birthdays) and progress bars. **Share** copies the text, and a chime plays when an event arrives. Quick add covers New Year, Ramadan, both Eids, the Islamic New Year, Friday, end of month and end of quarter.
 
 ## Shifts: rota and timesheet
 
