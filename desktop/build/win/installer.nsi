@@ -1,7 +1,7 @@
 Unicode true
 SetCompressor /SOLID lzma
 !define APP "Chrono Nav"
-!define VER "1.4.0"
+!define VER "1.5.0"
 !define SRC "..\..\out\win\Chrono Nav-win32-x64"
 !define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChronoNav"
 Name "${APP}"
