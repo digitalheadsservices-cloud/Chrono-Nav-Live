@@ -850,6 +850,59 @@
   .pj-inv .r{ text-align:right; white-space:nowrap; }
   .pj-inv .tot td{ border:none; font-weight:600; }
   .pj-inv .grand td{ font-size:1.05rem; border-top:2px solid #141a22; }
+  /* Focus */
+  .focus{ --ac:#ff7ab6; --ac-rgb:255,122,182; }
+  .fo-clock{ border:1px solid var(--line); background:var(--panel); padding:22px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .fo-ring{ position:relative; width:min(300px, 72vw); aspect-ratio:1; }
+  .fo-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .fo-ring .in{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; }
+  .fo-ring .pg-big{ font-size:clamp(2.6rem, 7vw, 3.8rem); }
+  .fo-ring small{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); max-width:80%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fo-ctrl{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; width:100%; max-width:460px; }
+  .fo-task{ width:100%; max-width:460px; }
+  .fo-heat{ display:grid; grid-template-rows:repeat(7, 1fr); grid-auto-flow:column; grid-auto-columns:1fr; gap:3px; }
+  .fo-heat i{ aspect-ratio:1; background:rgba(255,255,255,.05); border-radius:2px; }
+  .fo-heat i.l1{ background:rgba(var(--ac-rgb),.25); } .fo-heat i.l2{ background:rgba(var(--ac-rgb),.45); } .fo-heat i.l3{ background:rgba(var(--ac-rgb),.7); } .fo-heat i.l4{ background:var(--ac); box-shadow:0 0 6px rgba(var(--ac-rgb),.7); }
+  .fo-heat i.today{ outline:1px solid var(--text); }
+  /* Habits */
+  .habits{ --ac:#7dffa8; --ac-rgb:125,255,168; }
+  .hb-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:12px; }
+  .hb-card{ border:1px solid var(--line); background:var(--panel); padding:14px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; }
+  .hb-card.done{ border-color:rgba(var(--ac-rgb),.5); box-shadow:0 0 20px -10px rgba(var(--ac-rgb),.8); }
+  .hb-card.rest{ opacity:.55; }
+  .hb-check{ width:54px; height:54px; border-radius:50%; border:2px solid var(--line-2); background:rgba(0,0,0,.3); color:var(--text); font-size:1.5rem; cursor:pointer; position:relative; display:grid; place-items:center; }
+  .hb-check svg{ position:absolute; inset:-2px; width:calc(100% + 4px); height:calc(100% + 4px); transform:rotate(-90deg); pointer-events:none; }
+  .hb-card.done .hb-check{ border-color:var(--ac); background:rgba(var(--ac-rgb),.15); }
+  .hb-mid b{ display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hb-mid small{ display:block; color:var(--muted); font-size:.76rem; margin:2px 0 6px; }
+  .hb-dots{ display:flex; gap:4px; }
+  .hb-dots i{ width:16px; height:16px; border-radius:3px; background:rgba(255,255,255,.06); font-style:normal; font-size:.5rem; display:grid; place-items:center; color:var(--muted); }
+  .hb-dots i.y{ background:var(--ac); color:#06140c; } .hb-dots i.p{ background:rgba(var(--ac-rgb),.35); } .hb-dots i.r{ background:transparent; border:1px dashed var(--line-2); }
+  .hb-side{ text-align:right; font-family:'Share Tech Mono', monospace; font-size:.7rem; color:var(--muted); display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+  .hb-side b{ font-family:'Orbitron', sans-serif; font-size:1.1rem; color:var(--ac); }
+  .hb-days{ display:flex; gap:4px; flex-wrap:wrap; }
+  .hb-days label{ flex-direction:row; align-items:center; gap:4px; text-transform:none; letter-spacing:0; font-size:.76rem; border:1px solid var(--line-2); padding:5px 7px; cursor:pointer; }
+  .hb-days input{ accent-color:var(--ac); }
+  /* Alarms */
+  .alarms{ --ac:#ff5d6c; --ac-rgb:255,93,108; }
+  .al-next{ border:1px solid var(--line); background:var(--panel); padding:20px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .al-next .pg-big{ font-size:clamp(2.2rem, 5vw, 3.4rem); }
+  .al-next small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .al-item{ display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:12px; align-items:center; border:1px solid var(--line); background:var(--panel); padding:12px 14px; }
+  .al-item.off{ opacity:.5; }
+  .al-item .t{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:1.7rem; font-variant-numeric:tabular-nums; }
+  .al-item .mid b{ display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .al-item .mid small{ color:var(--muted); font-size:.76rem; }
+  .al-sw{ width:46px; height:26px; border-radius:13px; border:1px solid var(--line-2); background:rgba(0,0,0,.4); position:relative; cursor:pointer; }
+  .al-sw::after{ content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--muted); transition:left .15s, background .15s; }
+  .al-sw[aria-checked="true"]{ border-color:var(--ac); background:rgba(var(--ac-rgb),.2); } .al-sw[aria-checked="true"]::after{ left:23px; background:var(--ac); }
+  .pg [hidden], .al-ring [hidden]{ display:none !important; }
+  .al-ring{ --ac:#ff5d6c; --ac-rgb:255,93,108; position:fixed; inset:0; z-index:200; background:rgba(3,6,10,.92); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .al-ring[hidden]{ display:none; }
+  .al-ring .box{ border:1px solid #ff5d6c; background:#0a1119; padding:30px; text-align:center; max-width:420px; width:100%; box-shadow:0 0 60px -10px rgba(255,93,108,.7); animation:alpulse 1s ease-in-out infinite alternate; }
+  .al-ring .pg-big{ font-size:4rem; color:#ff5d6c; margin:10px 0; }
+  .al-ring .row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+  @keyframes alpulse{ to{ box-shadow:0 0 90px -5px rgba(255,93,108,.95); } }
+  @media (prefers-reduced-motion: reduce){ .al-ring .box{ animation:none; } }
 </style>
 </head>
 <body>
@@ -1281,6 +1334,87 @@
           </div>
         </aside>
       </div>
+    </section>
+
+    <section class="pg focus" id="focus" role="tabpanel" aria-labelledby="vt-focus" hidden>
+      <div class="pg-head"><h2>// Focus <b>· Deep work sessions</b></h2><span class="pg-status" id="foStatus"><i></i><span id="foStatusTxt">Ready</span></span></div>
+      <div class="pg-kpis">
+        <div class="pg-kpi"><small>Focused today</small><b id="foToday">0:00</b></div>
+        <div class="pg-kpi"><small>Daily goal</small><b id="foGoalPct">0%</b></div>
+        <div class="pg-kpi"><small>Streak</small><b id="foStreak">0 days</b></div>
+        <div class="pg-kpi"><small>This week</small><b id="foWeek">0:00</b></div>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="fo-clock">
+            <div class="fo-ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/><circle id="foArc" cx="100" cy="100" r="90" fill="none" stroke="var(--ac)" stroke-width="8" stroke-linecap="round" stroke-dasharray="565.49" stroke-dashoffset="565.49" style="filter:drop-shadow(0 0 6px rgba(255,122,182,.7))"/></svg>
+              <div class="in"><small id="foPhase">Deep work</small><div class="pg-big" id="foTime">50:00</div><small id="foLabel">No task set</small></div></div>
+            <div class="pg-chips" id="foLens"></div>
+            <input class="fo-task" id="foTask" maxlength="80" placeholder="What are you focusing on?" aria-label="Focus task">
+            <div class="fo-ctrl"><button class="pg-btn" id="foGo">▶ Start focus</button><button class="pg-btn ghost" id="foDist" title="Count an interruption">+1 distraction</button><button class="pg-btn ghost warn" id="foStop">■ Finish</button></div>
+          </div>
+          <div class="pg-box"><h3><span>Last 16 weeks</span><b id="foHeatTxt"></b></h3><div class="fo-heat" id="foHeat"></div></div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box"><h3><span>Today's sessions</span><b id="foCount"></b></h3><ul class="pg-list" id="foLog"></ul></div>
+          <div class="pg-box"><h3><span>Settings</span></h3>
+            <div class="pg-form"><label>Daily goal (hours)<input id="foGoal" type="number" min="0.5" max="14" step="0.5" value="4" inputmode="decimal"></label><label>Custom length (min)<input id="foCustom" type="number" min="5" max="240" value="50" inputmode="numeric"></label></div>
+            <p class="pg-note" style="margin-top:10px">A session counts once it has run for at least 5 minutes. The streak counts days where you reached at least half of your daily goal. Keys on this page: <kbd>Space</kbd> start / pause.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="pg habits" id="habits" role="tabpanel" aria-labelledby="vt-habits" hidden>
+      <div class="pg-head"><h2>// Habits <b>· Daily streaks</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="hbToday">—</span></span></div>
+      <div class="pg-kpis">
+        <div class="pg-kpi"><small>Done today</small><b id="hbDone">0 / 0</b></div>
+        <div class="pg-kpi"><small>Best current streak</small><b id="hbBest">0</b></div>
+        <div class="pg-kpi"><small>Last 30 days</small><b id="hb30">0%</b></div>
+        <div class="pg-kpi"><small>Perfect days (30)</small><b id="hbPerfect">0</b></div>
+      </div>
+      <div class="pg-grid">
+        <div class="pg-col"><div class="hb-list" id="hbList"></div></div>
+        <aside class="pg-col">
+          <div class="pg-box"><h3><span id="hbFormTitle">New habit</span></h3>
+            <form class="pg-form" id="hbForm" autocomplete="off">
+              <label class="full">Habit<input id="hbName" maxlength="40" required placeholder="e.g. Drink water"></label>
+              <label>Icon<select id="hbIcon"></select></label>
+              <label>Times per day<input id="hbTarget" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+              <div class="pg-lbl full">Days<div class="hb-days" id="hbDays"></div></div>
+              <label class="full">Reminder (optional)<input id="hbRemind" type="time"></label>
+              <div class="pg-row full"><button class="pg-btn" type="submit" id="hbSave">Add habit</button><button class="pg-btn ghost" type="button" id="hbCancel" hidden>Cancel</button></div>
+            </form>
+            <div class="pg-chips" id="hbIdeas" style="margin-top:12px"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pg alarms" id="alarms" role="tabpanel" aria-labelledby="vt-alarms" hidden>
+      <div class="pg-head"><h2>// Alarms <b>· Alarms &amp; reminders</b></h2><span class="pg-status" id="alStatus"><i></i><span id="alStatusTxt">—</span></span></div>
+      <div class="pg-grid">
+        <div class="pg-col">
+          <div class="al-next"><div><small>Next alarm</small><div class="pg-big" id="alNextIn">—</div><div class="pg-note" id="alNextTxt">No alarms set</div></div><button class="pg-btn ghost" id="alTest">🔔 Test sound</button></div>
+          <div class="pg-box"><h3><span>Quick reminder</span><b>rings once</b></h3>
+            <div class="pg-row"><input id="alQLabel" maxlength="40" placeholder="Reminder, e.g. Call the client" style="flex:3" aria-label="Reminder text"></div>
+            <div class="pg-chips" id="alQuick" style="margin-top:10px"></div>
+          </div>
+          <div class="pg-col" id="alList"></div>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box"><h3><span id="alFormTitle">New alarm</span></h3>
+            <form class="pg-form" id="alForm" autocomplete="off">
+              <label>Time<input id="alTime" type="time" value="07:00" required></label>
+              <label>Sound<select id="alSound"><option value="beep">Beeps</option><option value="chime">Chime</option><option value="soft">Soft</option></select></label>
+              <label class="full">Label<input id="alLabel" maxlength="40" placeholder="e.g. Wake up"></label>
+              <div class="pg-lbl full">Repeat (none = once)<div class="hb-days" id="alDays"></div></div>
+              <div class="pg-row full"><button class="pg-btn" type="submit" id="alSave">Add alarm</button><button class="pg-btn ghost" type="button" id="alCancel" hidden>Cancel</button></div>
+            </form>
+          </div>
+          <div class="pg-box"><p class="pg-note">Alarms ring while Chrono·Nav is open (the browser tab or the desktop app, even minimised). Allow notifications to also get a pop-up when the window is in the background. Phones may pause web pages in the background, so keep the app on screen for important alarms.</p><button class="pg-btn ghost" id="alNotif" style="width:100%;margin-top:10px">Allow notifications</button></div>
+        </aside>
+      </div>
+      <div class="al-ring" id="alRing" role="alertdialog" aria-modal="true" aria-labelledby="alRingLabel" hidden><div class="box"><small class="pg-note">⏰ Alarm</small><div class="pg-big" id="alRingTime">07:00</div><div id="alRingLabel" style="font-size:1.2rem;font-weight:600">Alarm</div><div class="row"><button class="pg-btn ghost" id="alSnooze">Snooze 5 min</button><button class="pg-btn" id="alStopRing">Stop</button></div></div></div>
     </section>
 
     <section class="pg meet" id="meetings" role="tabpanel" aria-labelledby="vt-meetings" hidden>
@@ -1895,6 +2029,7 @@
   document.addEventListener('keydown', e => {
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || !$('tkIdleModal').hidden) return;
     if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && views.groups[+e.key - 1]){ views.openGroup(views.groups[+e.key - 1]); return; }
+    if (views.current === 'focus' && e.code === 'Space'){ e.preventDefault(); focus.toggle(); return; }
     if (views.current === 'sports'){
       if (e.code === 'Space'){ e.preventDefault(); sports.toggle(); }
       else if (e.key === 'l' || e.key === 'L') sports.alt();
@@ -3298,6 +3433,223 @@
     kit.pages.projects = () => { last = Date.now(); draw(); };
     draw();
     return { draw };
+  })();
+
+  /* ---------- Focus: deep-work sessions, goal, streak and heat-map ---------- */
+  const focus = (() => {
+    const KEY = 'chrononav.focus.v1', { esc, clean, num, hm, ms2, dayKey } = kit, MIN = 60000, C = 565.49;
+    const L = load(KEY);
+    const F = { len:num(L.len, 50, 5, 240), custom:num(L.custom, 50, 5, 240), goal:num(L.goal, 4, .5, 14), task:clean(L.task, 80), run:L.run && typeof L.run === 'object' ? { start:Number.isFinite(L.run.start) ? L.run.start : null, acc:num(L.run.acc, 0, 0, 1e9), dist:num(L.run.dist, 0, 0, 999) } : null,
+      log:Array.isArray(L.log) ? L.log.filter(x => x && Number.isFinite(x.t) && x.ms > 0).slice(-3000) : [] };
+    const save = () => store(KEY, F), LENS = [25, 50, 90];
+    const el = () => F.run ? F.run.acc + (F.run.start ? Date.now() - F.run.start : 0) : 0;
+    const running = () => !!(F.run && F.run.start);
+    const dayMs = k => F.log.filter(x => dayKey(x.t) === k).reduce((t, x) => t + x.ms, 0) + (F.run && dayKey() === k ? el() : 0);
+    function streak(){ let n = 0; const d = new Date(); if (dayMs(dayKey(d.getTime())) < F.goal * 30 * MIN) d.setDate(d.getDate() - 1);
+      while (dayMs(dayKey(d.getTime())) >= F.goal * 30 * MIN){ n++; d.setDate(d.getDate() - 1); } return n; }
+    function toggle(){ if (!F.run) F.run = { start:Date.now(), acc:0, dist:0 }; else if (F.run.start){ F.run.acc += Date.now() - F.run.start; F.run.start = null; } else F.run.start = Date.now(); save(); draw(); }
+    function finish(auto){
+      if (!F.run) return; const ms = Math.min(el(), F.len * MIN);
+      if (ms >= 5 * MIN) F.log.push({ t:Date.now() - ms, ms, task:F.task || 'Focus', dist:F.run.dist, full:ms >= F.len * MIN - 1000 });
+      F.run = null; save(); if (auto){ kit.chime(); kit.buzz(); kit.notify('Focus session complete', `${F.len} minutes of ${F.task || 'deep work'}. Take a break.`); } draw();
+    }
+    function draw(){
+      $('foLens').innerHTML = [...LENS, F.custom].filter((v, i, a) => a.indexOf(v) === i).map(m => `<button class="pg-chip" data-len="${m}" aria-pressed="${F.len === m}">${m} min</button>`).join('');
+      if (document.activeElement !== $('foTask')) $('foTask').value = F.task;
+      $('foGoal').value = F.goal; $('foCustom').value = F.custom;
+      const today = F.log.filter(x => dayKey(x.t) === dayKey()).slice().reverse();
+      $('foCount').textContent = today.length ? `${today.length} session${today.length > 1 ? 's' : ''}` : '';
+      $('foLog').innerHTML = today.length ? today.map(x => `<li><div class="grow"><b>${esc(x.task)}</b><small>${new Date(x.t).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })} · ${x.dist ? `${x.dist} distraction${x.dist > 1 ? 's' : ''}` : 'no distractions'}${x.full ? '' : ' · ended early'}</small></div><span class="num">${Math.round(x.ms / MIN)} min</span></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Finished sessions appear here.</li>';
+      // heat-map: 16 weeks, columns start on Monday
+      const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - ((start.getDay() + 6) % 7) - 15 * 7);
+      const per = {}; F.log.forEach(x => { const k = dayKey(x.t); per[k] = (per[k] || 0) + x.ms; });
+      let cells = '', tot = 0, days = 0; const tk = dayKey();
+      for (let i = 0; i < 112; i++){ const d = new Date(start); d.setDate(start.getDate() + i); const k = dayKey(d.getTime()), m = (per[k] || 0) / MIN; if (k > tk){ cells += '<i style="visibility:hidden"></i>'; continue; }
+        tot += m; if (m) days++; const g = F.goal * 60, lv = !m ? '' : m < g * .25 ? 'l1' : m < g * .5 ? 'l2' : m < g ? 'l3' : 'l4';
+        cells += `<i class="${lv} ${k === tk ? 'today' : ''}" title="${d.toLocaleDateString()}: ${Math.round(m)} min"></i>`; }
+      $('foHeat').innerHTML = cells; $('foHeatTxt').textContent = `${Math.round(tot / 60)} h on ${days} days`;
+      tick();
+    }
+    function tick(){
+      const e = el(), left = F.len * MIN - e;
+      if (F.run && left <= 0) return finish(true);
+      $('foTime').textContent = ms2(F.run ? left : F.len * MIN);
+      $('foArc').setAttribute('stroke-dashoffset', C * (1 - (F.run ? e / (F.len * MIN) : 0)));
+      $('foPhase').textContent = running() ? 'Deep work' : F.run ? 'Paused' : 'Ready';
+      $('foLabel').textContent = F.task || 'No task set';
+      $('foGo').textContent = running() ? '❚❚ Pause' : F.run ? '▶ Resume' : '▶ Start focus';
+      $('foDist').disabled = !F.run; $('foStop').disabled = !F.run;
+      $('foDist').textContent = F.run && F.run.dist ? `+1 distraction (${F.run.dist})` : '+1 distraction';
+      const td = dayMs(dayKey()), wk = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return F.log.filter(x => x.t >= d.getTime()).reduce((t, x) => t + x.ms, 0) + e; })();
+      $('foToday').textContent = hm(td); $('foGoalPct').textContent = `${Math.round(100 * td / (F.goal * 60 * MIN))}%`; const s = streak(); $('foStreak').textContent = `${s} day${s === 1 ? '' : 's'}`; $('foWeek').textContent = hm(wk);
+      $('foStatus').classList.toggle('rec', running()); $('foStatusTxt').textContent = running() ? 'Focusing' : F.run ? 'Paused' : 'Ready';
+      viewBadge('focus', F.run ? `${ms2(left)} · ${F.task || 'Focus'}` : td ? `${hm(td)} today` : 'Deep work', running());
+    }
+    $('foLens').addEventListener('click', e => { const b = e.target.closest('[data-len]'); if (!b || F.run) return; F.len = +b.dataset.len; save(); draw(); });
+    $('foTask').addEventListener('input', e => { F.task = clean(e.target.value, 80); save(); $('foLabel').textContent = F.task || 'No task set'; });
+    $('foGo').addEventListener('click', toggle);
+    $('foStop').addEventListener('click', () => finish(false));
+    $('foDist').addEventListener('click', () => { if (F.run){ F.run.dist++; save(); tick(); } });
+    $('foGoal').addEventListener('input', e => { F.goal = num(e.target.value, 4, .5, 14); save(); tick(); });
+    $('foCustom').addEventListener('change', e => { F.custom = num(e.target.value, 50, 5, 240); if (!F.run) F.len = F.custom; save(); draw(); });
+    kit.every(() => { if (F.run || views.current === 'focus') tick(); });
+    kit.pages.focus = draw;
+    draw();
+    return { draw, toggle };
+  })();
+
+  /* ---------- Habits: daily check-offs with streaks ---------- */
+  const habits = (() => {
+    const KEY = 'chrononav.habits.v1', { esc, clean, num, dayKey } = kit;
+    const ICONS = ['💧', '🏃', '📖', '🧘', '🥗', '😴', '🕌', '📿', '💊', '🚭', '✍️', '🎯', '🧹', '📵', '🚶', '🙏'];
+    const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const L = load(KEY);
+    const B = { list:Array.isArray(L.list) ? L.list.filter(h => h && h.name).slice(0, 40).map(h => ({ id:String(h.id || kit.id()), name:clean(h.name, 40), icon:ICONS.includes(h.icon) ? h.icon : '🎯', target:num(h.target, 1, 1, 20), days:Array.isArray(h.days) && h.days.length ? h.days.filter(d => d >= 0 && d < 7) : [0, 1, 2, 3, 4, 5, 6], remind:/^\d{2}:\d{2}$/.test(h.remind) ? h.remind : '' })) : [],
+      log:L.log && typeof L.log === 'object' ? L.log : {}, fired:L.fired && typeof L.fired === 'object' ? L.fired : {}, edit:null };
+    const save = () => store(KEY, { list:B.list, log:B.log, fired:B.fired });
+    const wd = t => (new Date(t).getDay() + 6) % 7;
+    const cnt = (h, k) => (B.log[h.id] && B.log[h.id][k]) | 0;
+    const due = (h, t) => h.days.includes(wd(t));
+    const back = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d.getTime(); };
+    function streak(h){ let n = 0; for (let i = cnt(h, dayKey()) >= h.target ? 0 : 1; i < 1000; i++){ const t = back(i); if (!due(h, t)) continue; if (cnt(h, dayKey(t)) >= h.target) n++; else break; } return n; }
+    function rate(h, days = 30){ let d = 0, ok = 0; for (let i = 0; i < days; i++){ const t = back(i); if (!due(h, t)) continue; d++; if (cnt(h, dayKey(t)) >= h.target) ok++; } return d ? ok / d : 0; }
+    function draw(){
+      const k = dayKey(), today = B.list.filter(h => due(h, Date.now()));
+      $('hbList').innerHTML = B.list.length ? B.list.map(h => {
+        const c = cnt(h, k), isDue = due(h, Date.now()), done = c >= h.target, s = streak(h), p = Math.min(1, c / h.target);
+        const dots = Array.from({ length:7 }, (_, j) => { const t = back(6 - j), kk = dayKey(t), n = cnt(h, kk); return `<i class="${!due(h, t) ? 'r' : n >= h.target ? 'y' : n ? 'p' : ''}" title="${new Date(t).toLocaleDateString(undefined, { weekday:'short' })}">${DN[wd(t)][0]}</i>`; }).join('');
+        return `<div class="hb-card ${done ? 'done' : ''} ${isDue ? '' : 'rest'}" data-id="${esc(h.id)}">
+          <button class="hb-check" data-act="tap" aria-label="${esc(h.name)}: ${c} of ${h.target}">${done ? '✓' : h.icon}<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27" fill="none" stroke="var(--ac)" stroke-width="3" stroke-dasharray="169.6" stroke-dashoffset="${169.6 * (1 - p)}"/></svg></button>
+          <div class="hb-mid"><b>${esc(h.name)}</b><small>${isDue ? `${c} / ${h.target} today` : 'Rest day'}${h.remind ? ` · ⏰ ${h.remind}` : ''}</small><div class="hb-dots">${dots}</div></div>
+          <div class="hb-side"><span>streak</span><b>${s}🔥</b><span>${Math.round(100 * rate(h))}% · 30d</span><span><button class="pg-mini" data-act="undo" aria-label="Undo one">−1</button> <button class="pg-mini" data-act="edit">Edit</button></span></div></div>`;
+      }).join('') : '<div class="pg-empty">No habits yet. Add one on the right, or tap an idea below the form. Tap the circle each time you do it.</div>';
+      const done = today.filter(h => cnt(h, k) >= h.target).length;
+      $('hbDone').textContent = `${done} / ${today.length}`; $('hbBest').textContent = B.list.length ? Math.max(...B.list.map(streak)) + '🔥' : '0';
+      $('hb30').textContent = B.list.length ? Math.round(100 * B.list.reduce((t, h) => t + rate(h), 0) / B.list.length) + '%' : '0%';
+      let perfect = 0; for (let i = 0; i < 30; i++){ const t = back(i), d = B.list.filter(h => due(h, t)); if (d.length && d.every(h => cnt(h, dayKey(t)) >= h.target)) perfect++; } $('hbPerfect').textContent = perfect;
+      $('hbToday').textContent = new Date().toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'long' });
+      viewBadge('habits', today.length ? `${done} / ${today.length} done today` : 'Daily streaks');
+    }
+    function bump(id, d){ const h = B.list.find(x => x.id === id); if (!h) return; const k = dayKey(); B.log[id] = B.log[id] || {}; const before = cnt(h, k);
+      B.log[id][k] = Math.max(0, Math.min(h.target * 3, before + d)); if (d > 0 && before < h.target && B.log[id][k] >= h.target){ kit.tone(880, .12); setTimeout(() => kit.tone(1320, .2), 110); kit.buzz(40); } save(); draw(); }
+    function resetForm(){ B.edit = null; $('hbForm').reset(); $('hbTarget').value = 1; $('hbIcon').value = '🎯'; days(); $('hbFormTitle').textContent = 'New habit'; $('hbSave').textContent = 'Add habit'; $('hbCancel').hidden = true; if ($('hbDel')) $('hbDel').hidden = true; }
+    const days = (sel = [0, 1, 2, 3, 4, 5, 6]) => { $('hbDays').innerHTML = DN.map((d, i) => `<label><input type="checkbox" value="${i}" ${sel.includes(i) ? 'checked' : ''}>${d}</label>`).join(''); };
+    $('hbIcon').innerHTML = ICONS.map(i => `<option>${i}</option>`).join(''); $('hbIcon').value = '🎯'; days();
+    const IDEAS = [['Drink 8 glasses of water', '💧', 8], ['Exercise 30 min', '🏃', 1], ['Read 20 pages', '📖', 1], ['5 daily prayers on time', '🕌', 5], ['Quran', '📿', 1], ['Meditate', '🧘', 1], ['No phone after 10 pm', '📵', 1], ['Walk 8,000 steps', '🚶', 1]];
+    $('hbIdeas').innerHTML = IDEAS.map(([n, i, t], j) => `<button class="pg-chip" data-idea="${j}">${i} ${esc(n)}</button>`).join('');
+    $('hbIdeas').addEventListener('click', e => { const b = e.target.closest('[data-idea]'); if (!b) return; const [n, i, t] = IDEAS[+b.dataset.idea]; if (B.list.some(h => h.name === n)) return; B.list.push({ id:kit.id(), name:n, icon:i, target:t, days:[0, 1, 2, 3, 4, 5, 6], remind:'' }); save(); draw(); });
+    $('hbForm').addEventListener('submit', e => {
+      e.preventDefault(); const name = clean($('hbName').value, 40); if (!name) return;
+      const sel = [...$('hbDays').querySelectorAll('input:checked')].map(x => +x.value);
+      const v = { name, icon:$('hbIcon').value, target:num($('hbTarget').value, 1, 1, 20), days:sel.length ? sel : [0, 1, 2, 3, 4, 5, 6], remind:$('hbRemind').value || '' };
+      if (v.remind) kit.askNotify();
+      if (B.edit){ const h = B.list.find(x => x.id === B.edit); if (h) Object.assign(h, v); } else { if (B.list.length >= 40) return; B.list.push(Object.assign({ id:kit.id() }, v)); }
+      save(); resetForm(); draw();
+    });
+    $('hbCancel').addEventListener('click', resetForm);
+    $('hbList').addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'), c = e.target.closest('.hb-card'); if (!b || !c) return; const id = c.dataset.id;
+      if (b.dataset.act === 'tap') bump(id, 1); else if (b.dataset.act === 'undo') bump(id, -1);
+      else { const h = B.list.find(x => x.id === id); B.edit = id; $('hbName').value = h.name; $('hbIcon').value = h.icon; $('hbTarget').value = h.target; $('hbRemind').value = h.remind; days(h.days);
+        $('hbFormTitle').textContent = 'Edit habit'; $('hbSave').textContent = 'Save'; $('hbCancel').hidden = false;
+        if (!$('hbDel')){ const d = document.createElement('button'); d.type = 'button'; d.id = 'hbDel'; d.className = 'pg-btn ghost warn'; d.textContent = 'Delete'; $('hbCancel').after(d);
+          d.addEventListener('click', () => { const hh = B.list.find(x => x.id === B.edit); if (hh && confirm(`Delete "${hh.name}" and its history?`)){ B.list = B.list.filter(x => x !== hh); delete B.log[hh.id]; save(); resetForm(); draw(); } }); }
+        $('hbDel').hidden = false; $('hbName').focus(); }
+    });
+    let day = dayKey();
+    kit.every(() => {
+      const k = dayKey(), now = new Date(), hhmm = `${kit.p2(now.getHours())}:${kit.p2(now.getMinutes())}`;
+      if (k !== day){ day = k; draw(); }
+      B.list.forEach(h => { if (h.remind && h.remind === hhmm && due(h, Date.now()) && cnt(h, k) < h.target && B.fired[h.id] !== k){ B.fired[h.id] = k; save(); kit.chime(); kit.notify(`${h.icon} ${h.name}`, `Reminder: ${cnt(h, k)} of ${h.target} done today.`); } });
+    });
+    kit.pages.habits = draw;
+    draw();
+    return { draw };
+  })();
+
+  /* ---------- Alarms: repeating alarms, quick reminders, snooze ---------- */
+  const alarms = (() => {
+    const KEY = 'chrononav.alarms.v1', { esc, clean, num, p2 } = kit, DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const okT = t => /^\d{2}:\d{2}$/.test(t);
+    const L = load(KEY);
+    const A = { list:Array.isArray(L.list) ? L.list.filter(a => a && okT(a.time)).slice(0, 50).map(a => ({ id:String(a.id || kit.id()), time:a.time, label:clean(a.label, 40), days:Array.isArray(a.days) ? a.days.filter(d => d >= 0 && d < 7) : [], sound:['beep', 'chime', 'soft'].includes(a.sound) ? a.sound : 'beep', on:a.on !== false, last:a.last || '' })) : [],
+      timers:Array.isArray(L.timers) ? L.timers.filter(t => t && Number.isFinite(t.at)).slice(0, 20) : [], edit:null, ringing:null, loop:null };
+    const save = () => store(KEY, { list:A.list, timers:A.timers });
+    document.body.appendChild($('alRing')); // the alert must show whatever page is open
+    const wd = d => (d.getDay() + 6) % 7;
+    function nextAt(a, from = Date.now()){
+      if (a.snooze && a.snooze > from) return a.snooze;
+      const [h, m] = a.time.split(':').map(Number);
+      for (let i = 0; i < 8; i++){ const d = new Date(from); d.setDate(d.getDate() + i); d.setHours(h, m, 0, 0); if (d.getTime() <= from) continue; if (!a.days.length || a.days.includes(wd(d))) return d.getTime(); }
+      return null;
+    }
+    const inTxt = ms => { const m = Math.round(ms / 60000); if (m < 1) return '< 1 min'; if (m < 60) return `${m} min`; const h = Math.floor(m / 60); return h < 24 ? `${h} h ${m % 60} min` : `${Math.floor(h / 24)} d ${h % 24} h`; };
+    const repTxt = a => !a.days.length ? 'Once' : a.days.length === 7 ? 'Every day' : a.days.join() === '0,1,2,3,4' ? 'Weekdays' : a.days.join() === '5,6' ? 'Weekends' : a.days.map(d => DN[d]).join(' ');
+    const SOUND = { beep:() => kit.alarm(), chime:() => kit.chime(), soft:() => { kit.tone(523, .5, 'sine', .2); setTimeout(() => kit.tone(659, .6, 'sine', .2), 400); } };
+    function ring(what){
+      A.ringing = what; $('alRingTime').textContent = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }); $('alRingLabel').textContent = what.label || (what.kind === 'timer' ? 'Reminder' : 'Alarm');
+      $('alRing').hidden = false; $('alStopRing').focus();
+      const s = SOUND[what.sound || 'beep'] || SOUND.beep; s(); kit.buzz([400, 200, 400, 200, 400]);
+      clearInterval(A.loop); let n = 0; A.loop = setInterval(() => { if (++n > 40){ stop(); return; } s(); kit.buzz([300, 150, 300]); }, 3000);
+      kit.notify('⏰ ' + (what.label || 'Alarm'), new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }));
+    }
+    function stop(){ clearInterval(A.loop); A.loop = null; A.ringing = null; $('alRing').hidden = true; draw(); }
+    function snooze(){ const r = A.ringing; if (!r) return; if (r.kind === 'timer') A.timers.push({ id:kit.id(), at:Date.now() + 5 * 60000, label:r.label, sound:r.sound });
+      else { const a = A.list.find(x => x.id === r.id); if (a){ a.snooze = Date.now() + 5 * 60000; a.on = true; } } save(); stop(); }
+    function check(){
+      const now = Date.now(), d = new Date(now), stamp = `${kit.dayKey(now)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+      if (A.ringing) return;
+      for (const a of A.list){
+        if (!a.on) continue;
+        const hit = (a.snooze && now >= a.snooze) || (`${p2(d.getHours())}:${p2(d.getMinutes())}` === a.time && a.last !== stamp && (!a.days.length || a.days.includes(wd(d))));
+        if (hit){ a.last = stamp; if (a.snooze && now >= a.snooze) a.snooze = 0; if (!a.days.length && !a.snooze) a.on = false; save(); ring({ kind:'alarm', id:a.id, label:a.label, sound:a.sound }); return; }
+      }
+      const due = A.timers.find(t => now >= t.at);
+      if (due){ A.timers = A.timers.filter(t => t !== due); save(); ring({ kind:'timer', label:due.label, sound:due.sound || 'chime' }); }
+    }
+    function draw(){
+      const now = Date.now(), up = [...A.list.filter(a => a.on).map(a => ({ at:nextAt(a), label:a.label || 'Alarm', time:a.time })), ...A.timers.map(t => ({ at:t.at, label:t.label || 'Reminder', time:new Date(t.at).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) }))].filter(x => x.at).sort((a, b) => a.at - b.at);
+      const n = up[0];
+      $('alNextIn').textContent = n ? inTxt(n.at - now) : '—'; $('alNextTxt').textContent = n ? `${n.label} · ${new Date(n.at).toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' })}` : 'No alarms set';
+      $('alStatusTxt').textContent = `${A.list.filter(a => a.on).length} on${A.timers.length ? ` · ${A.timers.length} reminder${A.timers.length > 1 ? 's' : ''}` : ''}`;
+      viewBadge('alarms', n ? `${n.time} · in ${inTxt(n.at - now)}` : 'Reminders');
+      const timers = A.timers.slice().sort((a, b) => a.at - b.at).map(t => `<div class="al-item"><span class="t">${new Date(t.at).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })}</span><div class="mid"><b>${esc(t.label || 'Reminder')}</b><small>Reminder · in ${inTxt(t.at - now)}</small></div><span></span><button class="pg-x" data-tdel="${esc(t.id)}" aria-label="Cancel reminder">✕</button></div>`).join('');
+      $('alList').innerHTML = timers + (A.list.length ? A.list.slice().sort((a, b) => a.time.localeCompare(b.time)).map(a => `<div class="al-item ${a.on ? '' : 'off'}" data-id="${esc(a.id)}"><span class="t">${a.time}</span><div class="mid"><b>${esc(a.label || 'Alarm')}</b><small>${repTxt(a)}${a.on && nextAt(a) ? ` · in ${inTxt(nextAt(a) - now)}` : ''}${a.snooze && a.snooze > now ? ' · snoozed' : ''}</small></div><button class="al-sw" role="switch" aria-checked="${a.on}" data-act="sw" aria-label="Alarm ${a.time} on or off"></button><span><button class="pg-mini" data-act="edit">Edit</button><button class="pg-x" data-act="del" aria-label="Delete alarm">✕</button></span></div>`).join('')
+        : timers ? '' : '<div class="pg-empty">No alarms yet. Add one with the form, or set a quick reminder above.</div>');
+      $('alNotif').hidden = !('Notification' in window) || Notification.permission !== 'default';
+    }
+    const dayBoxes = (sel = []) => { $('alDays').innerHTML = DN.map((d, i) => `<label><input type="checkbox" value="${i}" ${sel.includes(i) ? 'checked' : ''}>${d}</label>`).join(''); };
+    dayBoxes();
+    function resetForm(){ A.edit = null; $('alForm').reset(); $('alTime').value = '07:00'; dayBoxes(); $('alFormTitle').textContent = 'New alarm'; $('alSave').textContent = 'Add alarm'; $('alCancel').hidden = true; }
+    $('alForm').addEventListener('submit', e => {
+      e.preventDefault(); if (!okT($('alTime').value)) return; kit.tone(0, .01, 'sine', .0001); kit.askNotify();
+      const v = { time:$('alTime').value, label:clean($('alLabel').value, 40), days:[...$('alDays').querySelectorAll('input:checked')].map(x => +x.value), sound:$('alSound').value, on:true, last:'', snooze:0 };
+      if (A.edit){ const a = A.list.find(x => x.id === A.edit); if (a) Object.assign(a, v); } else { if (A.list.length >= 50) return; A.list.push(Object.assign({ id:kit.id() }, v)); }
+      save(); resetForm(); draw();
+    });
+    $('alCancel').addEventListener('click', resetForm);
+    $('alList').addEventListener('click', e => {
+      const t = e.target.closest('[data-tdel]'); if (t){ A.timers = A.timers.filter(x => x.id !== t.dataset.tdel); save(); draw(); return; }
+      const b = e.target.closest('[data-act]'), row = e.target.closest('[data-id]'); if (!b || !row) return; const a = A.list.find(x => x.id === row.dataset.id); if (!a) return;
+      if (b.dataset.act === 'sw'){ a.on = !a.on; a.snooze = 0; if (a.on) kit.askNotify(); }
+      else if (b.dataset.act === 'del'){ A.list = A.list.filter(x => x !== a); }
+      else { A.edit = a.id; $('alTime').value = a.time; $('alLabel').value = a.label; $('alSound').value = a.sound; dayBoxes(a.days); $('alFormTitle').textContent = 'Edit alarm'; $('alSave').textContent = 'Save'; $('alCancel').hidden = false; $('alTime').focus(); return; }
+      save(); draw();
+    });
+    const Q = [5, 10, 15, 30, 45, 60, 120];
+    $('alQuick').innerHTML = Q.map(m => `<button class="pg-chip" data-q="${m}">+${m < 60 ? m + ' min' : m / 60 + ' h'}</button>`).join('');
+    $('alQuick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; kit.tone(0, .01, 'sine', .0001); kit.askNotify();
+      A.timers.push({ id:kit.id(), at:Date.now() + +b.dataset.q * 60000, label:clean($('alQLabel').value, 40) || `${b.textContent.slice(1)} reminder`, sound:'chime' }); $('alQLabel').value = ''; save(); draw(); });
+    $('alTest').addEventListener('click', () => kit.alarm());
+    $('alNotif').addEventListener('click', () => { try { Notification.requestPermission().then(draw); } catch (e) {} });
+    $('alStopRing').addEventListener('click', stop);
+    $('alSnooze').addEventListener('click', snooze);
+    document.addEventListener('keydown', e => { if (!A.ringing) return; if (e.key === 'Escape'){ e.preventDefault(); stop(); } });
+    let lastDraw = 0;
+    kit.every(() => { check(); if (Date.now() - lastDraw > (views.current === 'alarms' ? 5000 : 30000)){ lastDraw = Date.now(); draw(); } });
+    kit.pages.alarms = () => { lastDraw = Date.now(); draw(); };
+    draw();
+    return { draw, ringing:() => !!A.ringing };
   })();
 
   /* @@modules */

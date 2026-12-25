@@ -13,7 +13,7 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah), **Life** (Sports), **Clocks** (World Clock) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah), **Life** (Sports, Focus, Habits), **Clocks** (World Clock, Alarms) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
@@ -38,6 +38,12 @@ The **Meetings** page (`#meetings`, in Work) shows what a meeting is costing as 
 - An agenda with minutes per item, a countdown for the current item, a chime when it's time to move on, and **Next item**.
 - Speaking time: tap whoever is talking to see each person's minutes and share of the airtime.
 - **End & save** keeps a history of meetings (length, cost, top speakers) with CSV export.
+
+## Focus, Habits and Alarms
+
+- **Focus** (`#focus`, in Life): deep-work sessions of 25, 50, 90 minutes or a custom length, with a task name, a distraction counter, a daily goal, a streak, today's sessions and a 16-week heat-map. Press `Space` to start or pause.
+- **Habits** (`#habits`, in Life): tap to check off habits once or several times a day (for example 8 glasses of water or 5 prayers). It has chosen weekdays, streaks, the last 7 days, a 30-day rate, perfect days, optional daily reminders and one-tap ideas.
+- **Alarms** (`#alarms`, in Clocks): alarms that repeat on chosen days or ring once, with three sounds and a full-screen alert on any page, **Snooze 5 min**, quick reminders (+5 min to +2 h) and a "next alarm" countdown. They ring while the app is open, and notifications cover a background window.
 
 ## Shifts: rota and timesheet
 
