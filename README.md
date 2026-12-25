@@ -13,7 +13,7 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah), **Life** (Sports, Focus, Habits, Sleep), **Clocks** (World Clock, Alarms, Countdowns) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into groups across the top, each with its own pages: **Live Nav** (the clock, timer and live readouts), **Work** (Tracker, Team, Meetings, Shifts, Projects), **Faith** (Salah, Ramadan, Qibla & Hijri), **Life** (Sports, Focus, Habits, Sleep), **Clocks** (World Clock, Alarms, Countdowns) and **Download**. Keys `1`–`6` open the groups, and each group remembers the page you last used. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
