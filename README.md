@@ -13,7 +13,7 @@ Everything runs in the browser. Location never leaves the device.
 
 ## One screen, four tabs
 
-The app is split into horizontal tabs across the top: **Live Nav** (the clock, timer and live readouts), **Salah**, **Tracker**, **Sports** and **Download**. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
+The app is split into horizontal tabs across the top: **Live Nav** (the clock, timer and live readouts), **Salah**, **Tracker**, **Sports**, **Team** and **Download**. On a computer each tab fills exactly one screen, and the Live Nav dial scales to the screen height so it never scrolls.
 
 - Each tab shows a live status: the timer or local time, the countdown to the next prayer, and the time being tracked.
 - Switch with a click, the keys **1–4**, the arrow keys on the tab bar, or a left/right swipe on phones.
@@ -29,6 +29,18 @@ The **Sports** tab (`#sports`, key `4`) has four modes:
 - **Match** clock with a scoreboard: team names, scores, periods, count up or down, and presets for football, basketball, hockey, futsal, T20 cricket and kabaddi.
 
 Beeps count down the last three seconds of every phase, a buzzer sounds at the end, phones vibrate, and the screen stays awake while a timer runs. Timers keep running if you switch tabs or reload the page. Keys: `Space` start / pause, `L` lap or next, `R` reset.
+
+## Team: employee performance timer
+
+The **Team** tab (`#team`, key `5`) is for a supervisor or shift lead timing a team from one screen:
+
+- Add employees with a role, a daily hours target and a daily task goal.
+- Each person has **Clock in**, **Break**, **Back to work** and **Clock out** buttons, a live work timer, break time, a current-task note and a +1 tasks counter.
+- A live **performance score** out of 100: 60% hours worked against the target plus 40% tasks done against the goal.
+- Team totals (on duty now, team hours, tasks done, average score) and a leaderboard for today or the last 7 days.
+- **Export performance report (CSV)** gives one row per person per day for the last 31 days, ready for Excel or payroll.
+
+Data stays on the device, like the rest of the app: no accounts, no screenshots, no tracking. Timers keep running across reloads and past midnight.
 
 ## Time tracker for work and clients
 

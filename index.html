@@ -109,10 +109,10 @@
     .app .topbar{ padding-bottom:9px; }
   }
   @media (max-width:640px){
-    .vtab, .vtab:first-child{ min-width:0; padding:10px 4px 9px; align-items:center; text-align:center; }
+    .vtab, .vtab:first-child{ min-width:74px; padding:10px 4px 9px; align-items:center; text-align:center; }
     .vtab b{ font-size:.6rem; letter-spacing:.06em; }
     .vtab b svg{ display:none; }
-    .vtab small{ font-size:.6rem; letter-spacing:0; display:block; }
+    .vtab small{ font-size:.6rem; letter-spacing:0; display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .vtab kbd{ display:none; }
   }
   @media (hover:none){ .vtab kbd{ display:none; } }
@@ -615,6 +615,81 @@
   .sp-laps li.sp-empty{ display:block; border:none; }
   @media (max-width:700px){ .sp-modes button{ min-width:0; padding:11px 4px; font-size:.64rem; letter-spacing:.08em; } .sp-head h2{ font-size:.7rem; letter-spacing:.16em; } }
   @media (max-width:700px){ .sports{ padding:20px 14px; } .sp-ctrl .btn-primary{ min-width:0; flex:1 1 100%; } .sp-ctrl .btn-ghost{ flex:1; min-width:0; } }
+  /* ---------- Team: employee performance timer ---------- */
+  .team{ --tm:#b28dff; --tm-rgb:178,141,255; grid-column:1 / -1; min-width:0; border-top:1px solid var(--line); padding:26px 30px 28px; background:linear-gradient(180deg, rgba(var(--tm-rgb),.045), transparent 60%); }
+  .vtab[data-view="team"][aria-selected="true"] b{ color:#b28dff; }
+  .vtab[data-view="team"][aria-selected="true"]::after{ background:#b28dff; box-shadow:0 0 12px #b28dff; }
+  .tm-head{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:16px; }
+  .tm-head h2{ font-family:'Share Tech Mono', monospace; font-size:.8rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+  .tm-head h2 b{ color:var(--tm); font-weight:400; }
+  .tm-kpis{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+  .tm-kpi{ border:1px solid var(--line); background:var(--panel); padding:12px 14px; min-width:0; }
+  .tm-kpi small{ display:block; font-family:'Share Tech Mono', monospace; font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .tm-kpi b{ display:block; font-family:'Orbitron', sans-serif; font-size:1.55rem; color:var(--tm); margin-top:6px; font-variant-numeric:tabular-nums; text-shadow:0 0 12px rgba(var(--tm-rgb),.4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tm-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,360px); gap:22px; align-items:start; }
+  .tm-cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:14px; }
+  .tm-card{ border:1px solid var(--line); background:var(--panel); padding:14px; display:flex; flex-direction:column; gap:11px; min-width:0; position:relative; }
+  .tm-card.work{ border-color:rgba(125,255,168,.45); box-shadow:0 0 22px -8px rgba(125,255,168,.5); }
+  .tm-card.break{ border-color:rgba(255,181,71,.45); }
+  .tm-top{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .tm-av{ width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center; font-family:'Orbitron', sans-serif; font-weight:700; font-size:.85rem; color:#06101a; }
+  .tm-who{ min-width:0; flex:1; }
+  .tm-who b{ display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tm-who small{ display:block; color:var(--muted); font-size:.76rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tm-state{ font-family:'Share Tech Mono', monospace; font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; padding:4px 8px; border:1px solid var(--line-2); color:var(--muted); white-space:nowrap; }
+  .tm-state.work{ color:#7dffa8; border-color:rgba(125,255,168,.5); }
+  .tm-state.break{ color:#ffb547; border-color:rgba(255,181,71,.5); }
+  .tm-time{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .tm-time b{ font-family:'Orbitron', sans-serif; font-weight:700; font-size:1.9rem; font-variant-numeric:tabular-nums; line-height:1; }
+  .tm-score{ text-align:right; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .tm-score i{ display:block; font-style:normal; font-family:'Orbitron', sans-serif; font-size:1.3rem; letter-spacing:0; color:var(--tm); }
+  .tm-bar{ height:6px; background:rgba(255,255,255,.07); position:relative; overflow:hidden; }
+  .tm-bar span{ position:absolute; left:0; top:0; bottom:0; background:var(--tm); box-shadow:0 0 10px rgba(var(--tm-rgb),.7); }
+  .tm-bar.full span{ background:#7dffa8; box-shadow:0 0 10px rgba(125,255,168,.7); }
+  .tm-meta{ display:flex; justify-content:space-between; gap:8px; font-family:'Share Tech Mono', monospace; font-size:.72rem; color:var(--muted); }
+  .tm-task{ background:rgba(0,0,0,.3); border:1px solid var(--line); color:var(--text); padding:8px 10px; font-size:.84rem; width:100%; min-width:0; }
+  .tm-task:focus{ outline:none; border-color:var(--tm); }
+  .tm-tasks{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.82rem; }
+  .tm-tasks span{ color:var(--muted); }
+  .tm-tasks b{ font-family:'Orbitron', sans-serif; color:var(--text); }
+  .tm-tasks div{ display:flex; gap:6px; }
+  .tm-mini{ min-width:34px; height:32px; background:rgba(var(--tm-rgb),.08); border:1px solid var(--line-2); color:var(--text); cursor:pointer; font-size:1rem; }
+  .tm-mini:hover{ border-color:var(--tm); color:var(--tm); }
+  .tm-acts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tm-acts button{ padding:10px 6px; border:1px solid var(--line-2); background:rgba(0,0,0,.3); color:var(--text); font-family:'Share Tech Mono', monospace; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  .tm-acts .in{ grid-column:1 / -1; background:var(--tm); color:#0a0612; border-color:var(--tm); font-weight:700; }
+  .tm-acts .brk:hover{ border-color:#ffb547; color:#ffb547; }
+  .tm-acts .out:hover{ border-color:#ff5d6c; color:#ff5d6c; }
+  .tm-tools{ display:flex; justify-content:flex-end; gap:6px; margin-top:-2px; }
+  .tm-tools button{ background:rgba(3,7,12,.9); border:1px solid var(--line-2); color:var(--muted); font-size:.7rem; padding:3px 7px; cursor:pointer; }
+  .tm-tools button:hover{ color:var(--tm); border-color:var(--tm); }
+  .tm-empty{ border:1px dashed var(--line-2); padding:26px; text-align:center; color:var(--muted); line-height:1.7; grid-column:1 / -1; }
+  .tm-side{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .tm-box{ border:1px solid var(--line); background:var(--panel); padding:14px 16px 16px; }
+  .tm-box h3{ font-family:'Share Tech Mono', monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:400; border-bottom:1px solid var(--line); padding-bottom:9px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .tm-seg{ display:flex; border:1px solid var(--line-2); }
+  .tm-seg button{ background:transparent; border:none; color:var(--muted); padding:4px 9px; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  .tm-seg button[aria-pressed="true"]{ background:var(--tm); color:#0a0612; }
+  .tm-lb{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .tm-lb li{ display:grid; grid-template-columns:1.4em minmax(0,1fr) auto; gap:8px; align-items:center; font-size:.84rem; }
+  .tm-lb li > i{ font-style:normal; font-family:'Orbitron', sans-serif; color:var(--muted); font-size:.75rem; }
+  .tm-lb li:first-child > i{ color:#ffd76b; }
+  .tm-lb .nm{ min-width:0; }
+  .tm-lb .nm span{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px; }
+  .tm-lb b{ font-family:'Share Tech Mono', monospace; font-weight:400; color:var(--tm); }
+  .tm-form{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .tm-form label{ display:flex; flex-direction:column; gap:5px; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); min-width:0; }
+  .tm-form input{ background:rgba(0,0,0,.35); border:1px solid var(--line-2); color:var(--text); padding:9px; font-size:.9rem; width:100%; min-width:0; }
+  .tm-form input:focus{ outline:none; border-color:var(--tm); }
+  .tm-form .full{ grid-column:1 / -1; }
+  .tm-form .row{ grid-column:1 / -1; display:flex; gap:8px; }
+  .tm-form .row button{ flex:1; }
+  .tm-btn{ background:var(--tm); color:#0a0612; border:none; padding:11px; font-family:'Orbitron', sans-serif; font-weight:700; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+  .tm-note{ font-size:.74rem; color:var(--muted); line-height:1.6; margin-top:10px; }
+  .tm-side .btn-ghost{ width:100%; }
+  .tm-side .btn-ghost:hover{ border-color:var(--tm); color:var(--tm); }
+  @media (max-width:1100px){ .tm-grid{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:700px){ .team{ padding:20px 14px; } .tm-kpis{ grid-template-columns:repeat(2, minmax(0,1fr)); } .tm-head h2{ font-size:.7rem; letter-spacing:.16em; } }
 </style>
 </head>
 <body>
@@ -624,7 +699,8 @@
       <button class="vtab" role="tab" id="vt-salah" data-view="salah" aria-controls="salah" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 0 12 7 7 0 0 1 0-12z"/><path d="M4 21h16M6 21v-5M18 21v-5M9 21v-3h6v3"/></svg>Salah</b><small id="vb-salah">—</small><kbd>2</kbd></button>
       <button class="vtab" role="tab" id="vt-tracker" data-view="tracker" aria-controls="tracker" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Tracker</b><small id="vb-tracker">Ready</small><kbd>3</kbd></button>
       <button class="vtab" role="tab" id="vt-sports" data-view="sports" aria-controls="sports" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9M3.5 9h17M3.5 15h17"/></svg>Sports</b><small id="vb-sports">Stopwatch · HIIT · Match</small><kbd>4</kbd></button>
-      <button class="vtab" role="tab" id="vt-download" data-view="download" aria-controls="download" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</b><small>Mac · Windows · Linux</small><kbd>5</kbd></button>
+      <button class="vtab" role="tab" id="vt-team" data-view="team" aria-controls="team" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 5.6M21 20c0-2.6-1.6-4.8-3.8-5.6"/></svg>Team</b><small id="vb-team">Staff timers</small><kbd>5</kbd></button>
+      <button class="vtab" role="tab" id="vt-download" data-view="download" aria-controls="download" aria-selected="false" tabindex="-1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download</b><small>Mac · Windows · Linux</small><kbd>6</kbd></button>
     </nav>
     <section class="hud" id="v-live" role="tabpanel" aria-labelledby="vt-live">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
@@ -912,6 +988,43 @@
             <p class="sp-keys"><kbd>Space</kbd> start / pause · <kbd>L</kbd> lap / next · <kbd>R</kbd> reset</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="team" id="team" role="tabpanel" aria-labelledby="vt-team" hidden>
+      <div class="tm-head">
+        <h2>// Team performance <b>· Employee timers</b></h2>
+        <span class="tk-status" id="tmStatus"><i></i><span id="tmStatusTxt">No one on duty</span></span>
+      </div>
+      <div class="tm-kpis">
+        <div class="tm-kpi"><small>On duty now</small><b id="tmOnDuty">0</b></div>
+        <div class="tm-kpi"><small>Team hours today</small><b id="tmHours">0:00</b></div>
+        <div class="tm-kpi"><small>Tasks done today</small><b id="tmTasksDone">0</b></div>
+        <div class="tm-kpi"><small>Average score</small><b id="tmAvg">—</b></div>
+      </div>
+      <div class="tm-grid">
+        <div class="tm-cards" id="tmCards"></div>
+        <aside class="tm-side">
+          <div class="tm-box">
+            <h3><span>Leaderboard</span><span class="tm-seg" role="group" aria-label="Leaderboard period"><button data-lb="today" aria-pressed="true">Today</button><button data-lb="week" aria-pressed="false">7 days</button></span></h3>
+            <ol class="tm-lb" id="tmLb"></ol>
+          </div>
+          <div class="tm-box">
+            <h3><span id="tmFormTitle">Add employee</span></h3>
+            <form class="tm-form" id="tmForm" autocomplete="off">
+              <label class="full">Name<input id="tmName" maxlength="40" required placeholder="e.g. Sara Khan"></label>
+              <label class="full">Role / department<input id="tmRole" maxlength="40" placeholder="e.g. Designer · Studio"></label>
+              <label>Daily target (h)<input id="tmTarget" type="number" min="0.5" max="16" step="0.5" value="8" inputmode="decimal"></label>
+              <label>Daily task goal<input id="tmTaskGoal" type="number" min="0" max="999" step="1" value="5" inputmode="numeric"></label>
+              <div class="row"><button class="tm-btn" type="submit" id="tmSave">Add employee</button><button class="btn-ghost" type="button" id="tmCancel" hidden>Cancel</button></div>
+            </form>
+          </div>
+          <div class="tm-box">
+            <h3><span>Reports</span></h3>
+            <button class="btn-ghost" id="tmExport">⤓ Export performance report (CSV)</button>
+            <p class="tm-note"><b>Score</b> = 60% hours worked against the daily target + 40% tasks done against the task goal (100 = both met). Breaks are timed separately and don't count as work. Everything is saved on this device only: no accounts, no screenshots, no tracking.</p>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -1352,8 +1465,8 @@
   /* ---------- Section tabs: one screen each, switched horizontally ---------- */
   let onView = null;
   const views = (() => {
-    const ORDER = ['live', 'salah', 'tracker', 'sports', 'download'];
-    const panes = { live:[document.querySelector('.hud'), document.querySelector('.settings')], salah:[$('salah')], tracker:[$('tracker')], sports:[$('sports')], download:[$('download')] };
+    const ORDER = ['live', 'salah', 'tracker', 'sports', 'team', 'download'];
+    const panes = { live:[document.querySelector('.hud'), document.querySelector('.settings')], salah:[$('salah')], tracker:[$('tracker')], sports:[$('sports')], team:[$('team')], download:[$('download')] };
     const tabs = [...document.querySelectorAll('.vtab')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let cur = null;
@@ -1362,7 +1475,7 @@
       if (document.body.classList.contains('render')) v = 'live';
       const dir = cur && ORDER.indexOf(v) < ORDER.indexOf(cur) ? 'vin-l' : 'vin-r', changed = cur !== v;
       cur = v;
-      tabs.forEach(t => { const on = t.dataset.view === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      tabs.forEach(t => { const on = t.dataset.view === v; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left:t.offsetLeft - (t.parentNode.clientWidth - t.offsetWidth) / 2 }); });
       for (const [k, els] of Object.entries(panes)) els.forEach(el => {
         el.hidden = k !== v; el.classList.remove('vin-l', 'vin-r');
         if (k === v && changed && opt.animate !== false && !calm.matches){ void el.offsetWidth; el.classList.add(dir); }
@@ -1398,7 +1511,7 @@
 
   document.addEventListener('keydown', e => {
     if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || !$('tkIdleModal').hidden) return;
-    if (/^[1-5]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){ views.show(views.order[+e.key - 1]); return; }
+    if (/^[1-6]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey){ views.show(views.order[+e.key - 1]); return; }
     if (views.current === 'sports'){
       if (e.code === 'Space'){ e.preventDefault(); sports.toggle(); }
       else if (e.key === 'l' || e.key === 'L') sports.alt();
@@ -1670,7 +1783,158 @@
     return { toggle, reset, alt, render, get mode(){ return S.mode; } };
   })();
 
-  onView = v => { if (v === 'sports') sports.render(); };
+  onView = v => { if (v === 'sports') sports.render(); if (v === 'team') team.draw(); };
+
+  /* ---------- Team: employee performance timer (data stays on this device) ---------- */
+  const team = (() => {
+    const KEY = 'chrononav.team.v1', DAY = 86400000;
+    const L = load(KEY);
+    const T = { staff:Array.isArray(L.staff) ? L.staff : [], log:Array.isArray(L.log) ? L.log : [], tasks:L.tasks && typeof L.tasks === 'object' ? L.tasks : {}, lb:L.lb === 'week' ? 'week' : 'today' };
+    const COLORS = ['#3ef2ff', '#7dffa8', '#ffb547', '#ff8a90', '#b28dff', '#6bb8ff', '#ffd76b', '#5effd8'];
+    const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, '').slice(0, n);
+    const numIn = (v, d, lo, hi) => { v = +v; return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+    T.staff = T.staff.filter(s => s && typeof s.id === 'string').map((s, i) => ({ id:s.id, name:clean(s.name, 40) || 'Employee', role:clean(s.role, 40), target:numIn(s.target, 8, .5, 16), goal:Math.round(numIn(s.goal, 5, 0, 999)), color:COLORS.includes(s.color) ? s.color : COLORS[i % COLORS.length], task:clean(s.task, 80) }));
+    const ids = new Set(T.staff.map(s => s.id));
+    const cutoff = Date.now() - 120 * DAY;
+    T.log = T.log.filter(e => e && ids.has(e.sid) && (e.type === 'work' || e.type === 'break') && Number.isFinite(e.start) && (e.end == null || Number.isFinite(e.end)) && (e.end == null || e.end > cutoff));
+    const persist = () => store(KEY, T);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+
+    /* ----- time helpers (local days, safe across midnight) ----- */
+    const p2 = n => String(n).padStart(2, '0');
+    const keyOf = ts => { const d = new Date(ts); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; };
+    const startOf = key => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+    const nextOf = key => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d + 1).getTime(); };
+    const lastDays = n => Array.from({ length:n }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (n - 1 - i)); return keyOf(d.getTime()); });
+    const hms = ms => { const t = Math.floor(Math.max(0, ms) / 1000); return `${Math.floor(t / 3600)}:${p2(Math.floor(t / 60) % 60)}:${p2(t % 60)}`; };
+    const hm = ms => { const t = Math.floor(Math.max(0, ms) / 60000); return `${Math.floor(t / 60)}:${p2(t % 60)}`; };
+    const hrs = ms => (ms / 3600000).toFixed(2);
+
+    const open = sid => T.log.find(e => e.sid === sid && e.end == null);
+    const state = sid => { const e = open(sid); return e ? e.type : 'off'; };
+    function spent(sid, key, type = 'work'){
+      const a = startOf(key), b = nextOf(key), now = Date.now(); let ms = 0;
+      for (const e of T.log) if (e.sid === sid && e.type === type){ const s = Math.max(a, e.start), f = Math.min(b, e.end == null ? now : e.end); if (f > s) ms += f - s; }
+      return ms;
+    }
+    const tasksOn = (sid, key) => (T.tasks[sid] && T.tasks[sid][key]) | 0;
+    function score(s, key){
+      const w = spent(s.id, key), hp = Math.min(1, w / (s.target * 3600000));
+      const tp = s.goal ? Math.min(1, tasksOn(s.id, key) / s.goal) : hp;
+      return Math.round(100 * (.6 * hp + .4 * tp));
+    }
+    const active = key => T.staff.filter(s => spent(s.id, key) > 0 || tasksOn(s.id, key) > 0 || state(s.id) !== 'off');
+
+    /* ----- actions ----- */
+    function closeOpen(sid){ const e = open(sid); if (e) e.end = Date.now(); }
+    function act(sid, what){
+      const now = Date.now(), st = state(sid);
+      if (what === 'in' && st === 'off') T.log.push({ sid, type:'work', start:now, end:null });
+      else if (what === 'break' && st === 'work'){ closeOpen(sid); T.log.push({ sid, type:'break', start:now, end:null }); }
+      else if (what === 'resume' && st === 'break'){ closeOpen(sid); T.log.push({ sid, type:'work', start:now, end:null }); }
+      else if (what === 'out' && st !== 'off') closeOpen(sid);
+      persist(); draw();
+    }
+    function bump(sid, d){
+      const k = keyOf(Date.now()); T.tasks[sid] = T.tasks[sid] || {}; T.tasks[sid][k] = Math.max(0, Math.min(999, tasksOn(sid, k) + d));
+      persist(); draw();
+    }
+
+    /* ----- drawing ----- */
+    function card(s, k){
+      const st = state(s.id), w = spent(s.id, k), br = spent(s.id, k, 'break'), pct = Math.min(100, w / (s.target * 36000)), done = tasksOn(s.id, k);
+      const initials = s.name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || '?';
+      const lbl = { work:'Working', break:'On break', off:'Off duty' }[st];
+      const btns = st === 'off' ? `<button class="in" data-act="in">▶ Clock in</button>` :
+        st === 'work' ? `<button class="brk" data-act="break">❚❚ Break</button><button class="out" data-act="out">■ Clock out</button>` :
+        `<button class="in" data-act="resume">▶ Back to work</button><button class="out" data-act="out" style="grid-column:1 / -1">■ Clock out</button>`;
+      return `<article class="tm-card ${st}" data-sid="${esc(s.id)}">
+        <div class="tm-top"><span class="tm-av" style="background:${s.color}">${esc(initials)}</span><div class="tm-who"><b>${esc(s.name)}</b><small>${esc(s.role || 'Team member')}</small></div><span class="tm-state ${st}">${lbl}</span></div>
+        <div class="tm-time"><b data-live="work">${hms(w)}</b><div class="tm-score">Score<i data-live="score">${score(s, k)}</i></div></div>
+        <div class="tm-bar ${pct >= 100 ? 'full' : ''}" data-live="barwrap"><span data-live="bar" style="width:${pct}%"></span></div>
+        <div class="tm-meta"><span data-live="target">${hm(w)} / ${s.target} h target</span><span data-live="break">Break ${hm(br)}</span></div>
+        <input class="tm-task" data-act="task" maxlength="80" placeholder="Current task…" value="${esc(s.task)}" aria-label="Current task for ${esc(s.name)}">
+        <div class="tm-tasks"><span>Tasks done <b>${done}</b>${s.goal ? ` / ${s.goal}` : ''}</span><div><button class="tm-mini" data-act="minus" aria-label="One task fewer">−</button><button class="tm-mini" data-act="plus" aria-label="One task done">+1</button></div></div>
+        <div class="tm-acts">${btns}</div>
+        <div class="tm-tools"><button data-act="edit" aria-label="Edit ${esc(s.name)}">Edit</button><button data-act="del" aria-label="Remove ${esc(s.name)}">Remove</button></div>
+      </article>`;
+    }
+    function draw(){
+      const k = keyOf(Date.now());
+      $('tmCards').innerHTML = T.staff.length ? T.staff.map(s => card(s, k)).join('') :
+        '<div class="tm-empty"><b>No employees yet.</b><br>Add your team with <b>Add employee</b>, then tap <b>Clock in</b> when each person starts work. Hours, breaks, tasks and a performance score are timed live, per person.</div>';
+      drawLb(); tick();
+    }
+    function drawLb(){
+      document.querySelectorAll('.tm-seg [data-lb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lb === T.lb)));
+      const k = keyOf(Date.now());
+      let rows;
+      if (T.lb === 'today') rows = T.staff.map(s => ({ s, v:score(s, k), txt:`${score(s, k)} · ${hm(spent(s.id, k))} h` })).sort((a, b) => b.v - a.v);
+      else { const days = lastDays(7); rows = T.staff.map(s => { const ms = days.reduce((t, d) => t + spent(s.id, d), 0), on = days.filter(d => spent(s.id, d) > 0 || tasksOn(s.id, d) > 0); const avg = on.length ? Math.round(on.reduce((t, d) => t + score(s, d), 0) / on.length) : 0; return { s, v:avg, txt:`${avg} avg · ${hm(ms)} h` }; }).sort((a, b) => b.v - a.v); }
+      $('tmLb').innerHTML = rows.length ? rows.map((r, i) => `<li><i>${i + 1}</i><div class="nm"><span>${esc(r.s.name)}</span><div class="tm-bar ${r.v >= 100 ? 'full' : ''}"><span style="width:${r.v}%"></span></div></div><b>${r.txt}</b></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.82rem">Scores appear once people clock in.</li>';
+    }
+    let lastLb = 0;
+    function tick(){ // live numbers only, so typing in a task box is never interrupted
+      const k = keyOf(Date.now()); let on = 0, ms = 0, tasks = 0;
+      for (const s of T.staff){
+        const st = state(s.id), w = spent(s.id, k); if (st !== 'off') on++; ms += w; tasks += tasksOn(s.id, k);
+        const c = document.querySelector(`.tm-card[data-sid="${CSS.escape(s.id)}"]`); if (!c) continue;
+        const pct = Math.min(100, w / (s.target * 36000));
+        c.querySelector('[data-live="work"]').textContent = hms(w);
+        c.querySelector('[data-live="score"]').textContent = score(s, k);
+        c.querySelector('[data-live="bar"]').style.width = pct + '%';
+        c.querySelector('[data-live="barwrap"]').classList.toggle('full', pct >= 100);
+        c.querySelector('[data-live="target"]').textContent = `${hm(w)} / ${s.target} h target`;
+        c.querySelector('[data-live="break"]').textContent = `Break ${hm(spent(s.id, k, 'break'))}`;
+      }
+      const act_ = active(k), avg = act_.length ? Math.round(act_.reduce((t, s) => t + score(s, k), 0) / act_.length) : null;
+      $('tmOnDuty').textContent = `${on} / ${T.staff.length}`; $('tmHours').textContent = hm(ms); $('tmTasksDone').textContent = tasks; $('tmAvg').textContent = avg == null ? '—' : avg;
+      $('tmStatus').classList.toggle('rec', on > 0); $('tmStatusTxt').textContent = on ? `${on} on duty` : 'No one on duty';
+      viewBadge('team', T.staff.length ? `${on} on duty · ${hm(ms)} h` : 'Staff timers', on > 0);
+      if (Date.now() - lastLb > 15000){ lastLb = Date.now(); drawLb(); }
+    }
+
+    /* ----- events ----- */
+    $('tmCards').addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'), c = e.target.closest('.tm-card'); if (!b || !c || b.tagName === 'INPUT') return;
+      const sid = c.dataset.sid, s = T.staff.find(x => x.id === sid); if (!s) return; const a = b.dataset.act;
+      if (a === 'plus') bump(sid, 1); else if (a === 'minus') bump(sid, -1);
+      else if (a === 'edit') edit(s);
+      else if (a === 'del'){ if (confirm(`Remove ${s.name} and all of their time records?`)){ T.staff = T.staff.filter(x => x.id !== sid); T.log = T.log.filter(x => x.sid !== sid); delete T.tasks[sid]; persist(); draw(); } }
+      else act(sid, a);
+    });
+    $('tmCards').addEventListener('change', e => { if (e.target.dataset.act !== 'task') return; const s = T.staff.find(x => x.id === e.target.closest('.tm-card').dataset.sid); if (s){ s.task = clean(e.target.value, 80); persist(); } });
+    $('tmCards').addEventListener('keydown', e => { if (e.target.dataset.act === 'task' && e.key === 'Enter') e.target.blur(); });
+    document.querySelectorAll('.tm-seg [data-lb]').forEach(b => b.addEventListener('click', () => { T.lb = b.dataset.lb; persist(); drawLb(); }));
+    let editing = null;
+    function edit(s){
+      editing = s.id; $('tmName').value = s.name; $('tmRole').value = s.role; $('tmTarget').value = s.target; $('tmTaskGoal').value = s.goal;
+      $('tmFormTitle').textContent = 'Edit employee'; $('tmSave').textContent = 'Save changes'; $('tmCancel').hidden = false; $('tmName').focus();
+    }
+    function resetForm(){ editing = null; $('tmForm').reset(); $('tmTarget').value = 8; $('tmTaskGoal').value = 5; $('tmFormTitle').textContent = 'Add employee'; $('tmSave').textContent = 'Add employee'; $('tmCancel').hidden = true; }
+    $('tmCancel').addEventListener('click', resetForm);
+    $('tmForm').addEventListener('submit', e => {
+      e.preventDefault(); const name = clean($('tmName').value.trim(), 40); if (!name) return;
+      const v = { name, role:clean($('tmRole').value.trim(), 40), target:numIn($('tmTarget').value, 8, .5, 16), goal:Math.round(numIn($('tmTaskGoal').value, 5, 0, 999)) };
+      if (editing){ const s = T.staff.find(x => x.id === editing); if (s) Object.assign(s, v); }
+      else { if (T.staff.length >= 100) return alert('Up to 100 employees per device.'); T.staff.push(Object.assign({ id:'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), color:COLORS[T.staff.length % COLORS.length], task:'' }, v)); }
+      persist(); resetForm(); draw();
+    });
+    $('tmExport').addEventListener('click', () => {
+      const days = lastDays(31), q = x => `"${String(x).replace(/"/g, '""')}"`;
+      const rows = [['Date', 'Employee', 'Role', 'Worked (h)', 'Break (h)', 'Target (h)', 'Hours vs target (%)', 'Tasks done', 'Task goal', 'Score']];
+      for (const d of days) for (const s of T.staff){ const w = spent(s.id, d), br = spent(s.id, d, 'break'), t = tasksOn(s.id, d); if (!w && !br && !t) continue;
+        rows.push([d, s.name, s.role, hrs(w), hrs(br), s.target, Math.round(100 * w / (s.target * 3600000)), t, s.goal, score(s, d)]); }
+      if (rows.length === 1) return alert('Nothing to export yet: clock someone in first.');
+      const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type:'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `chrono-nav-team-performance-${keyOf(Date.now())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+
+    let day = keyOf(Date.now());
+    setInterval(() => { const k = keyOf(Date.now()); if (k !== day){ day = k; draw(); } else if (views.current === 'team' || T.log.some(e => e.end == null)) tick(); }, 1000);
+    draw();
+    return { draw, tick };
+  })();
 
   /* ---------- Salah: prayer times and Adhan ---------- */
   const salah = (() => {
