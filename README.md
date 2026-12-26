@@ -159,3 +159,10 @@ Live: https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/
 After the first visit it also works offline (location and signal need a connection or GPS, of course).
 
 Open `index.html` over **https** (e.g. GitHub Pages): phones only allow location and compass on secure pages.
+
+## Privacy and terms
+
+- [Privacy Policy](privacy.html): no accounts, no analytics or ads, and everything you enter stays on your own device.
+- [Terms of Use](terms.html): free licence for the standard app, accuracy limits (prayer times, alarms, wellbeing) and liability.
+
+Both pages are linked from Live Nav and the Download tab, and work offline.

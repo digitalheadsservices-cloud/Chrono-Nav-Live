@@ -1,10 +1,11 @@
 // Chrono·Nav service worker: works offline after the first visit.
-const CACHE = 'chrono-nav-v16';
+const CACHE = 'chrono-nav-v17';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './audio/adhan-aaqib-azeez.mp3',
+  './privacy.html', './terms.html',
 ];
 
 self.addEventListener('install', e => {
@@ -31,10 +32,14 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req)
         .then(res => {
-          if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
+          if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
+            // the app itself is stored as index.html; other pages (privacy, terms) under their own address
+            const isApp = /\/(index\.html)?$/.test(url.pathname);
+            const copy = res.clone(); caches.open(CACHE).then(c => c.put(isApp ? './index.html' : req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req, { ignoreSearch:true }).then(r => r || caches.match('./index.html')))
     );
     return;
   }
