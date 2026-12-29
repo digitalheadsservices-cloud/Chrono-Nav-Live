@@ -753,6 +753,18 @@
   .pg-empty{ border:1px dashed var(--line-2); padding:20px; text-align:center; color:var(--muted); line-height:1.7; font-size:.88rem; }
   .pg-status{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; }
   .pg-status i{ width:8px; height:8px; border-radius:50%; background:var(--muted); }
+  #company a:not(.pg-btn){ color:var(--ac); }
+  .co-msg{ margin:0 0 16px; padding:10px 14px; border:1px solid var(--line-2); background:rgba(var(--ac-rgb),.08); font-size:.85rem; }
+  .co-msg.err{ border-color:#ff5d6c; background:rgba(255,93,108,.1); color:#ffd2d6; }
+  .co-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; font-size:.82rem; color:var(--muted); line-height:1.5; }
+  .co-list b{ display:block; color:var(--text); font-weight:600; }
+  .co-link{ margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+  .co-link input{ width:100%; font-family:'Share Tech Mono', monospace; font-size:.78rem; }
+  .co-mem{ flex:1; min-width:0; } .co-mem b{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .co-mem small{ color:var(--muted); font-size:.72rem; overflow-wrap:anywhere; }
+  .co-role{ font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ac); border:1px solid var(--line-2); padding:3px 8px; white-space:nowrap; }
+  .co-mem-acts{ display:flex; gap:6px; align-items:center; } .co-mem-acts select{ font-size:.75rem; padding:4px; }
+  a.pg-btn{ text-decoration:none; display:inline-flex; align-items:center; }
+  .pg-status.co-on{ color:#7dffa8; } .pg-status.co-on i{ background:#7dffa8; box-shadow:0 0 10px #7dffa8; }
   .pg-status.rec{ color:#ff5d6c; } .pg-status.rec i{ background:#ff5d6c; box-shadow:0 0 10px #ff5d6c; animation:blink 1.2s infinite; }
   .pg-x{ background:none; border:none; color:var(--muted); cursor:pointer; font-size:.9rem; padding:2px 6px; }
   .pg-x:hover{ color:#ff5d6c; }
@@ -1426,6 +1438,108 @@
             <button class="pg-btn ghost" id="pjBill" style="width:100%;margin-top:8px">✓ Mark these hours as billed</button>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="pg company" id="company" role="tabpanel" aria-labelledby="vt-company" hidden>
+      <div class="pg-head"><h2>// Company <b>· Accounts &amp; team workspace</b></h2><span class="pg-status" id="coStatus"><i></i><span id="coStatusTxt">Not signed in</span></span></div>
+      <p class="co-msg" id="coMsg" role="status" aria-live="polite" hidden></p>
+
+      <div class="pg-grid" id="coOut">
+        <div class="pg-box">
+          <h3><span>Sign in to your company</span><b>optional · free while in pilot</b></h3>
+          <p class="pg-note">Chrono·Nav works fully without an account. Sign in only if your company uses a shared workspace, so the whole team can see the same Team, Shifts, Meetings and Projects on every device.</p>
+          <form class="pg-form" id="coEmailForm" autocomplete="on" style="margin-top:12px">
+            <label class="full">Work email<input id="coEmail" type="email" required maxlength="120" autocomplete="email" placeholder="you@company.com"></label>
+            <button class="pg-btn full" type="submit" id="coSend">Email me a sign-in link</button>
+          </form>
+          <form class="pg-form" id="coCodeForm" autocomplete="off" hidden style="margin-top:12px">
+            <p class="pg-note full" id="coSentTxt"></p>
+            <label class="full">Or type the code from the email<input id="coCode" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" placeholder="123456"></label>
+            <div class="pg-row full"><button class="pg-btn" type="submit">Sign in with code</button><button class="pg-btn ghost" type="button" id="coBack">Use another email</button></div>
+          </form>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box">
+            <h3><span>What is shared, what stays private</span></h3>
+            <ul class="co-list">
+              <li><b>Shared with your company</b>Team clock-ins, time tracker, shifts, meetings, projects and invoices (coming in the next update).</li>
+              <li><b>Always private</b>Focus, habits, sleep, prayer times, Ramadan, alarms, countdowns, world clock and sports stay on your device.</li>
+              <li><b>Employees</b>see their own time entries only, never projects or invoices.</li>
+            </ul>
+            <p class="pg-note" style="margin-top:10px">See the <a href="privacy.html">Privacy Policy</a>.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="pg-grid" id="coNew" hidden>
+        <div class="pg-box">
+          <h3><span>Create your company</span><b>you become the owner</b></h3>
+          <form class="pg-form" id="coOrgForm" autocomplete="off">
+            <label class="full">Company name<input id="coOrgName" required maxlength="80" placeholder="e.g. Acme Ltd"></label>
+            <label class="full">Your name<input id="coMyName" maxlength="80" placeholder="How your team sees you"></label>
+            <button class="pg-btn full" type="submit">Create company</button>
+          </form>
+        </div>
+        <aside class="pg-col">
+          <div class="pg-box">
+            <h3><span>Joining a team?</span></h3>
+            <p class="pg-note">Ask your manager for an invite link and open it on this device. You will join their company automatically once you are signed in with the same email.</p>
+            <div class="pg-row" style="margin-top:12px"><span class="pg-note" id="coWho2"></span><button class="pg-btn ghost" type="button" data-co="signout">Sign out</button></div>
+          </div>
+        </aside>
+      </div>
+
+      <div id="coIn" hidden>
+        <div class="pg-kpis">
+          <div class="pg-kpi"><small>Company</small><b id="coOrgTxt">—</b></div>
+          <div class="pg-kpi"><small>Your role</small><b id="coRoleTxt">—</b></div>
+          <div class="pg-kpi"><small>Seats used</small><b id="coSeatsTxt">0 / 0</b></div>
+          <div class="pg-kpi"><small>Pending invites</small><b id="coPendTxt">0</b></div>
+        </div>
+        <div class="pg-grid">
+          <div class="pg-col">
+            <div class="pg-box">
+              <h3><span>Members</span><b id="coMemCount"></b></h3>
+              <ul class="pg-list" id="coMembers"></ul>
+            </div>
+            <div class="pg-box" id="coInvBox">
+              <h3><span>Invite people</span><b>owners &amp; admins</b></h3>
+              <form class="pg-form" id="coInvForm" autocomplete="off">
+                <label class="full">Their email<input id="coInvEmail" type="email" required maxlength="120" placeholder="name@company.com"></label>
+                <label>Role<select id="coInvRole"><option value="employee">Employee</option><option value="manager">Manager</option><option value="admin">Admin</option></select></label>
+                <button class="pg-btn" type="submit" style="align-self:end">Create invite link</button>
+              </form>
+              <div class="co-link" id="coLinkBox" hidden>
+                <p class="pg-note">Send this link to <b id="coLinkWho"></b>. It works once, for that email only, for 14 days.</p>
+                <input id="coLink" readonly aria-label="Invite link">
+                <div class="pg-row"><button class="pg-btn" type="button" id="coCopy">Copy link</button><button class="pg-btn ghost" type="button" id="coShare">Share</button><a class="pg-btn ghost" id="coMail" href="#">Email it</a></div>
+              </div>
+              <ul class="pg-list" id="coInvites" style="margin-top:12px"></ul>
+            </div>
+          </div>
+          <aside class="pg-col">
+            <div class="pg-box">
+              <h3><span>Your account</span></h3>
+              <p class="pg-note" id="coWho"></p>
+              <label class="pg-lbl" id="coOrgPickWrap" hidden style="margin-top:10px">Company<select id="coOrgPick"></select></label>
+              <form class="pg-form" id="coNameForm" autocomplete="off" style="margin-top:10px">
+                <label class="full">Your name<input id="coName" maxlength="80"></label>
+                <button class="pg-btn ghost full" type="submit">Save name</button>
+              </form>
+              <div class="pg-row" style="margin-top:10px"><button class="pg-btn ghost" type="button" data-co="signout">Sign out</button><button class="pg-btn ghost" type="button" id="coLeave">Leave company</button></div>
+            </div>
+            <div class="pg-box">
+              <h3><span>Roles</span></h3>
+              <ul class="co-list">
+                <li><b>Owner</b>everything, including billing and seats.</li>
+                <li><b>Admin</b>everything except billing; invites and removes people.</li>
+                <li><b>Manager</b>sees the whole team, edits shifts, projects and invoices.</li>
+                <li><b>Employee</b>clocks in, tracks their own time, sees team, shifts and meetings.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -2141,7 +2255,7 @@
   const ICON = {"live": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/><path d=\"M12 1v2M12 21v2M1 12h2M21 12h2\"/></svg>", "salah": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 0 12 7 7 0 0 1 0-12z\"/><path d=\"M4 21h16M6 21v-5M18 21v-5M9 21v-3h6v3\"/></svg>", "sports": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9M3.5 9h17M3.5 15h17\"/></svg>", "download": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12M7 10l5 5 5-5M4 21h16\"/></svg>", "work": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", "world": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z\"/></svg>"};
   const NAV = [
     { g:'live', name:'Live Nav', icon:ICON.live, views:[['live', 'Live Nav', '—']] },
-    { g:'work', name:'Work', icon:ICON.work, views:[['tracker', 'Tracker', 'Ready', '#3ef2ff'], ['team', 'Team', 'Staff timers', '#b28dff'], ['meetings', 'Meetings', 'Cost · agenda', '#ff8a5c'], ['shifts', 'Shifts', 'Rota · timesheet', '#5effd8'], ['projects', 'Projects', 'Clients · billing', '#ffd76b']] },
+    { g:'work', name:'Work', icon:ICON.work, views:[['tracker', 'Tracker', 'Ready', '#3ef2ff'], ['team', 'Team', 'Staff timers', '#b28dff'], ['meetings', 'Meetings', 'Cost · agenda', '#ff8a5c'], ['shifts', 'Shifts', 'Rota · timesheet', '#5effd8'], ['projects', 'Projects', 'Clients · billing', '#ffd76b'], ['company', 'Company', 'Sign in · team', '#7dffa8']] },
     { g:'faith', name:'Faith', icon:ICON.salah, views:[['salah', 'Salah', '—', '#7dffa8'], ['ramadan', 'Ramadan', 'Suhoor · iftar', '#ffd76b'], ['qibla', 'Qibla & Hijri', 'Compass · calendar', '#7dffa8']] },
     { g:'life', name:'Life', icon:ICON.sports, views:[['sports', 'Sports', 'Stopwatch · HIIT · Match', '#ffb547'], ['focus', 'Focus', 'Deep work', '#ff7ab6'], ['habits', 'Habits', 'Daily streaks', '#7dffa8'], ['sleep', 'Sleep', 'Cycles · bedtime', '#9d8cff']] },
     { g:'clocks', name:'Clocks', icon:ICON.world, views:[['world', 'World Clock', 'Cities · overlap', '#5ec8ff'], ['alarms', 'Alarms', 'Reminders', '#ff5d6c'], ['countdowns', 'Countdowns', 'Events', '#ffb547']] },
@@ -4171,6 +4285,153 @@
     kit.pages.countdowns = draw;
     draw();
     return { draw };
+  })();
+
+  /* ---------- Company: optional accounts and a shared team workspace (Supabase) ---------- */
+  const company = (() => {
+    const SB_URL = 'https://zozhrizfstygtkkacoss.supabase.co', SB_KEY = 'sb_publishable_FtsR93Uk8wSqLBG7kLZpgQ_RIbVVm0D';
+    const TOKEN_KEY = 'sb-zozhrizfstygtkkacoss-auth-token', ORG_KEY = 'chrononav.org.v1', JOIN_KEY = 'chrononav.join.v1';
+    const ROLE = { owner:'Owner', admin:'Admin', manager:'Manager', employee:'Employee' };
+    const esc = kit.esc;
+    let sb = null, loading = null, user = null, orgs = [], org = null, members = [], invites = [], busy = false;
+
+    // remember an invite link (?join=...) so it survives the sign-in round trip
+    const qs = new URLSearchParams(location.search);
+    if (/^[0-9a-f-]{36}$/i.test(qs.get('join') || '')) localStorage.setItem(JOIN_KEY, qs.get('join'));
+    const back = qs.has('join') || qs.has('code') || qs.has('error_description');
+    if (qs.has('error_description')) setTimeout(() => say(qs.get('error_description').replace(/\+/g, ' '), true), 0);
+    if (qs.has('join')) { qs.delete('join'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '')); }
+    if (back) setTimeout(() => views.show('company'), 0);
+
+    function say(t, err){ const m = $('coMsg'); m.textContent = t || ''; m.hidden = !t; m.classList.toggle('err', !!err); }
+    const fail = e => { say((e && (e.message || e.error_description)) || 'Something went wrong. Check your connection and try again.', true); };
+
+    function lib(){
+      if (sb) return Promise.resolve(sb);
+      return loading = loading || new Promise((ok, no) => {
+        const s = document.createElement('script'); s.src = 'vendor/supabase.js'; s.async = true;
+        s.onload = () => {
+          sb = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ flowType:'pkce', persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:TOKEN_KEY } });
+          sb.auth.onAuthStateChange((ev, session) => { const u = session ? session.user : null; if ((u && u.id) !== (user && user.id)) { user = u; refresh(); } });
+          ok(sb);
+        };
+        s.onerror = () => { loading = null; no(new Error('Could not load sign-in. Check your connection.')); };
+        document.head.appendChild(s);
+      });
+    }
+
+    async function refresh(){
+      if (!sb) return draw();
+      if (user && localStorage.getItem(JOIN_KEY)) {
+        const token = localStorage.getItem(JOIN_KEY); localStorage.removeItem(JOIN_KEY);
+        const { data, error } = await sb.rpc('accept_invite', { p_token:token, p_display_name:null });
+        if (error) say(error.message, true); else { localStorage.setItem(ORG_KEY, data); say('Welcome aboard: you have joined the company.'); }
+      }
+      orgs = []; org = null; members = []; invites = [];
+      if (user) {
+        const { data, error } = await sb.from('members').select('org_id, role, display_name, orgs(id, name, seats)').eq('user_id', user.id);
+        if (error) fail(error);
+        orgs = (data || []).filter(r => r.orgs).map(r => ({ id:r.org_id, name:r.orgs.name, seats:r.orgs.seats, role:r.role, me:r.display_name }));
+        const want = localStorage.getItem(ORG_KEY);
+        org = orgs.find(o => o.id === want) || orgs[0] || null;
+        if (org) {
+          localStorage.setItem(ORG_KEY, org.id);
+          const m = await sb.from('members').select('user_id, role, display_name, email, joined_at').eq('org_id', org.id).order('joined_at');
+          if (m.error) fail(m.error); members = m.data || [];
+          if (admin()) { const i = await sb.from('invites').select('id, email, role, token, expires_at').eq('org_id', org.id).is('accepted_at', null).gt('expires_at', new Date().toISOString()).order('created_at', { ascending:false }); invites = i.data || []; }
+        }
+      }
+      draw();
+    }
+    const admin = () => org && (org.role === 'owner' || org.role === 'admin');
+
+    function draw(){
+      const signed = !!user;
+      $('coOut').hidden = signed; $('coNew').hidden = !signed || !!org; $('coIn').hidden = !signed || !org;
+      $('coStatus').classList.toggle('co-on', !!org);
+      $('coStatusTxt').textContent = org ? `${org.name} · ${ROLE[org.role]}` : signed ? 'Signed in' : 'Not signed in';
+      viewBadge('company', org ? org.name : signed ? 'Create or join' : 'Sign in · team');
+      if (!signed) return;
+      const who = `Signed in as ${user.email}`; $('coWho').textContent = who; $('coWho2').textContent = who;
+      if (!org) return;
+      const pending = invites.length;
+      $('coOrgTxt').textContent = org.name; $('coRoleTxt').textContent = ROLE[org.role];
+      $('coSeatsTxt').textContent = `${members.length + pending} / ${org.seats}`; $('coPendTxt').textContent = admin() ? pending : '—';
+      $('coMemCount').textContent = `${members.length} ${members.length === 1 ? 'person' : 'people'}`;
+      $('coOrgPickWrap').hidden = orgs.length < 2;
+      $('coOrgPick').innerHTML = orgs.map(o => `<option value="${o.id}"${o.id === org.id ? ' selected' : ''}>${esc(o.name)}</option>`).join('');
+      const mine = members.find(m => m.user_id === user.id);
+      if (document.activeElement !== $('coName')) $('coName').value = mine && mine.display_name || '';
+      $('coLeave').hidden = org.role === 'owner';
+      $('coInvBox').hidden = !admin();
+      $('coMembers').innerHTML = members.map(m => {
+        const me = m.user_id === user.id, can = admin() && m.role !== 'owner' && !me;
+        const acts = can ? `<span class="co-mem-acts"><select data-role="${m.user_id}" aria-label="Role for ${esc(m.display_name || m.email)}">${['admin', 'manager', 'employee'].map(r => `<option value="${r}"${r === m.role ? ' selected' : ''}>${ROLE[r]}</option>`).join('')}</select><button class="pg-mini" data-rm="${m.user_id}" title="Remove from company" aria-label="Remove ${esc(m.display_name || m.email)}">✕</button></span>` : `<span class="co-role">${ROLE[m.role]}</span>`;
+        return `<li${me ? ' class="on"' : ''}><span class="co-mem"><b>${esc(m.display_name || (m.email || '').split('@')[0] || 'Member')}${me ? ' (you)' : ''}</b><small>${esc(m.email || '')}</small></span>${acts}</li>`;
+      }).join('');
+      $('coInvites').innerHTML = invites.map(i => `<li><span class="co-mem"><b>${esc(i.email)}</b><small>${ROLE[i.role]} · invite waiting · expires ${new Date(i.expires_at).toLocaleDateString()}</small></span><span class="co-mem-acts"><button class="pg-mini" data-link="${i.token}" data-em="${esc(i.email)}" title="Show link">🔗</button><button class="pg-mini" data-cancel="${i.id}" title="Cancel invite" aria-label="Cancel invite for ${esc(i.email)}">✕</button></span></li>`).join('');
+    }
+
+    const linkFor = t => `${location.origin}${location.pathname}?join=${t}#company`;
+    function showLink(token, email){
+      const url = linkFor(token);
+      $('coLinkBox').hidden = false; $('coLink').value = url; $('coLinkWho').textContent = email;
+      $('coShare').hidden = !navigator.share;
+      $('coMail').href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Join ${org.name} on Chrono·Nav Live`)}&body=${encodeURIComponent(`Hi,\n\nYou are invited to join ${org.name} on Chrono·Nav Live.\n\n1. Open this link: ${url}\n2. Sign in with this email address (${email}).\n\nThe link works once and expires in 14 days.`)}`;
+    }
+
+    async function act(fn){ if (busy) return; busy = true; say(''); try { await lib(); await fn(); } catch (e) { fail(e); } finally { busy = false; } }
+
+    let sentTo = '';
+    $('coEmailForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      const email = kit.clean($('coEmail').value, 120).toLowerCase();
+      const { error } = await sb.auth.signInWithOtp({ email, options:{ emailRedirectTo:location.origin + location.pathname, shouldCreateUser:true } });
+      if (error) throw error;
+      sentTo = email; $('coEmailForm').hidden = true; $('coCodeForm').hidden = false;
+      $('coSentTxt').textContent = `We emailed a sign-in link to ${email}. Open it on this device. It may take a minute; check your spam folder too.`;
+    }); });
+    $('coCodeForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      const token = $('coCode').value.replace(/\D/g, '');
+      const { error } = await sb.auth.verifyOtp({ email:sentTo, token, type:'email' });
+      if (error) throw error;
+    }); });
+    $('coBack').addEventListener('click', () => { $('coEmailForm').hidden = false; $('coCodeForm').hidden = true; say(''); });
+    $('coOrgForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      const { data, error } = await sb.rpc('create_org', { p_name:kit.clean($('coOrgName').value, 80), p_display_name:kit.clean($('coMyName').value, 80) || null });
+      if (error) throw error; localStorage.setItem(ORG_KEY, data); say('Company created. Now invite your team.'); await refresh();
+    }); });
+    $('coInvForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      const email = kit.clean($('coInvEmail').value, 120).toLowerCase();
+      const { data, error } = await sb.rpc('create_invite', { p_org:org.id, p_email:email, p_role:$('coInvRole').value });
+      if (error) throw error; $('coInvEmail').value = ''; await refresh(); showLink(data, email);
+    }); });
+    $('coNameForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      const { error } = await sb.from('members').update({ display_name:kit.clean($('coName').value, 80) || null }).eq('org_id', org.id).eq('user_id', user.id);
+      if (error) throw error; say('Name saved.'); await refresh();
+    }); });
+    $('coOrgPick').addEventListener('change', e => { localStorage.setItem(ORG_KEY, e.target.value); $('coLinkBox').hidden = true; act(refresh); });
+    $('coLeave').addEventListener('click', () => { if (!confirm(`Leave ${org.name}? You will need a new invite to come back.`)) return; act(async () => {
+      const { error } = await sb.rpc('remove_member', { p_org:org.id, p_user:user.id }); if (error) throw error;
+      localStorage.removeItem(ORG_KEY); say('You left the company.'); await refresh();
+    }); });
+    $('company').addEventListener('click', e => {
+      const t = e.target.closest('button, a'); if (!t) return;
+      if (t.dataset.co === 'signout') act(async () => { await sb.auth.signOut(); localStorage.removeItem(ORG_KEY); user = null; say('Signed out. Your personal data stays on this device.'); await refresh(); });
+      else if (t.dataset.rm) { const m = members.find(x => x.user_id === t.dataset.rm); if (confirm(`Remove ${m.display_name || m.email} from ${org.name}?`)) act(async () => { const { error } = await sb.rpc('remove_member', { p_org:org.id, p_user:t.dataset.rm }); if (error) throw error; await refresh(); }); }
+      else if (t.dataset.cancel) act(async () => { const { error } = await sb.from('invites').delete().eq('id', t.dataset.cancel); if (error) throw error; $('coLinkBox').hidden = true; await refresh(); });
+      else if (t.dataset.link) showLink(t.dataset.link, t.dataset.em);
+      else if (t.id === 'coCopy') { const v = $('coLink').value; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => say('Invite link copied.')).catch(() => { $('coLink').select(); document.execCommand('copy'); say('Invite link copied.'); }); }
+      else if (t.id === 'coShare') navigator.share({ title:`Join ${org.name}`, text:`Join ${org.name} on Chrono·Nav Live`, url:$('coLink').value }).catch(() => {});
+    });
+    $('company').addEventListener('change', e => { const s = e.target.closest('select[data-role]'); if (s) act(async () => { const { error } = await sb.rpc('set_member_role', { p_org:org.id, p_user:s.dataset.role, p_role:s.value }); if (error) throw error; await refresh(); }); });
+
+    // Load the sign-in library only when it is needed: returning from an email link, an invite link,
+    // an existing session, or opening this tab.
+    const start = () => lib().then(() => sb.auth.getSession()).then(({ data }) => { user = data.session ? data.session.user : null; return refresh(); }).catch(fail);
+    if (back || localStorage.getItem(TOKEN_KEY) || localStorage.getItem(JOIN_KEY)) start();
+    else draw();
+    kit.pages.company = () => { if (!sb) start(); };
+    return { get client(){ return sb; }, get org(){ return org; }, get user(){ return user; } };
   })();
 
   /* @@modules */

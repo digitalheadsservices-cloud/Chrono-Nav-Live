@@ -162,7 +162,17 @@ Open `index.html` over **https** (e.g. GitHub Pages): phones only allow location
 
 ## Privacy and terms
 
-- [Privacy Policy](privacy.html): no accounts, no analytics or ads, and everything you enter stays on your own device.
+- [Privacy Policy](privacy.html): accounts are optional, no analytics or ads, and without an account everything stays on your own device.
 - [Terms of Use](terms.html): free licence for the standard app, accuracy limits (prayer times, alarms, wellbeing) and liability.
 
 Both pages are linked from Live Nav and the Download tab, and work offline.
+
+## Company accounts (pilot)
+
+The **Work → Company** tab adds optional sign-in and a shared company workspace, backed by Supabase (region: South Asia, Mumbai).
+
+- Sign in with a one-time email link or code. No passwords.
+- Create a company (you become Owner), invite people by email with a role (Admin, Manager, Employee), change roles, remove people. Invite links work once, for the invited email only, for 14 days.
+- Seats: 5 per company during the pilot. Seats can only be changed from the database side (billing), never from the app.
+- `supabase/schema.sql` creates the tables, functions and row-level security rules. It is safe to run again.
+- Shared Team, Tracker, Shifts, Meetings and Projects data comes in the next update. Personal tabs never leave the device.
