@@ -174,5 +174,5 @@ The **Work → Company** tab adds optional sign-in and a shared company workspac
 - Sign in with a one-time email link or code. No passwords.
 - Create a company (you become Owner), invite people by email with a role (Admin, Manager, Employee), change roles, remove people. Invite links work once, for the invited email only, for 14 days.
 - Seats: 5 per company during the pilot. Seats can only be changed from the database side (billing), never from the app.
-- `supabase/schema.sql` creates the tables, functions and row-level security rules. It is safe to run again.
+- `schema.sql` creates the tables, functions and row-level security rules. It is safe to run again.
 - Shared Team, Tracker, Shifts, Meetings and Projects data comes in the next update. Personal tabs never leave the device.
