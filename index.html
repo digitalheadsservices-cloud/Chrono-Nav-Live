@@ -4302,7 +4302,7 @@
     const back = qs.has('join') || qs.has('code') || qs.has('error_description') || hashAuth;
     const linkErr = qs.get('error_description') || hs.get('error_description');
     if (linkErr) setTimeout(() => say(/expired|invalid/i.test(linkErr) ? 'That sign-in link has expired or was already used. Enter your email again for a new one.' : linkErr.replace(/\+/g, ' '), true), 0);
-    if (qs.has('join')) { qs.delete('join'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '')); }
+    if (qs.has('join')) { qs.delete('join'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); }
     if (back && !hashAuth) setTimeout(() => views.show('company'), 0);
 
     function say(t, err){ const m = $('coMsg'); m.textContent = t || ''; m.hidden = !t; m.classList.toggle('err', !!err); }
@@ -4349,6 +4349,7 @@
 
     function draw(){
       const signed = !!user;
+      if (!signed && localStorage.getItem(JOIN_KEY) && $('coMsg').hidden) say('You have been invited to join a company. Sign in below with the email address the invite was sent to, and you will join automatically.');
       $('coOut').hidden = signed; $('coNew').hidden = !signed || !!org; $('coIn').hidden = !signed || !org;
       $('coStatus').classList.toggle('co-on', !!org);
       $('coStatusTxt').textContent = org ? `${org.name} · ${ROLE[org.role]}` : signed ? 'Signed in' : 'Not signed in';
@@ -4387,10 +4388,10 @@
     let sentTo = '';
     $('coEmailForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
       const email = kit.clean($('coEmail').value, 120).toLowerCase();
-      const { error } = await sb.auth.signInWithOtp({ email, options:{ emailRedirectTo:location.origin + location.pathname, shouldCreateUser:true } });
+      const { error } = await sb.auth.signInWithOtp({ email, options:{ emailRedirectTo:location.origin + location.pathname + (localStorage.getItem(JOIN_KEY) ? '?join=' + localStorage.getItem(JOIN_KEY) : ''), shouldCreateUser:true } });
       if (error) throw error;
       sentTo = email; $('coEmailForm').hidden = true; $('coCodeForm').hidden = false;
-      $('coSentTxt').textContent = `We emailed a sign-in link to ${email}. Open it on this device. It may take a minute; check your spam folder too.`;
+      $('coSentTxt').textContent = `We emailed a sign-in link to ${email}. Open it (any browser works)${localStorage.getItem(JOIN_KEY) ? ' and you will join the company straight away' : ''}. It may take a minute; check your spam folder too.`;
     }); });
     $('coCodeForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
       const token = $('coCode').value.replace(/\D/g, '');
