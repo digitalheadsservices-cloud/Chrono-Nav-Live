@@ -1352,6 +1352,7 @@
 
     <section class="pg shifts" id="shifts" role="tabpanel" aria-labelledby="vt-shifts" hidden>
       <div class="pg-head"><h2>// Shifts <b>· Rota &amp; timesheet</b></h2><span class="pg-status" id="shStatus"><i></i><span id="shStatusTxt">—</span></span></div>
+      <p class="sync-note" data-sync hidden></p>
       <div class="pg-kpis">
         <div class="pg-kpi"><small>Planned this week</small><b id="shPlanned">0:00</b></div>
         <div class="pg-kpi"><small>Worked this week</small><b id="shWorked">0:00</b></div>
@@ -1394,6 +1395,7 @@
 
     <section class="pg projects" id="projects" role="tabpanel" aria-labelledby="vt-projects" hidden>
       <div class="pg-head"><h2>// Projects <b>· Clients &amp; billing</b></h2><span class="pg-status"><i style="background:var(--ac)"></i><span id="pjCurTxt">USD</span></span></div>
+      <p class="sync-note" data-sync="mgr" hidden></p>
       <div class="pg-kpis">
         <div class="pg-kpi"><small>Unbilled hours</small><b id="pjUnH">0:00</b></div>
         <div class="pg-kpi"><small>Unbilled amount</small><b id="pjUnA">0</b></div>
@@ -1759,6 +1761,7 @@
 
     <section class="pg meet" id="meetings" role="tabpanel" aria-labelledby="vt-meetings" hidden>
       <div class="pg-head"><h2>// Meetings <b>· Live cost &amp; agenda</b></h2><span class="pg-status" id="mtStatus"><i></i><span id="mtStatusTxt">Not started</span></span></div>
+      <p class="sync-note" data-sync hidden></p>
       <div class="pg-grid">
         <div class="pg-col">
           <div class="mt-hero" id="mtHero">
@@ -2877,13 +2880,17 @@
   /* ---------- Meetings: live cost, agenda and speaking time ---------- */
   const meetings = (() => {
     const KEY = 'chrononav.meetings.v1', { esc, clean, num, hms, ms2 } = kit;
-    const L = load(KEY);
-    const M = Object.assign({ title:'', people:4, hourly:40, cur:'$', len:30, run:{ start:null, acc:0 }, agenda:[], cur_i:0, itemAcc:0, itemStart:null, spk:[], talking:null, talkStart:null, hist:[], overDone:false, itemDone:false }, L);
-    M.agenda = Array.isArray(M.agenda) ? M.agenda.filter(a => a && a.name).slice(0, 40).map(a => ({ name:clean(a.name, 60), min:num(a.min, 10, 1, 240), used:num(a.used, 0, 0, 1e9) })) : [];
-    M.spk = Array.isArray(M.spk) ? M.spk.filter(s => s && s.name).slice(0, 30).map(s => ({ name:clean(s.name, 30), ms:num(s.ms, 0, 0, 1e9) })) : [];
-    M.hist = Array.isArray(M.hist) ? M.hist.slice(0, 200) : [];
-    if (!M.run || typeof M.run !== 'object') M.run = { start:null, acc:0 };
-    const save = () => store(KEY, M), now = () => Date.now();
+    function norm(L){
+      const M = Object.assign({ title:'', people:4, hourly:40, cur:'$', len:30, run:{ start:null, acc:0 }, agenda:[], cur_i:0, itemAcc:0, itemStart:null, spk:[], talking:null, talkStart:null, hist:[], overDone:false, itemDone:false }, L);
+      M.agenda = Array.isArray(M.agenda) ? M.agenda.filter(a => a && a.name).slice(0, 40).map(a => ({ name:clean(a.name, 60), min:num(a.min, 10, 1, 240), used:num(a.used, 0, 0, 1e9) })) : [];
+      M.spk = Array.isArray(M.spk) ? M.spk.filter(s => s && s.name).slice(0, 30).map(s => ({ name:clean(s.name, 30), ms:num(s.ms, 0, 0, 1e9) })) : [];
+      M.hist = Array.isArray(M.hist) ? M.hist.filter(h => h && Number.isFinite(h.t)).slice(0, 200) : [];
+      if (!M.run || typeof M.run !== 'object') M.run = { start:null, acc:0 };
+      return M;
+    }
+    const M = norm(load(KEY));
+    let curKey = KEY, hook = null, who = '';
+    const save = () => { store(curKey, M); if (hook) hook(); }, now = () => Date.now();
     const el = () => M.run.acc + (M.run.start ? now() - M.run.start : 0);
     const running = () => !!M.run.start;
     const perMs = () => M.people * M.hourly / 3600000;
@@ -2910,7 +2917,7 @@
       if (!el()) return;
       stopClocks(); if (M.agenda[M.cur_i]) M.agenda[M.cur_i].used = itemEl();
       const ms = el();
-      M.hist.unshift({ t:now(), title:M.title || 'Meeting', ms, cost:Math.round(ms * perMs() * 100) / 100, cur:M.cur, people:M.people, planned:M.len,
+      M.hist.unshift({ t:now(), by:who || undefined, title:M.title || 'Meeting', ms, cost:Math.round(ms * perMs() * 100) / 100, cur:M.cur, people:M.people, planned:M.len,
         top:M.spk.slice().sort((a, b) => b.ms - a.ms).slice(0, 3).map(s => `${s.name} ${Math.round(s.ms / 60000)}m`).join(', ') });
       M.hist = M.hist.slice(0, 200); kit.chime(); reset();
     }
@@ -2937,7 +2944,7 @@
         : '<div class="pg-note">Add the people in the meeting, then tap a name when they start talking to see who dominates the airtime.</div>';
     }
     function drawHist(){
-      $('mtHist').innerHTML = M.hist.length ? M.hist.slice(0, 8).map(h => `<li><div class="grow"><b>${esc(h.title)}</b><small>${new Date(h.t).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${Math.round(h.ms / 60000)} min · ${h.people} people</small></div><span class="num">${esc(h.cur)} ${Number(h.cost).toFixed(2)}</span></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Ended meetings are saved here.</li>';
+      $('mtHist').innerHTML = M.hist.length ? M.hist.slice(0, 8).map(h => `<li><div class="grow"><b>${esc(h.title)}</b><small>${new Date(h.t).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${Math.round(h.ms / 60000)} min · ${h.people} people${h.by ? ' · ' + esc(h.by) : ''}</small></div><span class="num">${esc(h.cur)} ${Number(h.cost).toFixed(2)}</span></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Ended meetings are saved here.</li>';
       const month = new Date().toISOString().slice(0, 7), m = M.hist.filter(h => new Date(h.t).toISOString().slice(0, 7) === month);
       $('mtHistSum').textContent = m.length ? `${m.length} this month · ${Math.round(m.reduce((t, h) => t + h.ms, 0) / 3600000 * 10) / 10} h` : '';
     }
@@ -2974,7 +2981,11 @@
     $('mtExport').addEventListener('click', () => { if (!M.hist.length) return alert('No meetings saved yet: press End & save after a meeting.'); kit.csv(`chrono-nav-meetings-${kit.dayKey()}.csv`, [['Date', 'Title', 'Minutes', 'Planned (min)', 'People', 'Cost', 'Currency', 'Top speakers'], ...M.hist.map(h => [new Date(h.t).toLocaleString(), h.title, Math.round(h.ms / 60000), h.planned, h.people, h.cost, h.cur, h.top || ''])]); });
     kit.every(() => { if (running() || views.current === 'meetings') tick(); });
     draw();
-    return { draw, toggle };
+    return { draw, toggle,
+      records:() => { const r = {}; M.hist.forEach(h => { r['h' + h.t] = h; }); return r; },
+      apply:(id, data, deleted) => { const t = +String(id).slice(1); M.hist = M.hist.filter(h => h.t !== t); if (!deleted && data && Number.isFinite(data.t)) { M.hist.push(data); M.hist.sort((a, b) => b.t - a.t); M.hist = M.hist.slice(0, 200); } store(curKey, M); draw(); },
+      use:key => { curKey = key; const live = running(), keep = { title:M.title, people:M.people, hourly:M.hourly, cur:M.cur, len:M.len, run:M.run, agenda:M.agenda, cur_i:M.cur_i, itemAcc:M.itemAcc, itemStart:M.itemStart, spk:M.spk, talking:M.talking, talkStart:M.talkStart }; Object.assign(M, norm(load(key)), live ? keep : {}); draw(); },
+      noDelete:true, set hook(f){ hook = f; }, set who(v){ who = v; } };
   })();
 
   /* ---------- World clock: pinned cities, working hours, meeting overlap ---------- */
@@ -3529,7 +3540,7 @@
     Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n])));
     addEventListener('storage', e => { if (e.key === curKey){ Object.assign(T, norm(load(curKey)), { currency:T.currency, idle:T.idle }); dirty = true; } });   // stay in sync across tabs
     // ----- company sync -----
-    function use(key){ curKey = key; const keep = { currency:T.currency, idle:T.idle }; Object.assign(T, norm(load(key)), keep); $('tkProjectList').innerHTML = ''; Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n]))); dirty = true; }
+    function use(key){ curKey = key; const keep = { currency:T.currency, idle:T.idle }; Object.assign(T, norm(load(key)), keep); if (T.running) fillForm(T.running); $('tkProjectList').innerHTML = ''; Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n]))); dirty = true; }
     function apply(id, data, deleted){
       T.entries = T.entries.filter(x => x.id !== id);
       if (deleted || !data){ if (T.running && T.running.id === id) T.running = null; }
@@ -3653,7 +3664,8 @@
     const KEY = 'chrononav.shifts.v1', { esc, num, p2, hm } = kit, DAY = 86400000;
     const L = load(KEY);
     const S = { plan:L.plan && typeof L.plan === 'object' ? L.plan : {}, limit:num(L.limit, 40, 1, 100), week:0, sel:null };
-    const save = () => store(KEY, { plan:S.plan, limit:S.limit });
+    let curKey = KEY, hook = null, canEdit = true;
+    const save = () => { store(curKey, { plan:S.plan, limit:S.limit }); if (hook) hook(); };
     const TPL = [['Morning', '06:00', '14:00', 30], ['Day', '09:00', '17:00', 30], ['Evening', '14:00', '22:00', 30], ['Night', '22:00', '06:00', 30], ['Half day', '09:00', '13:00', 0]];
     const okT = t => /^\d{2}:\d{2}$/.test(t);
     const monday = off => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + off * 7); return d; };
@@ -3702,6 +3714,7 @@
       viewBadge('shifts', sched.length ? `${sched.length} on shift${late.length ? ` · ${late.length} late` : ''}` : 'Rota · timesheet', late.length > 0);
     }
     function edit(sid, k){
+      if (!canEdit) return;
       S.sel = { sid, k }; const s = team.staff().find(x => x.id === sid), sh = get(sid, k) || { from:'09:00', to:'17:00', brk:30 };
       $('shEdit').hidden = false; $('shEditTitle').textContent = `${s ? s.name : ''} · ${new Date(k + 'T00:00').toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'short' })}`;
       $('shFrom').value = sh.from; $('shTo').value = sh.to; $('shBrk').value = sh.brk || 0; draw();
@@ -3722,6 +3735,7 @@
       const D = days(), P = D.map(d => { const x = new Date(d); x.setDate(x.getDate() - 7); return key(x); });
       const has = team.staff().some(s => D.some(d => get(s.id, key(d))));
       if (has && !confirm('Replace this week\'s shifts with last week\'s?')) return;
+      if (!canEdit) return;
       team.staff().forEach(s => D.forEach((d, i) => put(s.id, key(d), get(s.id, P[i]) ? Object.assign({}, get(s.id, P[i])) : null))); save(); draw();
     });
     $('shLimit').value = S.limit;
@@ -3737,17 +3751,26 @@
     kit.every(() => { if (views.current === 'shifts' ? Date.now() - last > 15000 : Date.now() - last > 60000){ last = Date.now(); views.current === 'shifts' ? draw() : kpis(); } });
     kit.pages.shifts = () => { last = Date.now(); draw(); };
     draw();
-    return { draw };
+    const plain = o => o && typeof o === 'object' ? o : {};
+    return { draw,
+      records:() => { const r = {}; for (const [sid, d] of Object.entries(S.plan)) if (d && Object.keys(d).length) r[sid] = d; return r; },
+      apply:(id, data, deleted) => { if (deleted || !data || !Object.keys(plain(data)).length) delete S.plan[id]; else S.plan[id] = plain(data); store(curKey, { plan:S.plan, limit:S.limit }); draw(); },
+      use:key => { curKey = key; S.plan = plain(load(key).plan); S.sel = null; $('shEdit').hidden = true; draw(); },
+      set hook(f){ hook = f; },
+      set canEdit(v){ canEdit = !!v; if (!v){ S.sel = null; $('shEdit').hidden = true; } $('shCopy').hidden = !v; } };
   })();
 
   /* ---------- Projects: clients, budgets and invoices (time from Tracker + manual hours) ---------- */
   const projects = (() => {
     const KEY = 'chrononav.projects.v1', { esc, clean, num, hm, dayKey } = kit, H = 3600000;
-    const L = load(KEY);
-    const P = { list:Array.isArray(L.list) ? L.list.filter(p => p && p.name).slice(0, 200).map(p => ({ id:String(p.id || kit.id()), name:clean(p.name, 80), client:clean(p.client, 60), rate:num(p.rate, 0, 0, 1e5), budget:num(p.budget, 0, 0, 1e5) })) : [],
-      manual:Array.isArray(L.manual) ? L.manual.filter(m => m && m.pid && Number.isFinite(+m.t)).slice(0, 5000) : [], billed:L.billed && typeof L.billed === 'object' ? L.billed : {}, invNo:num(L.invNo, 1, 1, 1e6), from:clean(L.from, 80), pay:clean(L.pay, 160), tax:num(L.tax, 0, 0, 50), edit:null };
-    const save = () => store(KEY, { list:P.list, manual:P.manual, billed:P.billed, invNo:P.invNo, from:P.from, pay:P.pay, tax:P.tax });
-    const trk = () => { const s = tracker._state; return { cur:s.currency, entries:(s.running ? s.entries.concat([Object.assign({}, s.running, { end:Date.now(), live:true })]) : s.entries) }; };
+    const norm = L => ({ list:Array.isArray(L.list) ? L.list.filter(p => p && p.name).slice(0, 200).map(p => ({ id:String(p.id || kit.id()), name:clean(p.name, 80), client:clean(p.client, 60), rate:num(p.rate, 0, 0, 1e5), budget:num(p.budget, 0, 0, 1e5) })) : [],
+      manual:Array.isArray(L.manual) ? L.manual.filter(m => m && m.pid && Number.isFinite(+m.t)).slice(0, 5000) : [], billed:L.billed && typeof L.billed === 'object' ? L.billed : {}, invNo:num(L.invNo, 1, 1, 1e6), from:clean(L.from, 80), pay:clean(L.pay, 160), tax:num(L.tax, 0, 0, 50), edit:null });
+    const P = norm(load(KEY));
+    let curKey = KEY, hook = null, extra = null;
+    const keep = () => ({ list:P.list, manual:P.manual, billed:P.billed, invNo:P.invNo, from:P.from, pay:P.pay, tax:P.tax });
+    const save = () => { store(curKey, keep()); if (hook) hook(); };
+    const live = e => e.end == null ? Object.assign({}, e, { end:Date.now(), live:true }) : e;
+    const trk = () => { const s = tracker._state, mine = s.running ? s.entries.concat([live(s.running)]) : s.entries; return { cur:s.currency, entries:extra ? mine.concat(extra().map(live)) : mine }; };
     const money = v => { try { return new Intl.NumberFormat(undefined, { style:'currency', currency:trk().cur }).format(v); } catch (e) { return v.toFixed(2); } };
     const byName = n => P.list.find(p => p.name.toLowerCase() === String(n).toLowerCase());
     function items(){ // every billable piece of time, tagged with its project
@@ -3835,7 +3858,17 @@
     let last = 0; kit.every(() => { if (Date.now() - last > (views.current === 'projects' ? 10000 : 60000)){ last = Date.now(); draw(); } });
     kit.pages.projects = () => { last = Date.now(); draw(); };
     draw();
-    return { draw };
+    return { draw,
+      records:() => { const r = {}; P.list.forEach(p => { r['p:' + p.id] = p; }); P.manual.forEach(m => { r['m:' + m.id] = m; }); r.settings = { billed:P.billed, invNo:P.invNo, from:P.from, pay:P.pay, tax:P.tax }; return r; },
+      apply:(id, data, deleted) => {
+        const kind = id.slice(0, 2), x = id.slice(2);
+        if (id === 'settings') { if (data && !deleted) { const n = norm(data); Object.assign(P, { billed:n.billed, invNo:n.invNo, from:n.from, pay:n.pay, tax:n.tax }); } }
+        else if (kind === 'p:') { P.list = P.list.filter(p => p.id !== x); if (!deleted && data) P.list.push(norm({ list:[Object.assign({}, data, { id:x })] }).list[0]); }
+        else if (kind === 'm:') { P.manual = P.manual.filter(m => String(m.id) !== x); if (!deleted && data && data.pid) P.manual.push(data); }
+        store(curKey, keep()); draw();
+      },
+      use:key => { curKey = key; const n = norm(load(key)); delete n.edit; Object.assign(P, n); draw(); },
+      set hook(f){ hook = f; }, set extra(f){ extra = f; draw(); } };
   })();
 
   /* ---------- Focus: deep-work sessions, goal, streak and heat-map ---------- */
@@ -4532,7 +4565,8 @@
     function note(){
       const t = !org ? '' : err ? `⚠ ${err}` : !navigator.onLine ? `Offline · ${pending()} change${pending() === 1 ? '' : 's'} will sync when you reconnect` :
         pending() ? `Syncing ${pending()} change${pending() === 1 ? '' : 's'}…` : `Shared with ${org.name} · live${lastOk ? ' · synced ' + new Date(lastOk).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ''}`;
-      document.querySelectorAll('[data-sync]').forEach(el => { el.textContent = t; el.hidden = !t; el.classList.toggle('warn', !!err || (!navigator.onLine && pending() > 0)); });
+      document.querySelectorAll('[data-sync]').forEach(el => { const solo = el.dataset.sync === 'mgr' && org && !mgr(), x = solo ? 'Billing stays on this device. Only managers, admins and the owner share projects with the company.' : t;
+        el.textContent = x; el.hidden = !x; el.classList.toggle('warn', !solo && (!!err || (!navigator.onLine && pending() > 0))); });
     }
 
     function queue(module, id, deleted){
@@ -4543,13 +4577,26 @@
     team.hook = (sid, del) => queue('team', sid, del);
     tracker.hook = (id, del) => queue('tracker', id, del);
 
+    // Shifts, Meetings and Projects: after each save, send only the items that changed
+    const DOCS = { shifts, meetings, projects }, snap = { shifts:{}, meetings:{}, projects:{} }, live = { shifts:false, meetings:false, projects:false };
+    const J = v => JSON.stringify(v);
+    const snapshot = m => { snap[m] = {}; for (const [id, d] of Object.entries(DOCS[m].records())) snap[m][id] = J(d); };
+    function diff(m){
+      if (!org || !live[m]) return;
+      const now = DOCS[m].records();
+      for (const [id, d] of Object.entries(now)) { const j = J(d); if (snap[m][id] !== j) { snap[m][id] = j; queue(m, id); } }
+      for (const id of Object.keys(snap[m])) if (!(id in now)) { delete snap[m][id]; if (!DOCS[m].noDelete) queue(m, id, true); }
+    }
+    for (const m in DOCS) DOCS[m].hook = () => diff(m);
+    projects.extra = () => org && mgr() ? Object.values(others).map(o => o.data).filter(d => d && d.start) : [];
+
     async function flush(){
       if (!org || !sb || flushing || !navigator.onLine) return note();
       flushing = true;
       try {
         for (const [k, x] of Object.entries(S.outbox)) {
           if (x.org !== org.id) continue;
-          let data = x.module === 'team' ? team.card(x.id) : tracker.find(x.id);
+          let data = x.module === 'team' ? team.card(x.id) : x.module === 'tracker' ? tracker.find(x.id) : x.deleted ? null : DOCS[x.module].records()[x.id];
           if (x.module === 'tracker' && data) data = Object.assign({}, data, { who:me });
           const row = { org_id:org.id, module:x.module, id:x.id, data:data || {}, deleted:x.deleted || !data };
           const { error } = await sb.from('records').upsert(row, { onConflict:'org_id,module,id' });
@@ -4568,6 +4615,10 @@
         if (r.owner_id === user.id) tracker.apply(r.id, r.data, r.deleted);
         else { if (r.deleted) delete others[r.id]; else others[r.id] = { owner:r.owner_id, data:r.data }; teamTime(); }
       }
+      else if (DOCS[r.module] && live[r.module]) {
+        DOCS[r.module].apply(r.id, r.data, r.deleted);
+        if (r.deleted) delete snap[r.module][r.id]; else snap[r.module][r.id] = J(DOCS[r.module].records()[r.id]);
+      }
     }
 
     async function pull(module){
@@ -4581,7 +4632,7 @@
         if (data.length < 500) break;
       }
     }
-    async function pullAll(){ if (!org || !sb || !navigator.onLine) return; try { await flush(); await pull('team'); await pull('tracker'); err = ''; lastOk = Date.now(); } catch (e) { err = 'Could not reach the company workspace. Your changes are kept and will sync later.'; } note(); }
+    async function pullAll(){ if (!org || !sb || !navigator.onLine) return; try { await flush(); for (const m of ['team', 'tracker', 'shifts', 'meetings'].concat(live.projects ? ['projects'] : [])) await pull(m); err = ''; lastOk = Date.now(); } catch (e) { err = 'Could not reach the company workspace. Your changes are kept and will sync later.'; } note(); }
 
     function teamTime(){
       const box = $('tkTeamTime');
@@ -4618,8 +4669,12 @@
         if (channel) { sb && sb.removeChannel(channel); channel = null; }
         clearInterval(poll); for (const k in others) delete others[k];
         org = o ? { id:o.id, name:o.name } : null; user = u || null;
-        if (!org) { team.perm = null; team.use('chrononav.team.v1'); tracker.use('chrononav.tracker.v1'); team.mode(null); teamTime(); note(); return; }
+        if (!org) { team.perm = null; team.use('chrononav.team.v1'); tracker.use('chrononav.tracker.v1'); team.mode(null);
+          for (const m in DOCS) { live[m] = false; DOCS[m].use(`chrononav.${m}.v1`); }
+          shifts.canEdit = true; meetings.who = ''; teamTime(); note(); return; }
         team.use(`chrononav.team.org.${org.id}`); tracker.use(`chrononav.tracker.org.${org.id}.${user.id}`);
+        for (const m of ['shifts', 'meetings']) { DOCS[m].use(`chrononav.${m}.org.${org.id}`); snapshot(m); live[m] = true; }
+        live.projects = null;   // decided below, once the role is known
         channel = sb.channel(`org-${org.id}`)
           .on('postgres_changes', { event:'*', schema:'public', table:'records', filter:`org_id=eq.${org.id}` }, p => { if (p.new && p.new.module) applyRow(p.new); })
           .subscribe();
@@ -4629,6 +4684,11 @@
       const mine = members.find(m => m.user_id === user.id);
       me = (mine && mine.display_name) || (user.email || '').split('@')[0];
       team.perm = s => mgr() ? { clock:true, edit:true } : { clock:s.userId === user.id, edit:false };
+      shifts.canEdit = mgr(); meetings.who = me;
+      if (live.projects !== mgr()) {        // billing is shared with managers only; employees keep a private copy
+        projects.use(mgr() ? `chrononav.projects.org.${org.id}` : 'chrononav.projects.v1'); snapshot('projects');
+        const was = live.projects; live.projects = mgr(); if (was === false && mgr()) pullAll();
+      }
       team.mode({ canAdd:mgr(), members:members.map(m => ({ id:m.user_id, name:m.display_name || m.email })) });
       if (!same) pullAll().then(() => { if (!mgr() && !team.staff().some(s => s.userId === user.id)) team.addMine(user.id, me); });
       note();
@@ -4638,8 +4698,15 @@
       let cards = 0, entries = 0;
       if (mgr()) for (const { id, data } of team.personal()) if (data && !team.staff().some(s => s.id === id)) { team.apply(id, data, false); queue('team', id); cards++; }
       for (const e of tracker.personal()) if (!tracker.find(e.id)) { tracker.apply(e.id, e, false); queue('tracker', e.id); entries++; }
+      let more = 0;
+      const copy = (m, key, rec) => { const have = DOCS[m].records(); for (const [id, d] of Object.entries(rec(load(key)))) if (!(id in have)) { DOCS[m].apply(id, d, false); more++; } diff(m); };
+      copy('meetings', 'chrononav.meetings.v1', L => Object.fromEntries((Array.isArray(L.hist) ? L.hist : []).filter(h => h && Number.isFinite(h.t)).map(h => ['h' + h.t, h])));
+      if (mgr()) {
+        copy('shifts', 'chrononav.shifts.v1', L => L.plan && typeof L.plan === 'object' ? L.plan : {});
+        copy('projects', 'chrononav.projects.v1', L => Object.fromEntries([...(Array.isArray(L.list) ? L.list : []).filter(p => p && p.id && p.name).map(p => ['p:' + p.id, p]), ...(Array.isArray(L.manual) ? L.manual : []).filter(x => x && x.id && x.pid).map(x => ['m:' + x.id, x])]));
+      }
       await flush();
-      return `Copied ${cards} employee card${cards === 1 ? '' : 's'} and ${entries} time entr${entries === 1 ? 'y' : 'ies'} to ${org.name}.` + (mgr() ? '' : ' (Employee cards can only be added by managers.)');
+      return `Copied ${cards} employee card${cards === 1 ? '' : 's'}, ${entries} time entr${entries === 1 ? 'y' : 'ies'} and ${more} shift, meeting and project item${more === 1 ? '' : 's'} to ${org.name}.` + (mgr() ? '' : ' (Employee cards, shifts and projects can only be shared by managers.)');
     }
     addEventListener('online', pullAll); addEventListener('offline', note);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) pullAll(); });
