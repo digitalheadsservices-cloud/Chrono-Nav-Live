@@ -759,7 +759,7 @@
   .sync-note.warn{ border-color:rgba(255,181,71,.5); background:rgba(255,181,71,.08); color:#ffe2b3; }
   .tk-teamtime{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 14px; padding:9px 12px; border:1px solid var(--line-2); background:rgba(0,0,0,.25); font-size:.8rem; color:var(--muted); }
   .tk-teamtime b{ font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac); font-weight:400; }
-  .tk-teamtime span i{ font-style:normal; color:var(--text); } .tk-teamtime span.live{ color:#ffb0b6; } .tk-teamtime span.live::before{ content:'● '; color:#ff5d6c; }
+  .tk-teamtime span i{ font-style:normal; color:var(--text); } .tk-teamtime em{ font-style:normal; } .tk-teamtime .st-work em{ color:#7dffa8; } .tk-teamtime .st-break em{ color:#ffb547; } .tk-teamtime .st-off em{ color:var(--muted); } .tk-teamtime span.live{ color:#ffb0b6; } .tk-teamtime span.live::before{ content:'● '; color:#ff5d6c; }
   .tm-card button[disabled]{ opacity:.35; cursor:not-allowed; }
   .co-msg{ margin:0 0 16px; padding:10px 14px; border:1px solid var(--line-2); background:rgba(var(--ac-rgb),.08); font-size:.85rem; }
   .co-msg.err{ border-color:#ff5d6c; background:rgba(255,93,108,.1); color:#ffd2d6; }
@@ -4593,9 +4593,21 @@
         p.ms += (data.end == null ? now : data.end) - data.start; if (data.end == null) p.live = data.project;
         if (data.who) p.who = data.who;
       }
-      const list = Object.values(by).sort((a, b) => b.ms - a.ms);
+      // add each person's Team clock-in status (On duty / On break / Off duty) from their Team card
+      const day = team.keyOf(now), rows = [];
+      for (const c of team.staff()) {
+        const st = team.state(c.id), duty = team.worked(c.id, day);
+        if (st === 'off' && !duty) continue;
+        const t = c.userId && by[c.userId]; if (c.userId) delete by[c.userId];
+        rows.push({ who:c.name, st, duty, ms:t ? t.ms : 0, live:t ? t.live : null });
+      }
+      Object.values(by).forEach(p => rows.push({ who:p.who, st:null, duty:0, ms:p.ms, live:p.live }));
+      rows.sort((a, b) => (b.st === 'work') - (a.st === 'work') || (b.duty + b.ms) - (a.duty + a.ms));
+      const ST = { work:'Working', break:'On break', off:'Off duty' };
       box.hidden = false;
-      box.innerHTML = `<b>Team time today</b>` + (list.length ? list.map(p => `<span class="${p.live ? 'live' : ''}">${kit.esc(p.who)} <i>${kit.hm(p.ms)}</i>${p.live ? ` · tracking ${kit.esc(p.live)}` : ''}</span>`).join('') : '<span>No one else has tracked time today yet.</span>');
+      box.innerHTML = `<b>Team time today</b>` + (rows.length ? rows.map(p => `<span class="${p.live ? 'live' : ''} ${p.st ? 'st-' + p.st : ''}">${kit.esc(p.who)}` +
+        (p.st ? ` · <em>${ST[p.st]}</em> <i>${kit.hm(p.duty)}</i> on duty` : '') +
+        (p.ms || p.live ? ` · <i>${kit.hm(p.ms)}</i> tracked` : '') + (p.live ? ` · tracking ${kit.esc(p.live)}` : '') + `</span>`).join('') : '<span>No one has clocked in or tracked time today yet.</span>');
     }
     kit.every(() => { if (org && views.current === 'tracker' && Date.now() - (teamTime.t || 0) > 15000) { teamTime.t = Date.now(); teamTime(); } });
 
