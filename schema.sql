@@ -220,14 +220,14 @@ create policy invites_delete on public.invites for delete using (public.is_admin
 
 -- Records:
 --   managers, admins and owners read and write everything in their company;
---   employees read team, shifts and meetings, but only their own time-tracker entries, and no projects or invoices;
+--   employees read team and shifts, but only their own time-tracker entries and meetings, and no projects or invoices;
 --   employees write only their own rows in team, tracker and meetings, and can clock in on the team card linked to them.
 drop policy if exists records_read   on public.records;
 drop policy if exists records_insert on public.records;
 drop policy if exists records_update on public.records;
 create policy records_read on public.records for select using (
   public.is_manager(org_id)
-  or (public.is_member(org_id) and (module in ('team','shifts','meetings') or (module = 'tracker' and owner_id = auth.uid())))
+  or (public.is_member(org_id) and (module in ('team','shifts') or (module in ('tracker','meetings') and owner_id = auth.uid())))
 );
 create policy records_insert on public.records for insert with check (
   public.is_manager(org_id)

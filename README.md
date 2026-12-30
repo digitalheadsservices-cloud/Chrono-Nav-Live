@@ -179,6 +179,6 @@ The **Work → Company** tab adds optional sign-in and a shared company workspac
 - Offline-first: changes are queued on the device and sent when the connection returns; other devices get them within seconds, or at the next minute's check.
 - **Bring my data** (Company tab) copies this device's existing Team cards and Tracker entries into the company once. Signing out brings back the personal, device-only copy.
 - **Shifts**: managers plan the rota once; everyone sees their own and their colleagues' shifts. Employees can view but not change them.
-- **Meetings**: every saved meeting summary (cost, length, top speakers, who ran it) is shared with the company.
+- **Meetings**: saved meeting summaries (cost, length, agenda, speakers, who ran it) are shared with managers, admins and the owner. Employees see only the meetings they ran. Each past meeting can be downloaded on its own as a CSV.
 - **Projects**: clients, rates, manual hours and invoice settings are shared with managers, admins and the owner only, and invoices include everyone's Tracker time. Employees keep a private, device-only copy.
 - Personal tabs (Focus, Habits, Alarms, Sleep, Faith and so on) never leave the device.

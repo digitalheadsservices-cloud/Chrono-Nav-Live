@@ -759,7 +759,8 @@
   .sync-note.warn{ border-color:rgba(255,181,71,.5); background:rgba(255,181,71,.08); color:#ffe2b3; }
   .tk-teamtime{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 14px; padding:9px 12px; border:1px solid var(--line-2); background:rgba(0,0,0,.25); font-size:.8rem; color:var(--muted); }
   .tk-teamtime b{ font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac); font-weight:400; }
-  .tk-teamtime span i{ font-style:normal; color:var(--text); } .tk-teamtime em{ font-style:normal; } .tk-teamtime .st-work em{ color:#7dffa8; } .tk-teamtime .st-break em{ color:#ffb547; } .tk-teamtime .st-off em{ color:var(--muted); } .tk-teamtime span.live{ color:#ffb0b6; } .tk-teamtime span.live::before{ content:'● '; color:#ff5d6c; }
+  .tk-teamtime span i{ font-style:normal; color:var(--text); }
+  .mt-dl{ margin-left:8px; background:none; border:1px solid var(--line); color:var(--muted); border-radius:4px; padding:2px 7px; cursor:pointer; font:inherit; } .mt-dl:hover{ color:var(--text); border-color:currentColor; } .tk-teamtime em{ font-style:normal; } .tk-teamtime .st-work em{ color:#7dffa8; } .tk-teamtime .st-break em{ color:#ffb547; } .tk-teamtime .st-off em{ color:var(--muted); } .tk-teamtime span.live{ color:#ffb0b6; } .tk-teamtime span.live::before{ content:'● '; color:#ff5d6c; }
   .tm-card button[disabled]{ opacity:.35; cursor:not-allowed; }
   .co-msg{ margin:0 0 16px; padding:10px 14px; border:1px solid var(--line-2); background:rgba(var(--ac-rgb),.08); font-size:.85rem; }
   .co-msg.err{ border-color:#ff5d6c; background:rgba(255,93,108,.1); color:#ffd2d6; }
@@ -2889,7 +2890,7 @@
       return M;
     }
     const M = norm(load(KEY));
-    let curKey = KEY, hook = null, who = '';
+    let curKey = KEY, hook = null, who = '', uid = '';
     const save = () => { store(curKey, M); if (hook) hook(); }, now = () => Date.now();
     const el = () => M.run.acc + (M.run.start ? now() - M.run.start : 0);
     const running = () => !!M.run.start;
@@ -2917,7 +2918,7 @@
       if (!el()) return;
       stopClocks(); if (M.agenda[M.cur_i]) M.agenda[M.cur_i].used = itemEl();
       const ms = el();
-      M.hist.unshift({ t:now(), by:who || undefined, title:M.title || 'Meeting', ms, cost:Math.round(ms * perMs() * 100) / 100, cur:M.cur, people:M.people, planned:M.len,
+      M.hist.unshift({ t:now(), by:who || undefined, uid:uid || undefined, agenda:M.agenda.map(a => ({ name:a.name, min:a.min, used:a.used })), spk:M.spk.map(x => ({ name:x.name, ms:x.ms })), title:M.title || 'Meeting', ms, cost:Math.round(ms * perMs() * 100) / 100, cur:M.cur, people:M.people, planned:M.len,
         top:M.spk.slice().sort((a, b) => b.ms - a.ms).slice(0, 3).map(s => `${s.name} ${Math.round(s.ms / 60000)}m`).join(', ') });
       M.hist = M.hist.slice(0, 200); kit.chime(); reset();
     }
@@ -2944,7 +2945,7 @@
         : '<div class="pg-note">Add the people in the meeting, then tap a name when they start talking to see who dominates the airtime.</div>';
     }
     function drawHist(){
-      $('mtHist').innerHTML = M.hist.length ? M.hist.slice(0, 8).map(h => `<li><div class="grow"><b>${esc(h.title)}</b><small>${new Date(h.t).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${Math.round(h.ms / 60000)} min · ${h.people} people${h.by ? ' · ' + esc(h.by) : ''}</small></div><span class="num">${esc(h.cur)} ${Number(h.cost).toFixed(2)}</span></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Ended meetings are saved here.</li>';
+      $('mtHist').innerHTML = M.hist.length ? M.hist.slice(0, 8).map(h => `<li><div class="grow"><b>${esc(h.title)}</b><small>${new Date(h.t).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${Math.round(h.ms / 60000)} min · ${h.people} people${h.by ? ' · ' + esc(h.by) : ''}</small></div><span class="num">${esc(h.cur)} ${Number(h.cost).toFixed(2)}</span><button class="mt-dl" data-dl="${h.t}" title="Download this meeting (CSV)" aria-label="Download ${esc(h.title)} as CSV">⤓</button></li>`).join('') : '<li style="display:block;color:var(--muted);font-size:.84rem">Ended meetings are saved here.</li>';
       const month = new Date().toISOString().slice(0, 7), m = M.hist.filter(h => new Date(h.t).toISOString().slice(0, 7) === month);
       $('mtHistSum').textContent = m.length ? `${m.length} this month · ${Math.round(m.reduce((t, h) => t + h.ms, 0) / 3600000 * 10) / 10} h` : '';
     }
@@ -2978,6 +2979,15 @@
     $('mtSpkForm').addEventListener('submit', e => { e.preventDefault(); const n = clean($('mtSpkName').value, 30); if (!n || M.spk.length >= 30) return; M.spk.push({ name:n, ms:0 }); $('mtSpkName').value = ''; save(); drawSpk(); });
     $('mtSpk').addEventListener('click', e => { const b = e.target.closest('[data-spk]'); if (b) speak(+b.dataset.spk); });
     $('mtSpk').addEventListener('contextmenu', e => { const b = e.target.closest('[data-spk]'); if (!b) return; e.preventDefault(); const i = +b.dataset.spk; if (confirm(`Remove ${M.spk[i].name}?`)){ if (M.talking === i){ M.talking = null; M.talkStart = null; } else if (M.talking > i) M.talking--; M.spk.splice(i, 1); save(); drawSpk(); } });
+    $('mtHist').addEventListener('click', e => {
+      const b = e.target.closest('[data-dl]'); if (!b) return;
+      const h = M.hist.find(x => String(x.t) === b.dataset.dl); if (!h) return;
+      const min = v => Math.round(v / 6000) / 10, rows = [['Meeting', h.title], ['Date', new Date(h.t).toLocaleString()], ['Run by', h.by || ''], ['Length (min)', min(h.ms)], ['Planned (min)', h.planned], ['People', h.people], ['Cost', h.cost], ['Currency', h.cur], []];
+      if (Array.isArray(h.agenda) && h.agenda.length) rows.push(['Agenda item', 'Planned (min)', 'Used (min)', 'Over / under (min)'], ...h.agenda.map(a => [a.name, a.min, min(a.used), Math.round((min(a.used) - a.min) * 10) / 10]), []);
+      if (Array.isArray(h.spk) && h.spk.length) rows.push(['Speaker', 'Talking time (min)', 'Share of meeting'], ...h.spk.slice().sort((a, c) => c.ms - a.ms).map(x => [x.name, min(x.ms), h.ms ? Math.round(100 * x.ms / h.ms) + '%' : '']));
+      else if (h.top) rows.push(['Top speakers', h.top]);
+      kit.csv(`chrono-nav-meeting-${kit.dayKey(h.t)}-${String(h.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'meeting'}.csv`, rows);
+    });
     $('mtExport').addEventListener('click', () => { if (!M.hist.length) return alert('No meetings saved yet: press End & save after a meeting.'); kit.csv(`chrono-nav-meetings-${kit.dayKey()}.csv`, [['Date', 'Title', 'Minutes', 'Planned (min)', 'People', 'Cost', 'Currency', 'Top speakers'], ...M.hist.map(h => [new Date(h.t).toLocaleString(), h.title, Math.round(h.ms / 60000), h.planned, h.people, h.cost, h.cur, h.top || ''])]); });
     kit.every(() => { if (running() || views.current === 'meetings') tick(); });
     draw();
@@ -2985,7 +2995,7 @@
       records:() => { const r = {}; M.hist.forEach(h => { r['h' + h.t] = h; }); return r; },
       apply:(id, data, deleted) => { const t = +String(id).slice(1); M.hist = M.hist.filter(h => h.t !== t); if (!deleted && data && Number.isFinite(data.t)) { M.hist.push(data); M.hist.sort((a, b) => b.t - a.t); M.hist = M.hist.slice(0, 200); } store(curKey, M); draw(); },
       use:key => { curKey = key; const live = running(), keep = { title:M.title, people:M.people, hourly:M.hourly, cur:M.cur, len:M.len, run:M.run, agenda:M.agenda, cur_i:M.cur_i, itemAcc:M.itemAcc, itemStart:M.itemStart, spk:M.spk, talking:M.talking, talkStart:M.talkStart }; Object.assign(M, norm(load(key)), live ? keep : {}); draw(); },
-      noDelete:true, set hook(f){ hook = f; }, set who(v){ who = v; } };
+      noDelete:true, set hook(f){ hook = f; }, set who(v){ who = v; }, set uid(v){ uid = v; } };
   })();
 
   /* ---------- World clock: pinned cities, working hours, meeting overlap ---------- */
@@ -4615,6 +4625,9 @@
         if (r.owner_id === user.id) tracker.apply(r.id, r.data, r.deleted);
         else { if (r.deleted) delete others[r.id]; else others[r.id] = { owner:r.owner_id, data:r.data }; teamTime(); }
       }
+      else if (r.module === 'meetings' && !mgr() && r.owner_id && r.owner_id !== user.id) {
+        if (DOCS.meetings.records()[r.id]) { DOCS.meetings.apply(r.id, null, true); delete snap.meetings[r.id]; }
+      }
       else if (DOCS[r.module] && live[r.module]) {
         DOCS[r.module].apply(r.id, r.data, r.deleted);
         if (r.deleted) delete snap[r.module][r.id]; else snap[r.module][r.id] = J(DOCS[r.module].records()[r.id]);
@@ -4671,7 +4684,7 @@
         org = o ? { id:o.id, name:o.name } : null; user = u || null;
         if (!org) { team.perm = null; team.use('chrononav.team.v1'); tracker.use('chrononav.tracker.v1'); team.mode(null);
           for (const m in DOCS) { live[m] = false; DOCS[m].use(`chrononav.${m}.v1`); }
-          shifts.canEdit = true; meetings.who = ''; teamTime(); note(); return; }
+          shifts.canEdit = true; meetings.who = ''; meetings.uid = ''; teamTime(); note(); return; }
         team.use(`chrononav.team.org.${org.id}`); tracker.use(`chrononav.tracker.org.${org.id}.${user.id}`);
         for (const m of ['shifts', 'meetings']) { DOCS[m].use(`chrononav.${m}.org.${org.id}`); snapshot(m); live[m] = true; }
         live.projects = null;   // decided below, once the role is known
@@ -4684,7 +4697,12 @@
       const mine = members.find(m => m.user_id === user.id);
       me = (mine && mine.display_name) || (user.email || '').split('@')[0];
       team.perm = s => mgr() ? { clock:true, edit:true } : { clock:s.userId === user.id, edit:false };
-      shifts.canEdit = mgr(); meetings.who = me;
+      shifts.canEdit = mgr(); meetings.who = me; meetings.uid = user.id;
+      if (!mgr()) {                          // employees only keep the meetings they ran
+        let gone = 0;
+        for (const [id, h] of Object.entries(meetings.records())) if (h.uid ? h.uid !== user.id : h.by !== me) { meetings.apply(id, null, true); delete snap.meetings[id]; gone++; }
+        if (gone) { delete S.since[`${org.id}|meetings`]; save(); }
+      }
       if (live.projects !== mgr()) {        // billing is shared with managers only; employees keep a private copy
         projects.use(mgr() ? `chrononav.projects.org.${org.id}` : 'chrononav.projects.v1'); snapshot('projects');
         const was = live.projects; live.projects = mgr(); if (was === false && mgr()) pullAll();
