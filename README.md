@@ -175,4 +175,7 @@ The **Work → Company** tab adds optional sign-in and a shared company workspac
 - Create a company (you become Owner), invite people by email with a role (Admin, Manager, Employee), change roles, remove people. Invite links work once, for the invited email only, for 14 days.
 - Seats: 5 per company during the pilot. Seats can only be changed from the database side (billing), never from the app.
 - `schema.sql` creates the tables, functions and row-level security rules. It is safe to run again.
-- Shared Team, Tracker, Shifts, Meetings and Projects data comes in the next update. Personal tabs never leave the device.
+- **Team** and **Tracker** are shared live with the company. Managers, admins and owners see and edit every team card and see everyone's tracked time ("Team time today"). Employees clock in only on the card linked to their account (created for them automatically) and see only their own time entries.
+- Offline-first: changes are queued on the device and sent when the connection returns; other devices get them within seconds, or at the next minute's check.
+- **Bring my data** (Company tab) copies this device's existing Team cards and Tracker entries into the company once. Signing out brings back the personal, device-only copy.
+- Shifts, Meetings and Projects sharing comes next. Personal tabs never leave the device.

@@ -691,6 +691,7 @@
   .tm-lb b{ font-family:'Share Tech Mono', monospace; font-weight:400; color:var(--tm); }
   .tm-form{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .tm-form label{ display:flex; flex-direction:column; gap:5px; font-family:'Share Tech Mono', monospace; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); min-width:0; }
+  .tm-form select{ background:#071018; border:1px solid var(--line-2); color:var(--text); padding:9px; font-size:.9rem; width:100%; min-width:0; }
   .tm-form input{ background:rgba(0,0,0,.35); border:1px solid var(--line-2); color:var(--text); padding:9px; font-size:.9rem; width:100%; min-width:0; }
   .tm-form input:focus{ outline:none; border-color:var(--tm); }
   .tm-form .full{ grid-column:1 / -1; }
@@ -754,6 +755,12 @@
   .pg-status{ font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px; }
   .pg-status i{ width:8px; height:8px; border-radius:50%; background:var(--muted); }
   #company a:not(.pg-btn){ color:var(--ac); }
+  .sync-note{ margin:0 0 12px; padding:7px 12px; border:1px solid rgba(125,255,168,.35); background:rgba(125,255,168,.06); color:#bfffd5; font-family:'Share Tech Mono', monospace; font-size:.72rem; letter-spacing:.06em; }
+  .sync-note.warn{ border-color:rgba(255,181,71,.5); background:rgba(255,181,71,.08); color:#ffe2b3; }
+  .tk-teamtime{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 14px; padding:9px 12px; border:1px solid var(--line-2); background:rgba(0,0,0,.25); font-size:.8rem; color:var(--muted); }
+  .tk-teamtime b{ font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac); font-weight:400; }
+  .tk-teamtime span i{ font-style:normal; color:var(--text); } .tk-teamtime span.live{ color:#ffb0b6; } .tk-teamtime span.live::before{ content:'● '; color:#ff5d6c; }
+  .tm-card button[disabled]{ opacity:.35; cursor:not-allowed; }
   .co-msg{ margin:0 0 16px; padding:10px 14px; border:1px solid var(--line-2); background:rgba(var(--ac-rgb),.08); font-size:.85rem; }
   .co-msg.err{ border-color:#ff5d6c; background:rgba(255,93,108,.1); color:#ffd2d6; }
   .co-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; font-size:.82rem; color:var(--muted); line-height:1.5; }
@@ -1176,6 +1183,8 @@
         <h2>// Time tracker <b>· Work log</b></h2>
         <span class="tk-status" id="tkStatus"><i></i><span id="tkStatusTxt">Ready</span></span>
       </div>
+      <p class="sync-note" data-sync hidden></p>
+      <div class="tk-teamtime" id="tkTeamTime" hidden></div>
       <div class="tk-grid">
         <div class="tk-col tk-now">
           <div class="tk-fields">
@@ -1307,6 +1316,7 @@
         <h2>// Team performance <b>· Employee timers</b></h2>
         <span class="tk-status" id="tmStatus"><i></i><span id="tmStatusTxt">No one on duty</span></span>
       </div>
+      <p class="sync-note" data-sync hidden></p>
       <div class="tm-kpis">
         <div class="tm-kpi"><small>On duty now</small><b id="tmOnDuty">0</b></div>
         <div class="tm-kpi"><small>Team hours today</small><b id="tmHours">0:00</b></div>
@@ -1327,13 +1337,14 @@
               <label class="full">Role / department<input id="tmRole" maxlength="40" placeholder="e.g. Designer · Studio"></label>
               <label>Daily target (h)<input id="tmTarget" type="number" min="0.5" max="16" step="0.5" value="8" inputmode="decimal"></label>
               <label>Daily task goal<input id="tmTaskGoal" type="number" min="0" max="999" step="1" value="5" inputmode="numeric"></label>
+              <label class="full" id="tmUserWrap" hidden>Linked company account<select id="tmUser"><option value="">Not linked</option></select></label>
               <div class="row"><button class="tm-btn" type="submit" id="tmSave">Add employee</button><button class="btn-ghost" type="button" id="tmCancel" hidden>Cancel</button></div>
             </form>
           </div>
           <div class="tm-box">
             <h3><span>Reports</span></h3>
             <button class="btn-ghost" id="tmExport">⤓ Export performance report (CSV)</button>
-            <p class="tm-note"><b>Score</b> = 60% hours worked against the daily target + 40% tasks done against the task goal (100 = both met). Breaks are timed separately and don't count as work. Everything is saved on this device only: no accounts, no screenshots, no tracking.</p>
+            <p class="tm-note"><b>Score</b> = 60% hours worked against the daily target + 40% tasks done against the task goal (100 = both met). Breaks are timed separately and don't count as work. Saved on this device. If you sign in to a company (Work → Company), it is shared live with your team. No screenshots, no tracking.</p>
           </div>
         </aside>
       </div>
@@ -1463,7 +1474,7 @@
           <div class="pg-box">
             <h3><span>What is shared, what stays private</span></h3>
             <ul class="co-list">
-              <li><b>Shared with your company</b>Team clock-ins, time tracker, shifts, meetings, projects and invoices (coming in the next update).</li>
+              <li><b>Shared with your company</b>Team clock-ins and the time tracker, live on every device. Shifts, meetings and projects are coming next.</li>
               <li><b>Always private</b>Focus, habits, sleep, prayer times, Ramadan, alarms, countdowns, world clock and sports stay on your device.</li>
               <li><b>Employees</b>see their own time entries only, never projects or invoices.</li>
             </ul>
@@ -1528,6 +1539,11 @@
                 <button class="pg-btn ghost full" type="submit">Save name</button>
               </form>
               <div class="pg-row" style="margin-top:10px"><button class="pg-btn ghost" type="button" data-co="signout">Sign out</button><button class="pg-btn ghost" type="button" id="coLeave">Leave company</button></div>
+            </div>
+            <div class="pg-box">
+              <h3><span>Bring my data</span><b>one time</b></h3>
+              <p class="pg-note">Copy what is already on this device into the company: your time tracker entries and, for owners, admins and managers, the employee cards in Team. Your personal copy stays on the device and comes back if you sign out.</p>
+              <button class="pg-btn ghost" type="button" id="coBring" style="width:100%;margin-top:10px">Copy this device's data to the company</button>
             </div>
             <div class="pg-box">
               <h3><span>Roles</span></h3>
@@ -2630,16 +2646,25 @@
   /* ---------- Team: employee performance timer (data stays on this device) ---------- */
   const team = (() => {
     const KEY = 'chrononav.team.v1', DAY = 86400000;
-    const L = load(KEY);
-    const T = { staff:Array.isArray(L.staff) ? L.staff : [], log:Array.isArray(L.log) ? L.log : [], tasks:L.tasks && typeof L.tasks === 'object' ? L.tasks : {}, lb:L.lb === 'week' ? 'week' : 'today' };
     const COLORS = ['#3ef2ff', '#7dffa8', '#ffb547', '#ff8a90', '#b28dff', '#6bb8ff', '#ffd76b', '#5effd8'];
     const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, '').slice(0, n);
     const numIn = (v, d, lo, hi) => { v = +v; return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
-    T.staff = T.staff.filter(s => s && typeof s.id === 'string').map((s, i) => ({ id:s.id, name:clean(s.name, 40) || 'Employee', role:clean(s.role, 40), target:numIn(s.target, 8, .5, 16), goal:Math.round(numIn(s.goal, 5, 0, 999)), color:COLORS.includes(s.color) ? s.color : COLORS[i % COLORS.length], task:clean(s.task, 80) }));
-    const ids = new Set(T.staff.map(s => s.id));
-    const cutoff = Date.now() - 120 * DAY;
-    T.log = T.log.filter(e => e && ids.has(e.sid) && (e.type === 'work' || e.type === 'break') && Number.isFinite(e.start) && (e.end == null || Number.isFinite(e.end)) && (e.end == null || e.end > cutoff));
-    const persist = () => store(KEY, T);
+    const normStaff = (s, i) => ({ id:s.id, name:clean(s.name, 40) || 'Employee', role:clean(s.role, 40), target:numIn(s.target, 8, .5, 16), goal:Math.round(numIn(s.goal, 5, 0, 999)), color:COLORS.includes(s.color) ? s.color : COLORS[i % COLORS.length], task:clean(s.task, 80), userId:typeof s.userId === 'string' && s.userId ? s.userId : undefined });
+    const okLog = (e, cutoff) => e && (e.type === 'work' || e.type === 'break') && Number.isFinite(e.start) && (e.end == null || Number.isFinite(e.end)) && (e.end == null || e.end > cutoff);
+    function norm(L){
+      const T = { staff:Array.isArray(L.staff) ? L.staff : [], log:Array.isArray(L.log) ? L.log : [], tasks:L.tasks && typeof L.tasks === 'object' ? L.tasks : {}, lb:L.lb === 'week' ? 'week' : 'today' };
+      T.staff = T.staff.filter(s => s && typeof s.id === 'string').map(normStaff);
+      const ids = new Set(T.staff.map(s => s.id)), cutoff = Date.now() - 120 * DAY;
+      T.log = T.log.filter(e => e && ids.has(e.sid) && okLog(e, cutoff));
+      return T;
+    }
+    const T = norm(load(KEY));
+    let curKey = KEY, hook = null, perm = null, pendingDraw = false;
+    const persist = () => store(curKey, T);
+    const changed = (sid, deleted) => { if (hook) hook(sid, !!deleted); };
+    // one employee as a shareable card: profile, their time log and task counts
+    const cardOf = (X, sid) => { const s = X.staff.find(x => x.id === sid); if (!s) return null; return Object.assign({}, s, { log:X.log.filter(e => e.sid === sid).map(e => ({ type:e.type, start:e.start, end:e.end == null ? null : e.end })), tasks:X.tasks[sid] || {} }); };
+    const may = s => perm ? perm(s) : { clock:true, edit:true };
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 
     /* ----- time helpers (local days, safe across midnight) ----- */
@@ -2675,30 +2700,30 @@
       else if (what === 'break' && st === 'work'){ closeOpen(sid); T.log.push({ sid, type:'break', start:now, end:null }); }
       else if (what === 'resume' && st === 'break'){ closeOpen(sid); T.log.push({ sid, type:'work', start:now, end:null }); }
       else if (what === 'out' && st !== 'off') closeOpen(sid);
-      persist(); draw();
+      persist(); changed(sid); draw();
     }
     function bump(sid, d){
       const k = keyOf(Date.now()); T.tasks[sid] = T.tasks[sid] || {}; T.tasks[sid][k] = Math.max(0, Math.min(999, tasksOn(sid, k) + d));
-      persist(); draw();
+      persist(); changed(sid); draw();
     }
 
     /* ----- drawing ----- */
     function card(s, k){
       const st = state(s.id), w = spent(s.id, k), br = spent(s.id, k, 'break'), pct = Math.min(100, w / (s.target * 36000)), done = tasksOn(s.id, k);
       const initials = s.name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || '?';
-      const lbl = { work:'Working', break:'On break', off:'Off duty' }[st];
-      const btns = st === 'off' ? `<button class="in" data-act="in">▶ Clock in</button>` :
-        st === 'work' ? `<button class="brk" data-act="break">❚❚ Break</button><button class="out" data-act="out">■ Clock out</button>` :
-        `<button class="in" data-act="resume">▶ Back to work</button><button class="out" data-act="out" style="grid-column:1 / -1">■ Clock out</button>`;
+      const lbl = { work:'Working', break:'On break', off:'Off duty' }[st], m = may(s), dis = m.clock ? '' : ' disabled';
+      const btns = st === 'off' ? `<button class="in" data-act="in"${dis}>▶ Clock in</button>` :
+        st === 'work' ? `<button class="brk" data-act="break"${dis}>❚❚ Break</button><button class="out" data-act="out"${dis}>■ Clock out</button>` :
+        `<button class="in" data-act="resume"${dis}>▶ Back to work</button><button class="out" data-act="out" style="grid-column:1 / -1"${dis}>■ Clock out</button>`;
       return `<article class="tm-card ${st}" data-sid="${esc(s.id)}">
         <div class="tm-top"><span class="tm-av" style="background:${s.color}">${esc(initials)}</span><div class="tm-who"><b>${esc(s.name)}</b><small>${esc(s.role || 'Team member')}</small></div><span class="tm-state ${st}">${lbl}</span></div>
         <div class="tm-time"><b data-live="work">${hms(w)}</b><div class="tm-score">Score<i data-live="score">${score(s, k)}</i></div></div>
         <div class="tm-bar ${pct >= 100 ? 'full' : ''}" data-live="barwrap"><span data-live="bar" style="width:${pct}%"></span></div>
         <div class="tm-meta"><span data-live="target">${hm(w)} / ${s.target} h target</span><span data-live="break">Break ${hm(br)}</span></div>
-        <input class="tm-task" data-act="task" maxlength="80" placeholder="Current task…" value="${esc(s.task)}" aria-label="Current task for ${esc(s.name)}">
-        <div class="tm-tasks"><span>Tasks done <b>${done}</b>${s.goal ? ` / ${s.goal}` : ''}</span><div><button class="tm-mini" data-act="minus" aria-label="One task fewer">−</button><button class="tm-mini" data-act="plus" aria-label="One task done">+1</button></div></div>
+        <input class="tm-task" data-act="task" maxlength="80" placeholder="Current task…" value="${esc(s.task)}" aria-label="Current task for ${esc(s.name)}"${m.clock ? '' : ' readonly'}>
+        <div class="tm-tasks"><span>Tasks done <b>${done}</b>${s.goal ? ` / ${s.goal}` : ''}</span><div><button class="tm-mini" data-act="minus" aria-label="One task fewer"${dis}>−</button><button class="tm-mini" data-act="plus" aria-label="One task done"${dis}>+1</button></div></div>
         <div class="tm-acts">${btns}</div>
-        <div class="tm-tools"><button data-act="edit" aria-label="Edit ${esc(s.name)}">Edit</button><button data-act="del" aria-label="Remove ${esc(s.name)}">Remove</button></div>
+        ${m.edit ? `<div class="tm-tools"><button data-act="edit" aria-label="Edit ${esc(s.name)}">Edit</button><button data-act="del" aria-label="Remove ${esc(s.name)}">Remove</button></div>` : ''}
       </article>`;
     }
     function draw(){
@@ -2739,18 +2764,19 @@
     /* ----- events ----- */
     $('tmCards').addEventListener('click', e => {
       const b = e.target.closest('[data-act]'), c = e.target.closest('.tm-card'); if (!b || !c || b.tagName === 'INPUT') return;
-      const sid = c.dataset.sid, s = T.staff.find(x => x.id === sid); if (!s) return; const a = b.dataset.act;
+      const sid = c.dataset.sid, s = T.staff.find(x => x.id === sid); if (!s) return; const a = b.dataset.act, m = may(s);
+      if ((a === 'edit' || a === 'del') ? !m.edit : !m.clock) return;
       if (a === 'plus') bump(sid, 1); else if (a === 'minus') bump(sid, -1);
       else if (a === 'edit') edit(s);
-      else if (a === 'del'){ if (confirm(`Remove ${s.name} and all of their time records?`)){ T.staff = T.staff.filter(x => x.id !== sid); T.log = T.log.filter(x => x.sid !== sid); delete T.tasks[sid]; persist(); draw(); } }
+      else if (a === 'del'){ if (confirm(`Remove ${s.name} and all of their time records?`)){ T.staff = T.staff.filter(x => x.id !== sid); T.log = T.log.filter(x => x.sid !== sid); delete T.tasks[sid]; persist(); changed(sid, true); draw(); } }
       else act(sid, a);
     });
-    $('tmCards').addEventListener('change', e => { if (e.target.dataset.act !== 'task') return; const s = T.staff.find(x => x.id === e.target.closest('.tm-card').dataset.sid); if (s){ s.task = clean(e.target.value, 80); persist(); } });
+    $('tmCards').addEventListener('change', e => { if (e.target.dataset.act !== 'task') return; const s = T.staff.find(x => x.id === e.target.closest('.tm-card').dataset.sid); if (s && may(s).clock){ s.task = clean(e.target.value, 80); persist(); changed(s.id); } });
     $('tmCards').addEventListener('keydown', e => { if (e.target.dataset.act === 'task' && e.key === 'Enter') e.target.blur(); });
     document.querySelectorAll('.tm-seg [data-lb]').forEach(b => b.addEventListener('click', () => { T.lb = b.dataset.lb; persist(); drawLb(); }));
     let editing = null;
     function edit(s){
-      editing = s.id; $('tmName').value = s.name; $('tmRole').value = s.role; $('tmTarget').value = s.target; $('tmTaskGoal').value = s.goal;
+      editing = s.id; $('tmName').value = s.name; $('tmRole').value = s.role; $('tmTarget').value = s.target; $('tmTaskGoal').value = s.goal; $('tmUser').value = s.userId || '';
       $('tmFormTitle').textContent = 'Edit employee'; $('tmSave').textContent = 'Save changes'; $('tmCancel').hidden = false; $('tmName').focus();
     }
     function resetForm(){ editing = null; $('tmForm').reset(); $('tmTarget').value = 8; $('tmTaskGoal').value = 5; $('tmFormTitle').textContent = 'Add employee'; $('tmSave').textContent = 'Add employee'; $('tmCancel').hidden = true; }
@@ -2758,9 +2784,11 @@
     $('tmForm').addEventListener('submit', e => {
       e.preventDefault(); const name = clean($('tmName').value.trim(), 40); if (!name) return;
       const v = { name, role:clean($('tmRole').value.trim(), 40), target:numIn($('tmTarget').value, 8, .5, 16), goal:Math.round(numIn($('tmTaskGoal').value, 5, 0, 999)) };
+      if (!$('tmUserWrap').hidden) v.userId = $('tmUser').value || undefined;
+      let sid = editing;
       if (editing){ const s = T.staff.find(x => x.id === editing); if (s) Object.assign(s, v); }
-      else { if (T.staff.length >= 100) return alert('Up to 100 employees per device.'); T.staff.push(Object.assign({ id:'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), color:COLORS[T.staff.length % COLORS.length], task:'' }, v)); }
-      persist(); resetForm(); draw();
+      else { if (T.staff.length >= 100) return alert('Up to 100 employees per device.'); sid = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); T.staff.push(Object.assign({ id:sid, color:COLORS[T.staff.length % COLORS.length], task:'' }, v)); }
+      persist(); changed(sid); resetForm(); draw();
     });
     $('tmExport').addEventListener('click', () => {
       const days = lastDays(31), q = x => `"${String(x).replace(/"/g, '""')}"`;
@@ -2774,8 +2802,34 @@
 
     let day = keyOf(Date.now());
     setInterval(() => { const k = keyOf(Date.now()); if (k !== day){ day = k; draw(); } else if (views.current === 'team' || T.log.some(e => e.end == null)) tick(); }, 1000);
+    $('tmCards').addEventListener('focusout', () => setTimeout(() => { if (pendingDraw && !$('tmCards').contains(document.activeElement)){ pendingDraw = false; draw(); } }, 0));
+    const redraw = () => { if ($('tmCards').contains(document.activeElement)) pendingDraw = true; else draw(); };
+    // ----- company sync: switch data sets, apply cards from other devices -----
+    function use(key){ curKey = key; Object.assign(T, norm(load(key))); resetForm(); draw(); }
+    function apply(id, data, deleted){
+      const i = T.staff.findIndex(x => x.id === id);
+      T.log = T.log.filter(e => e.sid !== id); delete T.tasks[id];
+      if (deleted || !data){ if (i >= 0) T.staff.splice(i, 1); }
+      else {
+        const s = normStaff(Object.assign({}, data, { id }), i >= 0 ? i : T.staff.length);
+        if (i >= 0) T.staff[i] = s; else T.staff.push(s);
+        const cutoff = Date.now() - 120 * DAY;
+        (Array.isArray(data.log) ? data.log : []).forEach(e => { if (okLog(e, cutoff)) T.log.push({ sid:id, type:e.type, start:e.start, end:e.end == null ? null : e.end }); });
+        if (data.tasks && typeof data.tasks === 'object') T.tasks[id] = data.tasks;
+      }
+      persist(); redraw();
+    }
+    function mode(m){ // m: null for personal use, or { canAdd, members:[{id, name}] }
+      $('tmForm').closest('.tm-box').hidden = !!m && !m.canAdd;
+      $('tmUserWrap').hidden = !m || !m.canAdd;
+      if (m) $('tmUser').innerHTML = '<option value="">Not linked</option>' + m.members.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+      draw();
+    }
+    function addMine(userId, name){ const sid = 'u' + userId.slice(0, 8) + Date.now().toString(36).slice(-4); T.staff.push({ id:sid, name:clean(name, 40) || 'Me', role:'', target:8, goal:5, color:COLORS[T.staff.length % COLORS.length], task:'', userId }); persist(); changed(sid); draw(); }
     draw();
-    return { draw, tick, staff:() => T.staff, worked:(sid, key) => spent(sid, key), state, keyOf };
+    return { draw, tick, staff:() => T.staff, worked:(sid, key) => spent(sid, key), state, keyOf,
+      use, apply, mode, addMine, card:sid => cardOf(T, sid), personal:() => { const P = norm(load(KEY)); return P.staff.map(s => ({ id:s.id, data:cardOf(P, s.id) })); },
+      set hook(f){ hook = f; }, set perm(f){ perm = f; } };
   })();
 
   /* ---------- Shared helpers for the newer tabs ---------- */
@@ -3252,16 +3306,22 @@
   /* ---------- Time tracker ---------- */
   const tracker = (() => {
     const KEY = 'chrononav.tracker.v1';
-    const T = Object.assign({ running:null, entries:[], projects:{}, currency:'USD', idle:0 }, load(KEY));
-    if (!Array.isArray(T.entries)) T.entries = [];
     const clean = e => ({ id: String(e.id || Math.random().toString(36).slice(2)), project: String(e.project || 'No project').slice(0, 80), task: String(e.task || '(no description)').slice(0, 140),
                           billable: !!e.billable, rate: Math.max(0, Number(e.rate) || 0), start: Number(e.start), end: e.end == null ? undefined : Number(e.end) });
-    T.entries = T.entries.filter(e => e && typeof e === 'object' && isFinite(e.start) && isFinite(e.end) && +e.end >= +e.start).map(clean);
-    T.running = T.running && typeof T.running === 'object' && isFinite(T.running.start) && T.running.start !== null ? clean(T.running) : null;
-    if (!['USD','EUR','GBP','INR','PKR','AED','SAR','CAD','AUD','SGD','JPY'].includes(T.currency)) T.currency = 'USD';
-    T.idle = [0,5,10,15,30].includes(+T.idle) ? +T.idle : 0;
-    if (!T.projects || typeof T.projects !== 'object') T.projects = {};
-    const persist = () => store(KEY, T);
+    function norm(L){
+      const T = Object.assign({ running:null, entries:[], projects:{}, currency:'USD', idle:0 }, L);
+      if (!Array.isArray(T.entries)) T.entries = [];
+      T.entries = T.entries.filter(e => e && typeof e === 'object' && isFinite(e.start) && isFinite(e.end) && +e.end >= +e.start).map(clean);
+      T.running = T.running && typeof T.running === 'object' && isFinite(T.running.start) && T.running.start !== null ? clean(T.running) : null;
+      if (!['USD','EUR','GBP','INR','PKR','AED','SAR','CAD','AUD','SGD','JPY'].includes(T.currency)) T.currency = 'USD';
+      T.idle = [0,5,10,15,30].includes(+T.idle) ? +T.idle : 0;
+      if (!T.projects || typeof T.projects !== 'object') T.projects = {};
+      return T;
+    }
+    const T = norm(load(KEY));
+    let curKey = KEY, hook = null;
+    const persist = () => store(curKey, T);
+    const changed = (e, deleted) => { if (hook && e) hook(e.id, !!deleted); };
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const HUES = ['#3ef2ff','#7dffa8','#ffb547','#b48cff','#ff7bd5','#5fa8ff','#ffe45c','#ff8a5c'];
     const colorOf = name => { let h = 0; for (const c of String(name)) h = (h*31 + c.charCodeAt(0)) >>> 0; return HUES[h % HUES.length]; };
@@ -3295,7 +3355,7 @@
     [f.task, f.rate, f.bill].forEach(el => el.addEventListener('change', liveEdit));
     function liveEdit(){                       // rename / re-rate the running entry while it runs
       if (!T.running) return;
-      Object.assign(T.running, readForm()); remember(T.running); persist(); dirty = true;
+      Object.assign(T.running, readForm()); remember(T.running); persist(); changed(T.running); dirty = true;
     }
     function remember(e){
       if (e.project === 'No project') return;
@@ -3308,13 +3368,13 @@
       if (T.running) stop();
       if (from) fillForm(from);
       T.running = Object.assign({ id:uid(), start:Date.now() }, readForm());
-      remember(T.running); persist(); dirty = true;
+      remember(T.running); persist(); changed(T.running); dirty = true;
     }
     function stop(at){
       if (!T.running) return;
       const e = Object.assign({}, T.running, { end: Math.max(T.running.start, at || Date.now()) });
       if (e.end - e.start >= 1000) T.entries.push(e);
-      T.running = null; persist(); dirty = true;
+      T.running = null; persist(); changed(e, e.end - e.start < 1000); dirty = true;
     }
     const toggle = () => T.running ? stop() : start();
     $('tkToggle').addEventListener('click', toggle);
@@ -3325,7 +3385,7 @@
       const b = e.target.closest('button[data-act]'); if (!b) return;
       const entry = T.entries.find(x => x.id === b.dataset.id); if (!entry) return;
       if (b.dataset.act === 'go') start(entry);
-      if (b.dataset.act === 'del' && confirm(`Delete "${entry.task}" (${dur(len(entry))})?`)){ T.entries = T.entries.filter(x => x !== entry); persist(); dirty = true; }
+      if (b.dataset.act === 'del' && confirm(`Delete "${entry.task}" (${dur(len(entry))})?`)){ T.entries = T.entries.filter(x => x !== entry); persist(); changed(entry, true); dirty = true; }
     });
     function renderList(){
       const t0 = startOfDay(Date.now());
@@ -3415,7 +3475,8 @@
     $('tkCurrency').addEventListener('change', e => { T.currency = e.target.value; persist(); dirty = true; });
     $('tkClear').addEventListener('click', () => {
       if (!confirm('Delete ALL tracked time, projects and rates on this device? This cannot be undone. Export a CSV first if you need it.')) return;
-      T.running = null; T.entries = []; T.projects = {}; persist(); remember({ project:'No project' }); $('tkProjectList').innerHTML = ''; dirty = true;
+      const gone = T.entries.concat(T.running ? [T.running] : []);
+      T.running = null; T.entries = []; T.projects = {}; persist(); gone.forEach(e => changed(e, true)); remember({ project:'No project' }); $('tkProjectList').innerHTML = ''; dirty = true;
       $('tkNote').textContent = 'All tracked time deleted.';
     });
 
@@ -3459,15 +3520,26 @@
     $('tkIdleKeep').addEventListener('click', closeIdle);
     $('tkIdleStop').addEventListener('click', () => { stop(idleSince); closeIdle(); });
     $('tkIdleDiscard').addEventListener('click', () => {
-      if (T.running){ const cont = Object.assign({}, T.running); stop(idleSince); T.running = Object.assign(cont, { id:uid(), start:Date.now() }); persist(); dirty = true; }
+      if (T.running){ const cont = Object.assign({}, T.running); stop(idleSince); T.running = Object.assign(cont, { id:uid(), start:Date.now() }); persist(); changed(T.running); dirty = true; }
       closeIdle();
     });
 
     // restore form from the running entry (or the last one) after a reload
     if (T.running) fillForm(T.running); else if (T.entries.length) fillForm(T.entries[T.entries.length - 1]);
     Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n])));
-    addEventListener('storage', e => { if (e.key === KEY){ Object.assign(T, load(KEY)); dirty = true; } });   // stay in sync across tabs
-    return { tick, toggle, title, _state:T, _askIdle:askIdle, _setIdleSince:v => idleSince = v };
+    addEventListener('storage', e => { if (e.key === curKey){ Object.assign(T, norm(load(curKey)), { currency:T.currency, idle:T.idle }); dirty = true; } });   // stay in sync across tabs
+    // ----- company sync -----
+    function use(key){ curKey = key; const keep = { currency:T.currency, idle:T.idle }; Object.assign(T, norm(load(key)), keep); $('tkProjectList').innerHTML = ''; Object.keys(T.projects).forEach(n => remember(Object.assign({ project:n }, T.projects[n]))); dirty = true; }
+    function apply(id, data, deleted){
+      T.entries = T.entries.filter(x => x.id !== id);
+      if (deleted || !data){ if (T.running && T.running.id === id) T.running = null; }
+      else if (data.end == null){ if (!T.running || T.running.id === id){ T.running = clean(Object.assign({}, data, { id })); fillForm(T.running); } }
+      else { if (T.running && T.running.id === id) T.running = null; const e = clean(Object.assign({}, data, { id })); if (isFinite(e.end) && e.end >= e.start) T.entries.push(e); }
+      persist(); dirty = true;
+    }
+    const find = id => (T.running && T.running.id === id) ? T.running : T.entries.find(x => x.id === id) || null;
+    return { tick, toggle, title, _state:T, _askIdle:askIdle, _setIdleSince:v => idleSince = v,
+      use, apply, find, personal:() => norm(load(KEY)).entries, set hook(f){ hook = f; } };
   })();
 
   /* ---------- Install as an app (PWA) ---------- */
@@ -4287,6 +4359,7 @@
     return { draw };
   })();
 
+  let syncHook = null;
   /* ---------- Company: optional accounts and a shared team workspace (Supabase) ---------- */
   const company = (() => {
     const SB_URL = 'https://zozhrizfstygtkkacoss.supabase.co', SB_KEY = 'sb_publishable_FtsR93Uk8wSqLBG7kLZpgQ_RIbVVm0D';
@@ -4329,7 +4402,7 @@
         const { data, error } = await sb.rpc('accept_invite', { p_token:token, p_display_name:null });
         if (error) say(error.message, true); else { localStorage.setItem(ORG_KEY, data); say('Welcome aboard: you have joined the company.'); }
       }
-      orgs = []; org = null; members = []; invites = [];
+      const hadOrg = !!org; orgs = []; org = null; members = []; invites = [];
       if (user) {
         const { data, error } = await sb.from('members').select('org_id, role, display_name, orgs(id, name, seats)').eq('user_id', user.id);
         if (error) fail(error);
@@ -4340,9 +4413,11 @@
           localStorage.setItem(ORG_KEY, org.id);
           const m = await sb.from('members').select('user_id, role, display_name, email, joined_at').eq('org_id', org.id).order('joined_at');
           if (m.error) fail(m.error); members = m.data || [];
+          if (syncHook) syncHook(org, user, members, sb);
           if (admin()) { const i = await sb.from('invites').select('id, email, role, token, expires_at').eq('org_id', org.id).is('accepted_at', null).gt('expires_at', new Date().toISOString()).order('created_at', { ascending:false }); invites = i.data || []; }
         }
       }
+      if (!org && hadOrg && syncHook) syncHook(null, null, [], sb);
       draw();
     }
     const admin = () => org && (org.role === 'owner' || org.role === 'admin');
@@ -4412,6 +4487,7 @@
       const { error } = await sb.from('members').update({ display_name:kit.clean($('coName').value, 80) || null }).eq('org_id', org.id).eq('user_id', user.id);
       if (error) throw error; say('Name saved.'); await refresh();
     }); });
+    $('coBring').addEventListener('click', () => act(async () => { if (!syncHook) return; say(await sync.bring()); }));
     $('coOrgPick').addEventListener('change', e => { localStorage.setItem(ORG_KEY, e.target.value); $('coLinkBox').hidden = true; act(refresh); });
     $('coLeave').addEventListener('click', () => { if (!confirm(`Leave ${org.name}? You will need a new invite to come back.`)) return; act(async () => {
       const { error } = await sb.rpc('remove_member', { p_org:org.id, p_user:user.id }); if (error) throw error;
@@ -4440,6 +4516,123 @@
     else draw();
     kit.pages.company = () => { if (!sb) start(); };
     return { get client(){ return sb; }, get org(){ return org; }, get user(){ return user; } };
+  })();
+
+  /* ---------- Company sync: Team and Tracker shared live through Supabase, offline-first ---------- */
+  const sync = (() => {
+    const SKEY = 'chrononav.sync.v1', DAY = 864e5;
+    const S = Object.assign({ outbox:{}, since:{} }, load(SKEY));
+    const save = () => store(SKEY, S);
+    let sb = null, org = null, user = null, role = null, me = '', channel = null, poll = null, flushing = false, lastOk = 0, err = '';
+    const others = {};                       // other people's tracker entries (managers only): id -> { owner, data }
+    const mgr = () => ['owner', 'admin', 'manager'].includes(role);
+    const qkey = (m, id) => `${org.id}|${m}|${id}`;
+    const pending = () => org ? Object.values(S.outbox).filter(x => x.org === org.id).length : 0;
+
+    function note(){
+      const t = !org ? '' : err ? `⚠ ${err}` : !navigator.onLine ? `Offline · ${pending()} change${pending() === 1 ? '' : 's'} will sync when you reconnect` :
+        pending() ? `Syncing ${pending()} change${pending() === 1 ? '' : 's'}…` : `Shared with ${org.name} · live${lastOk ? ' · synced ' + new Date(lastOk).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ''}`;
+      document.querySelectorAll('[data-sync]').forEach(el => { el.textContent = t; el.hidden = !t; el.classList.toggle('warn', !!err || (!navigator.onLine && pending() > 0)); });
+    }
+
+    function queue(module, id, deleted){
+      if (!org) return;
+      S.outbox[qkey(module, id)] = { org:org.id, module, id, deleted:!!deleted }; save(); note();
+      clearTimeout(queue.t); queue.t = setTimeout(flush, 400);
+    }
+    team.hook = (sid, del) => queue('team', sid, del);
+    tracker.hook = (id, del) => queue('tracker', id, del);
+
+    async function flush(){
+      if (!org || !sb || flushing || !navigator.onLine) return note();
+      flushing = true;
+      try {
+        for (const [k, x] of Object.entries(S.outbox)) {
+          if (x.org !== org.id) continue;
+          let data = x.module === 'team' ? team.card(x.id) : tracker.find(x.id);
+          if (x.module === 'tracker' && data) data = Object.assign({}, data, { who:me });
+          const row = { org_id:org.id, module:x.module, id:x.id, data:data || {}, deleted:x.deleted || !data };
+          const { error } = await sb.from('records').upsert(row, { onConflict:'org_id,module,id' });
+          if (error && !/fetch|network|timeout/i.test(error.message)) { console.warn('sync', error.message); err = /security|permission/i.test(error.message) ? 'Some changes could not be shared (not allowed for your role).' : error.message; delete S.outbox[k]; save(); continue; }
+          if (error) break;                        // offline: try again later
+          if (S.outbox[k] === x) delete S.outbox[k]; save(); lastOk = Date.now();
+        }
+      } finally { flushing = false; note(); }
+    }
+
+    function applyRow(r){
+      if (!org || r.org_id && r.org_id !== org.id) return;
+      if (S.outbox[qkey(r.module, r.id)]) return;  // our newer local change wins until it is sent
+      if (r.module === 'team') team.apply(r.id, r.data, r.deleted);
+      else if (r.module === 'tracker') {
+        if (r.owner_id === user.id) tracker.apply(r.id, r.data, r.deleted);
+        else { if (r.deleted) delete others[r.id]; else others[r.id] = { owner:r.owner_id, data:r.data }; teamTime(); }
+      }
+    }
+
+    async function pull(module){
+      const sk = `${org.id}|${module}`; let since = S.since[sk] || new Date(Date.now() - 120 * DAY).toISOString();
+      for (let page = 0; page < 20; page++) {
+        const { data, error } = await sb.from('records').select('org_id, module, id, owner_id, data, deleted, updated_at')
+          .eq('org_id', org.id).eq('module', module).gt('updated_at', since).order('updated_at').limit(500);
+        if (error) throw error;
+        data.forEach(applyRow);
+        if (data.length) { since = data[data.length - 1].updated_at; S.since[sk] = since; save(); }
+        if (data.length < 500) break;
+      }
+    }
+    async function pullAll(){ if (!org || !sb || !navigator.onLine) return; try { await flush(); await pull('team'); await pull('tracker'); err = ''; lastOk = Date.now(); } catch (e) { err = 'Could not reach the company workspace. Your changes are kept and will sync later.'; } note(); }
+
+    function teamTime(){
+      const box = $('tkTeamTime');
+      if (!org || !mgr()) { box.hidden = true; return; }
+      const t0 = new Date().setHours(0, 0, 0, 0), now = Date.now(), by = {};
+      for (const { owner, data } of Object.values(others)) {
+        if (!data || !(data.start >= t0)) continue;
+        const p = by[owner] = by[owner] || { who:data.who || 'Team member', ms:0, live:null };
+        p.ms += (data.end == null ? now : data.end) - data.start; if (data.end == null) p.live = data.project;
+        if (data.who) p.who = data.who;
+      }
+      const list = Object.values(by).sort((a, b) => b.ms - a.ms);
+      box.hidden = false;
+      box.innerHTML = `<b>Team time today</b>` + (list.length ? list.map(p => `<span class="${p.live ? 'live' : ''}">${kit.esc(p.who)} <i>${kit.hm(p.ms)}</i>${p.live ? ` · tracking ${kit.esc(p.live)}` : ''}</span>`).join('') : '<span>No one else has tracked time today yet.</span>');
+    }
+    kit.every(() => { if (org && views.current === 'tracker' && Date.now() - (teamTime.t || 0) > 15000) { teamTime.t = Date.now(); teamTime(); } });
+
+    function set(o, u, members, client){
+      const same = org && o && org.id === o.id && user && u && user.id === u.id;
+      sb = client;
+      if (!same) {
+        if (channel) { sb && sb.removeChannel(channel); channel = null; }
+        clearInterval(poll); for (const k in others) delete others[k];
+        org = o ? { id:o.id, name:o.name } : null; user = u || null;
+        if (!org) { team.perm = null; team.use('chrononav.team.v1'); tracker.use('chrononav.tracker.v1'); team.mode(null); teamTime(); note(); return; }
+        team.use(`chrononav.team.org.${org.id}`); tracker.use(`chrononav.tracker.org.${org.id}.${user.id}`);
+        channel = sb.channel(`org-${org.id}`)
+          .on('postgres_changes', { event:'*', schema:'public', table:'records', filter:`org_id=eq.${org.id}` }, p => { if (p.new && p.new.module) applyRow(p.new); })
+          .subscribe();
+        poll = setInterval(pullAll, 60000);
+      }
+      org.name = o.name; role = o.role;
+      const mine = members.find(m => m.user_id === user.id);
+      me = (mine && mine.display_name) || (user.email || '').split('@')[0];
+      team.perm = s => mgr() ? { clock:true, edit:true } : { clock:s.userId === user.id, edit:false };
+      team.mode({ canAdd:mgr(), members:members.map(m => ({ id:m.user_id, name:m.display_name || m.email })) });
+      if (!same) pullAll().then(() => { if (!mgr() && !team.staff().some(s => s.userId === user.id)) team.addMine(user.id, me); });
+      note();
+    }
+    async function bring(){
+      if (!org) return 'Join or create a company first.';
+      let cards = 0, entries = 0;
+      if (mgr()) for (const { id, data } of team.personal()) if (data && !team.staff().some(s => s.id === id)) { team.apply(id, data, false); queue('team', id); cards++; }
+      for (const e of tracker.personal()) if (!tracker.find(e.id)) { tracker.apply(e.id, e, false); queue('tracker', e.id); entries++; }
+      await flush();
+      return `Copied ${cards} employee card${cards === 1 ? '' : 's'} and ${entries} time entr${entries === 1 ? 'y' : 'ies'} to ${org.name}.` + (mgr() ? '' : ' (Employee cards can only be added by managers.)');
+    }
+    addEventListener('online', pullAll); addEventListener('offline', note);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) pullAll(); });
+    syncHook = set;
+    return { bring, get active(){ return !!org; } };
   })();
 
   /* @@modules */
