@@ -1,7 +1,10 @@
 {
   "_help": "Public billing settings read by the app and the pricing page. Safe to publish: nothing here is secret. Fill in from your Paddle dashboard, then switch environment to live when Paddle approves you.",
   "environment": "sandbox",
-  "clientToken": "",
+  "clientToken": "  "environment": "sandbox",
+  "clientToken": "test_…your client-side token…",
+  "prices": { "month": "pri_…monthly ID…", "year": "pri_…yearly ID…" },
+  "display": { "currency": "USD", "month": 6.75, "year": 80 },",
   "prices": { "month": "", "year": "" },
   "display": { "currency": "USD", "month": null, "year": null },
   "trialDays": 14
