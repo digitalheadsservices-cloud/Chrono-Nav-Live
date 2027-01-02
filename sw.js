@@ -1,11 +1,11 @@
 // Chrono·Nav service worker: works offline after the first visit.
-const CACHE = 'chrono-nav-v20';
+const CACHE = 'chrono-nav-v21';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './audio/adhan-aaqib-azeez.mp3',
-  './privacy.html', './terms.html', './supabase.js',
+  './privacy.html', './terms.html', './pricing.html', './refund.html', './supabase.js',
 ];
 
 self.addEventListener('install', e => {

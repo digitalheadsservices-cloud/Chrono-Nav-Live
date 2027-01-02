@@ -167,14 +167,14 @@ Open `index.html` over **https** (e.g. GitHub Pages): phones only allow location
 
 Both pages are linked from Live Nav and the Download tab, and work offline.
 
-## Company accounts (pilot)
+## Company accounts
 
 The **Work → Company** tab adds optional sign-in and a shared company workspace, backed by Supabase (region: South Asia, Mumbai).
 
 - Sign in with a one-time email link or code. No passwords.
 - Create a company (you become Owner), invite people by email with a role (Admin, Manager, Employee), change roles, remove people. Invite links work once, for the invited email only, for 14 days.
-- Seats: 5 per company during the pilot. Seats can only be changed from the database side (billing), never from the app.
-- `schema.sql` creates the tables, functions and row-level security rules. It is safe to run again.
+- Seats: set by the company's plan (50 during the free trial). Seats and billing details can only be changed by billing, never from the app.
+- `schema.sql` creates the tables, functions and row-level security rules, then `billing.sql` adds the trial and plan rules. Both are safe to run again.
 - **Team** and **Tracker** are shared live with the company. Managers, admins and owners see and edit every team card and see everyone's tracked time ("Team time today"). Employees clock in only on the card linked to their account (created for them automatically) and see only their own time entries.
 - Offline-first: changes are queued on the device and sent when the connection returns; other devices get them within seconds, or at the next minute's check.
 - **Bring my data** (Company tab) copies this device's existing Team cards and Tracker entries into the company once. Signing out brings back the personal, device-only copy.
@@ -182,3 +182,18 @@ The **Work → Company** tab adds optional sign-in and a shared company workspac
 - **Meetings**: saved meeting summaries (cost, length, agenda, speakers, who ran it) are shared with managers, admins and the owner. Employees see only the meetings they ran. Each past meeting can be downloaded on its own as a CSV.
 - **Projects**: clients, rates, manual hours and invoice settings are shared with managers, admins and the owner only, and invoices include everyone's Tracker time. Employees keep a private, device-only copy.
 - Personal tabs (Focus, Habits, Alarms, Sleep, Faith and so on) never leave the device.
+
+## Team plans and billing (Paddle)
+
+- Every new company gets a **14-day free trial** with up to 50 seats and no card.
+- The owner or an admin chooses a plan in **Work → Company → Plan & billing**: monthly or yearly, per seat. Checkout, invoices, VAT/GST/sales tax and refunds are handled by **Paddle** as Merchant of Record.
+- After the trial (or if a plan lapses) the workspace is **read-only**: shared data stays visible, the database refuses new shared changes, and each device keeps its changes until a plan is active, then sends them automatically.
+- Owners and admins can change seats (charged or credited pro rata) and open Paddle's portal for invoices, card and cancellation.
+- Prices are set in Paddle, not in the code. `billing.json` holds only public values: environment (`sandbox` or `live`), the client-side token and the two price IDs. The [pricing page](https://chrononavlive.com/pricing.html) and the app read prices live from Paddle.
+
+Setup, once:
+1. Run `billing.sql` in Supabase (SQL Editor).
+2. Create two Supabase Edge Functions from the dashboard: `paddle-webhook` from `edge-paddle-webhook.ts` (Verify JWT **off**) and `billing` from `edge-billing.ts` (Verify JWT **on**).
+3. Add the Edge Function secrets `PADDLE_WEBHOOK_SECRET`, `PADDLE_API_KEY` and `PADDLE_ENV` (`sandbox` or `live`). Secrets are never put in the repository.
+4. In Paddle, create the product and a monthly and a yearly per-seat price, a client-side token, and a notification destination pointing to `https://zozhrizfstygtkkacoss.supabase.co/functions/v1/paddle-webhook` for the `subscription.*` events.
+5. Put the client-side token and the two price IDs in `billing.json`.

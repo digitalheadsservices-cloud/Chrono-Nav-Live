@@ -782,6 +782,7 @@
   .tk-teamtime{ display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:0 0 14px; padding:9px 12px; border:1px solid var(--line-2); background:rgba(0,0,0,.25); font-size:.8rem; color:var(--muted); }
   .tk-teamtime b{ font-family:'Share Tech Mono', monospace; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ac); font-weight:400; }
   .tk-teamtime span i{ font-style:normal; color:var(--text); }
+  .co-plan.warn{ border-color:rgba(255,181,71,.55); } .co-plan .on{ background:rgba(62,242,255,.15); color:#fff; } .co-int{ margin:10px 0 4px; } .co-price{ grid-column:1/-1; margin:0; } .co-small{ margin-top:12px; font-size:.78rem; } #coPlanTag.warn{ color:#ffb547; }
   .mt-dl{ margin-left:8px; background:none; border:1px solid var(--line); color:var(--muted); border-radius:4px; padding:2px 7px; cursor:pointer; font:inherit; } .mt-dl:hover{ color:var(--text); border-color:currentColor; } .tk-teamtime em{ font-style:normal; } .tk-teamtime .st-work em{ color:#7dffa8; } .tk-teamtime .st-break em{ color:#ffb547; } .tk-teamtime .st-off em{ color:var(--muted); } .tk-teamtime span.live{ color:#ffb0b6; } .tk-teamtime span.live::before{ content:'● '; color:#ff5d6c; }
   .tm-card button[disabled]{ opacity:.35; cursor:not-allowed; }
   .co-msg{ margin:0 0 16px; padding:10px 14px; border:1px solid var(--line-2); background:rgba(var(--ac-rgb),.08); font-size:.85rem; }
@@ -1159,7 +1160,7 @@
         <div class="stat"><b id="statMin">0</b><small>Focus min</small></div>
       </div>
       <p class="hintfoot"><kbd>Space</kbd> start / pause · <kbd>R</kbd> reset · <kbd>S</kbd> skip · <kbd>M</kbd> mute · <kbd>T</kbd> time tracker · <kbd>1</kbd>–<kbd>4</kbd> tabs</p>
-      <p class="legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+      <p class="legal-links"><a href="pricing.html">Pricing</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refunds</a></p>
     </aside>
 
     <section class="salah" id="salah" role="tabpanel" aria-labelledby="vt-salah" hidden>
@@ -1535,6 +1536,26 @@
         </div>
         <div class="pg-grid">
           <div class="pg-col">
+            <div class="pg-box co-plan" id="coPlanBox">
+              <h3><span>Plan &amp; billing</span><b id="coPlanTag">Free trial</b></h3>
+              <p class="pg-note" id="coPlanTxt"></p>
+              <div id="coBuy" hidden>
+                <div class="pg-row co-int" role="group" aria-label="Billing period"><button type="button" class="pg-btn ghost on" data-int="month">Monthly</button><button type="button" class="pg-btn ghost" data-int="year">Yearly</button></div>
+                <form class="pg-form" id="coBuyForm" autocomplete="off">
+                  <label>Seats (people)<input id="coBuySeats" type="number" min="1" max="10000" step="1" required></label>
+                  <p class="pg-note co-price" id="coBuyPrice"></p>
+                  <button class="pg-btn full" type="submit" id="coBuyGo">Continue to secure checkout</button>
+                </form>
+              </div>
+              <div id="coManage" hidden>
+                <form class="pg-form" id="coSeatForm" autocomplete="off">
+                  <label>Seats (people)<input id="coSeatNew" type="number" min="1" max="10000" step="1" required></label>
+                  <button class="pg-btn ghost" type="submit" style="align-self:end">Update seats</button>
+                </form>
+                <button class="pg-btn ghost full" type="button" id="coPortal" style="margin-top:10px">Invoices, card &amp; cancellation</button>
+              </div>
+              <p class="pg-note co-small">Payments, invoices and sales tax are handled by Paddle, our reseller and Merchant of Record. <a href="pricing.html">Pricing</a> · <a href="refund.html">Refunds</a></p>
+            </div>
             <div class="pg-box">
               <h3><span>Members</span><b id="coMemCount"></b></h3>
               <ul class="pg-list" id="coMembers"></ul>
@@ -1574,7 +1595,7 @@
               <h3><span>Roles</span></h3>
               <ul class="co-list">
                 <li><b>Owner</b>everything, including billing and seats.</li>
-                <li><b>Admin</b>everything except billing; invites and removes people.</li>
+                <li><b>Admin</b>invites and removes people, and can manage the plan and seats.</li>
                 <li><b>Manager</b>sees the whole team, edits shifts, projects and invoices.</li>
                 <li><b>Employee</b>clocks in, tracks their own time, sees team, shifts and meetings.</li>
               </ul>
@@ -4469,9 +4490,13 @@
       }
       const hadOrg = !!org; orgs = []; org = null; members = []; invites = [];
       if (user) {
-        const { data, error } = await sb.from('members').select('org_id, role, display_name, orgs(id, name, seats)').eq('user_id', user.id);
+        let q = await sb.from('members').select('org_id, role, display_name, orgs(id, name, seats, trial_ends, sub_status, billing_interval, current_period_end, paddle_subscription_id)').eq('user_id', user.id);
+        if (q.error && /column|42703|PGRST/i.test(`${q.error.code} ${q.error.message}`)) q = await sb.from('members').select('org_id, role, display_name, orgs(id, name, seats)').eq('user_id', user.id);
+        const { data, error } = q;
         if (error) fail(error);
-        orgs = (data || []).filter(r => r.orgs).map(r => ({ id:r.org_id, name:r.orgs.name, seats:r.orgs.seats, role:r.role, me:r.display_name }));
+        orgs = (data || []).filter(r => r.orgs).map(r => ({ id:r.org_id, name:r.orgs.name, seats:r.orgs.seats, role:r.role, me:r.display_name,
+          billing:'trial_ends' in r.orgs, trialEnds:r.orgs.trial_ends, sub:r.orgs.sub_status, interval:r.orgs.billing_interval, periodEnd:r.orgs.current_period_end, subId:r.orgs.paddle_subscription_id }));
+        orgs.forEach(o => { o.active = isActive(o); });
         const want = localStorage.getItem(ORG_KEY);
         org = orgs.find(o => o.id === want) || orgs[0] || null;
         if (org) {
@@ -4479,6 +4504,7 @@
           const m = await sb.from('members').select('user_id, role, display_name, email, joined_at').eq('org_id', org.id).order('joined_at');
           if (m.error) fail(m.error); members = m.data || [];
           if (syncHook) syncHook(org, user, members, sb);
+          watchOrg();
           if (admin()) { const i = await sb.from('invites').select('id, email, role, token, expires_at').eq('org_id', org.id).is('accepted_at', null).gt('expires_at', new Date().toISOString()).order('created_at', { ascending:false }); invites = i.data || []; }
         }
       }
@@ -4486,6 +4512,86 @@
       draw();
     }
     const admin = () => org && (org.role === 'owner' || org.role === 'admin');
+    const PAID = ['active', 'trialing', 'past_due'];
+    function isActive(o){ return !o.billing || PAID.includes(o.sub) || (!!o.trialEnds && new Date(o.trialEnds) > Date.now()); }
+    // plan changes (payment confirmed, trial extended, cancelled) reach every open device straight away
+    let orgChan = null;
+    function watchOrg(){
+      if (!org || !org.billing || (orgChan && orgChan.topic === `realtime:co-${org.id}`)) return;
+      if (orgChan) sb.removeChannel(orgChan);
+      orgChan = sb.channel(`co-${org.id}`).on('postgres_changes', { event:'UPDATE', schema:'public', table:'orgs', filter:`id=eq.${org.id}` }, () => refresh()).subscribe();
+    }
+    let planCheck = 0;
+    kit.every(() => {          // the trial can run out while the app is open
+      if (!org || !org.billing || Date.now() - planCheck < 30000) return; planCheck = Date.now();
+      const a = isActive(org); if (a !== org.active) { org.active = a; if (syncHook) syncHook(org, user, members, sb); }
+      if (views.current === 'company') drawPlan();
+    });
+
+    // ----- billing (Paddle) -----
+    let cfg = null, paddleP = null, buyInt = 'month', priceTimer = 0;
+    const cfgReady = () => cfg && cfg.clientToken && cfg.prices && cfg.prices.month;
+    async function loadCfg(){ if (cfg) return cfg; try { cfg = await (await fetch('billing.json', { cache:'no-store' })).json(); } catch (e) { cfg = {}; } return cfg; }
+    function paddle(){
+      if (paddleP) return paddleP;
+      return paddleP = new Promise((ok, no) => {
+        const s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.async = true;
+        s.onload = () => {
+          if (cfg.environment !== 'live') Paddle.Environment.set('sandbox');
+          Paddle.Initialize({ token:cfg.clientToken, eventCallback:ev => {
+            if (ev && ev.name === 'checkout.completed') { say('Thank you! Your plan is being activated. This takes a few seconds.'); [3000, 8000, 20000].forEach(t => setTimeout(() => refresh().catch(() => {}), t)); }
+          } });
+          ok(window.Paddle);
+        };
+        s.onerror = () => { paddleP = null; no(new Error('Could not load the secure checkout. Check your connection.')); };
+        document.head.appendChild(s);
+      });
+    }
+    const dt = t => new Date(t).toLocaleDateString(undefined, { day:'numeric', month:'short', year:'numeric' });
+    function drawPlan(){
+      if (!org) return;
+      const box = $('coPlanBox'), tag = $('coPlanTag'), txt = $('coPlanTxt');
+      box.hidden = !org.billing;
+      if (!org.billing) return;
+      const paid = PAID.includes(org.sub), left = org.trialEnds ? Math.ceil((new Date(org.trialEnds) - Date.now()) / 864e5) : 0;
+      let t = '', label = '', warn = false;
+      if (paid) {
+        label = org.sub === 'past_due' ? 'Payment due' : `${org.interval === 'year' ? 'Yearly' : 'Monthly'} plan`; warn = org.sub === 'past_due';
+        t = org.sub === 'past_due' ? 'The last payment did not go through. Paddle will try again; update the card under Invoices, card & cancellation to keep the workspace active.'
+          : `${org.seats} seat${org.seats === 1 ? '' : 's'}` + (org.periodEnd ? ` · renews ${dt(org.periodEnd)}` : '') + '. Thank you for supporting Chrono·Nav.';
+      } else if (org.active) {
+        label = `Free trial · ${left} day${left === 1 ? '' : 's'} left`;
+        t = `Everything is unlocked for up to ${org.seats} people until ${dt(org.trialEnds)}.` + (admin() ? ' Choose a plan any time; your first payment is taken when you buy.' : '');
+      } else {
+        label = 'Read-only'; warn = true;
+        t = `The free trial ended on ${dt(org.trialEnds)}${org.sub === 'canceled' ? ' and the plan was cancelled' : ''}. Everyone can still see the shared data; new changes are kept on each device and sync as soon as a plan is active.` + (admin() ? '' : ' Ask the owner to choose a plan.');
+      }
+      tag.textContent = label; tag.classList.toggle('warn', warn); box.classList.toggle('warn', warn); txt.textContent = t;
+      $('coBuy').hidden = !admin() || paid; $('coManage').hidden = !admin() || !paid || !org.subId;
+      if (!$('coBuy').hidden) {
+        const seatsIn = $('coBuySeats'); seatsIn.min = Math.max(1, members.length);
+        if (!seatsIn.value || +seatsIn.value < members.length) seatsIn.value = Math.max(members.length, 1);
+        loadCfg().then(() => { $('coBuyGo').disabled = !cfgReady(); if (!cfgReady()) $('coBuyPrice').textContent = 'Online payment is being set up. Check back soon.'; else quote(); });
+      }
+      if (!$('coManage').hidden && document.activeElement !== $('coSeatNew')) $('coSeatNew').value = org.seats;
+    }
+    function quote(){
+      clearTimeout(priceTimer);
+      priceTimer = setTimeout(async () => {
+        if (!cfgReady() || !cfg.prices[buyInt]) { $('coBuyPrice').textContent = 'This billing period is not available yet.'; $('coBuyGo').disabled = true; return; }
+        const n = Math.max(1, Math.floor(+$('coBuySeats').value || 1));
+        try {
+          const P = await paddle(), r = await P.PricePreview({ items:[{ priceId:cfg.prices[buyInt], quantity:n }] }), li = r.data.details.lineItems[0];
+          $('coBuyPrice').textContent = `${n} seat${n === 1 ? '' : 's'} · ${li.formattedTotals.subtotal} ${buyInt === 'year' ? 'a year' : 'a month'} before tax. Checkout shows the exact total for your country.`;
+          $('coBuyGo').disabled = false;
+        } catch (e) { $('coBuyPrice').textContent = 'Prices could not be loaded. Check your connection.'; }
+      }, 250);
+    }
+    async function billingCall(body){
+      const { data, error } = await sb.functions.invoke('billing', { body:Object.assign({ org_id:org.id }, body) });
+      if (error) { let m = error.message; try { m = (await error.context.json()).error || m; } catch (e) {} throw new Error(m); }
+      return data;
+    }
 
     function draw(){
       const signed = !!user;
@@ -4507,6 +4613,7 @@
       if (document.activeElement !== $('coName')) $('coName').value = mine && mine.display_name || '';
       $('coLeave').hidden = org.role === 'owner';
       $('coInvBox').hidden = !admin();
+      drawPlan();
       $('coMembers').innerHTML = members.map(m => {
         const me = m.user_id === user.id, can = admin() && m.role !== 'owner' && !me;
         const acts = can ? `<span class="co-mem-acts"><select data-role="${m.user_id}" aria-label="Role for ${esc(m.display_name || m.email)}">${['admin', 'manager', 'employee'].map(r => `<option value="${r}"${r === m.role ? ' selected' : ''}>${ROLE[r]}</option>`).join('')}</select><button class="pg-mini" data-rm="${m.user_id}" title="Remove from company" aria-label="Remove ${esc(m.display_name || m.email)}">✕</button></span>` : `<span class="co-role">${ROLE[m.role]}</span>`;
@@ -4552,6 +4659,29 @@
       const { error } = await sb.from('members').update({ display_name:kit.clean($('coName').value, 80) || null }).eq('org_id', org.id).eq('user_id', user.id);
       if (error) throw error; say('Name saved.'); await refresh();
     }); });
+    document.querySelectorAll('.co-int [data-int]').forEach(b => b.addEventListener('click', () => { buyInt = b.dataset.int; document.querySelectorAll('.co-int [data-int]').forEach(x => x.classList.toggle('on', x === b)); quote(); }));
+    $('coBuySeats').addEventListener('input', quote);
+    $('coBuyForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      await loadCfg(); if (!cfgReady()) throw new Error('Online payment is being set up. Check back soon.');
+      const n = Math.floor(+$('coBuySeats').value);
+      if (!(n >= Math.max(1, members.length) && n <= 10000)) throw new Error(`Choose at least ${members.length} seat${members.length === 1 ? '' : 's'}: one for each person in the company.`);
+      const P = await paddle();
+      P.Checkout.open({ items:[{ priceId:cfg.prices[buyInt], quantity:n }], customer:{ email:user.email }, customData:{ org_id:org.id },
+        settings:{ displayMode:'overlay', theme:'dark', allowLogout:false, successUrl:location.origin + location.pathname + '#company' } });
+    }); });
+    $('coSeatForm').addEventListener('submit', e => { e.preventDefault(); act(async () => {
+      const n = Math.floor(+$('coSeatNew').value);
+      if (n === org.seats) return;
+      if (!confirm(n > org.seats ? `Add ${n - org.seats} seat${n - org.seats === 1 ? '' : 's'}? Paddle charges the difference for the rest of this period straight away.` : `Lower to ${n} seats? The unused part is credited to your next payment.`)) return;
+      await billingCall({ action:'seats', seats:n }); say('Seats updated. The new total shows here in a few seconds.'); [3000, 10000].forEach(t => setTimeout(() => refresh().catch(() => {}), t));
+    }); });
+    $('coPortal').addEventListener('click', () => {
+      const w = window.open('', '_blank');        // opened now, while the click still counts, so pop-up blockers allow it
+      act(async () => {
+        try { const { url } = await billingCall({ action:'portal' }); if (w) { w.opener = null; w.location = url; } else location.href = url; }
+        catch (e) { if (w) w.close(); throw e; }
+      });
+    });
     $('coBring').addEventListener('click', () => act(async () => { if (!syncHook) return; say(await sync.bring()); }));
     $('coOrgPick').addEventListener('change', e => { localStorage.setItem(ORG_KEY, e.target.value); $('coLinkBox').hidden = true; act(refresh); });
     $('coLeave').addEventListener('click', () => { if (!confirm(`Leave ${org.name}? You will need a new invite to come back.`)) return; act(async () => {
@@ -4588,17 +4718,17 @@
     const SKEY = 'chrononav.sync.v1', DAY = 864e5;
     const S = Object.assign({ outbox:{}, since:{} }, load(SKEY));
     const save = () => store(SKEY, S);
-    let sb = null, org = null, user = null, role = null, me = '', channel = null, poll = null, flushing = false, lastOk = 0, err = '';
+    let sb = null, org = null, user = null, role = null, me = '', channel = null, poll = null, flushing = false, lastOk = 0, err = '', ro = false;
     const others = {};                       // other people's tracker entries (managers only): id -> { owner, data }
     const mgr = () => ['owner', 'admin', 'manager'].includes(role);
     const qkey = (m, id) => `${org.id}|${m}|${id}`;
     const pending = () => org ? Object.values(S.outbox).filter(x => x.org === org.id).length : 0;
 
     function note(){
-      const t = !org ? '' : err ? `⚠ ${err}` : !navigator.onLine ? `Offline · ${pending()} change${pending() === 1 ? '' : 's'} will sync when you reconnect` :
+      const t = !org ? '' : ro ? `Read-only · the free trial has ended${pending() ? ` · ${pending()} change${pending() === 1 ? '' : 's'} kept on this device` : ''} · choose a plan in Work → Company` : err ? `⚠ ${err}` : !navigator.onLine ? `Offline · ${pending()} change${pending() === 1 ? '' : 's'} will sync when you reconnect` :
         pending() ? `Syncing ${pending()} change${pending() === 1 ? '' : 's'}…` : `Shared with ${org.name} · live${lastOk ? ' · synced ' + new Date(lastOk).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ''}`;
       document.querySelectorAll('[data-sync]').forEach(el => { const solo = el.dataset.sync === 'mgr' && org && !mgr(), x = solo ? 'Billing stays on this device. Only managers, admins and the owner share projects with the company.' : t;
-        el.textContent = x; el.hidden = !x; el.classList.toggle('warn', !solo && (!!err || (!navigator.onLine && pending() > 0))); });
+        el.textContent = x; el.hidden = !x; el.classList.toggle('warn', !solo && (ro || !!err || (!navigator.onLine && pending() > 0))); });
     }
 
     function queue(module, id, deleted){
@@ -4623,7 +4753,7 @@
     projects.extra = () => org && mgr() ? Object.values(others).map(o => o.data).filter(d => d && d.start) : [];
 
     async function flush(){
-      if (!org || !sb || flushing || !navigator.onLine) return note();
+      if (!org || !sb || flushing || ro || !navigator.onLine) return note();
       flushing = true;
       try {
         for (const [k, x] of Object.entries(S.outbox)) {
@@ -4704,7 +4834,7 @@
         if (channel) { sb && sb.removeChannel(channel); channel = null; }
         clearInterval(poll); for (const k in others) delete others[k];
         org = o ? { id:o.id, name:o.name } : null; user = u || null;
-        if (!org) { team.perm = null; team.use('chrononav.team.v1'); tracker.use('chrononav.tracker.v1'); team.mode(null);
+        if (!org) { ro = false; team.perm = null; team.use('chrononav.team.v1'); tracker.use('chrononav.tracker.v1'); team.mode(null);
           for (const m in DOCS) { live[m] = false; DOCS[m].use(`chrononav.${m}.v1`); }
           shifts.canEdit = true; meetings.who = ''; meetings.uid = ''; teamTime(); note(); return; }
         team.use(`chrononav.team.org.${org.id}`); tracker.use(`chrononav.tracker.org.${org.id}.${user.id}`);
@@ -4716,6 +4846,8 @@
         poll = setInterval(pullAll, 60000);
       }
       org.name = o.name; role = o.role;
+      const wasRo = ro; ro = o.active === false;
+      if (wasRo && !ro) setTimeout(flush, 0);              // plan active again: send what was kept on the device
       const mine = members.find(m => m.user_id === user.id);
       me = (mine && mine.display_name) || (user.email || '').split('@')[0];
       team.perm = s => mgr() ? { clock:true, edit:true } : { clock:s.userId === user.id, edit:false };
