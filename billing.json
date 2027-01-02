@@ -1,8 +1,8 @@
 {
   "_help": "Public billing settings read by the app and the pricing page. Safe to publish: nothing here is secret.",
   "environment": "sandbox",
-  "clientToken": "PASTE_TOKEN_HERE",
-  "prices": { "month": "PASTE_MONTHLY_ID_HERE", "year": "PASTE_YEARLY_ID_HERE" },
-  "display": { "currency": "USD", "month": 0, "year": 0 },
+  "clientToken": "pro_01mbbbmrkdfqftmath5v4ec2vk",
+  "prices": { "month": "pri_01mbbkx8qt27ky7f5pw9zh5t4p", "year": "pri_01mbbm5cgg6zefjkbb4ffdedw8" },
+  "display": { "currency": "USD", "month": 6.75, "year": 80 },
   "trialDays": 14
 }
