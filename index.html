@@ -2,6 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Chrono·Nav moved to chrononavlive.com: carry this browser's saved data across, once, automatically. */
+(function(){
+  var NEW = 'https://chrononavlive.com/', KEEP = /^(chrononav\.|sb-zozhrizfstygtkkacoss-)/;
+  var enc = function(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  var dec = function(s){ return JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))); };
+  try {
+    if (location.hash.indexOf('#migrate=') === 0) {            // arriving at the new address: keep anything already here, add the rest
+      var d = dec(location.hash.slice(9)), data = d.data || {};
+      for (var k in data) if (KEEP.test(k) && localStorage.getItem(k) === null) localStorage.setItem(k, data[k]);
+      history.replaceState(null, '', location.pathname + location.search + (d.hash || ''));
+    } else if (/\.github\.io$/.test(location.hostname) && !/ChronoNavDesktop/.test(navigator.userAgent)) {
+      fetch(NEW + 'manifest.webmanifest', { mode:'cors', cache:'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(m){
+        if (!m || !m.name) return;                              // the new address is not live yet: stay here
+        var out = {};
+        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEEP.test(k)) out[k] = localStorage.getItem(k); }
+        location.replace(NEW + location.search + '#migrate=' + enc({ data:out, hash:location.hash }));
+      }).catch(function(){});
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Futuristic HUD Pomodoro timer with live location, local time, sunrise/sunset and compass.">
 <meta name="theme-color" content="#04060b">

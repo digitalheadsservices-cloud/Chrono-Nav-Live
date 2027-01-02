@@ -120,7 +120,7 @@ Credits: prayer times are calculated with [adhan-js](https://github.com/batoulap
 
 ## Download the desktop app
 
-Open **https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/#download**. The page detects Windows, Mac, Linux or Chromebook and shows the right steps:
+Open **https://chrononavlive.com/#download**. The page detects Windows, Mac, Linux or Chromebook and shows the right steps:
 
 - **Chrome or Edge (Windows, Mac, Linux, Chromebook):** click **Download for …**, then **Install**. Chrono·Nav gets its own window and an icon in the Start menu, taskbar, Dock or launcher.
 - **Safari on Mac:** **File → Add to Dock**.
@@ -149,7 +149,7 @@ Prefer a program you download and keep? Get it from the same section, or directl
 
 ## Install it as an app
 
-Live: https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/
+Live: https://chrononavlive.com/ (the old address https://digitalheadsservices-cloud.github.io/Chrono-Nav-Live/ redirects there and brings each browser's saved data along once)
 
 - **Android (Chrome):** tap **Install app** in the side panel, or ⋮ → **Install app**.
 - **iPhone / iPad (Safari):** tap **Share** → **Add to Home Screen**.

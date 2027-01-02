@@ -1,5 +1,5 @@
 // Chrono·Nav service worker: works offline after the first visit.
-const CACHE = 'chrono-nav-v19';
+const CACHE = 'chrono-nav-v20';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
@@ -32,9 +32,12 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req)
         .then(res => {
+          // The site has moved (chrononavlive.com): open the saved copy here once, so it can carry this
+          // browser's data to the new address before going there.
+          const isApp = /\/(index\.html)?$/.test(url.pathname);
+          if (res.type === 'opaqueredirect' && isApp) return caches.match('./index.html').then(r => r || res);
           if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) {
             // the app itself is stored as index.html; other pages (privacy, terms) under their own address
-            const isApp = /\/(index\.html)?$/.test(url.pathname);
             const copy = res.clone(); caches.open(CACHE).then(c => c.put(isApp ? './index.html' : req, copy));
           }
           return res;
