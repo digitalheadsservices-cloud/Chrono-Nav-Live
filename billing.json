@@ -1,11 +1,8 @@
 {
-  "_help": "Public billing settings read by the app and the pricing page. Safe to publish: nothing here is secret. Fill in from your Paddle dashboard, then switch environment to live when Paddle approves you.",
+  "_help": "Public billing settings read by the app and the pricing page. Safe to publish: nothing here is secret.",
   "environment": "sandbox",
-  "clientToken": "  "environment": "sandbox",
-  "clientToken": "test_…your client-side token…",
-  "prices": { "month": "pri_…monthly ID…", "year": "pri_…yearly ID…" },
-  "display": { "currency": "USD", "month": 6.75, "year": 80 },",
-  "prices": { "month": "", "year": "" },
-  "display": { "currency": "USD", "month": null, "year": null },
+  "clientToken": "PASTE_TOKEN_HERE",
+  "prices": { "month": "PASTE_MONTHLY_ID_HERE", "year": "PASTE_YEARLY_ID_HERE" },
+  "display": { "currency": "USD", "month": 0, "year": 0 },
   "trialDays": 14
 }
